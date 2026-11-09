@@ -12,6 +12,18 @@
       "section": "digital-marketing-proficiency",
       "name": "Recognize security best practices for data, permissions, and PII",
       "source": "governance-compliance-security.md"
+    },
+    {
+      "id": "dmp-products",
+      "section": "digital-marketing-proficiency",
+      "name": "Describe Marketing Cloud product inventory and product offerings",
+      "source": "product-inventory-sap.md"
+    },
+    {
+      "id": "dmp-sap",
+      "section": "digital-marketing-proficiency",
+      "name": "Sender Authentication Package (SAP)",
+      "source": "product-inventory-sap.md"
     }
   ],
   "lessons": [
@@ -1010,6 +1022,567 @@
         "q-cp-03",
         "q-cp-04",
         "q-cp-05"
+      ]
+    },
+    {
+      "id": "studios-builders",
+      "section": "digital-marketing-proficiency",
+      "subtopic": "dmp-products",
+      "title": "Studios i Builders",
+      "icon": "🧰",
+      "source": "product-inventory-sap.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Mapa Marketing Cloud Engagement",
+          "body": "Marketing Cloud Engagement to zestaw **Studios** i **Builders**. Egzamin pyta: „klient chce X – które narzędzie?”.\n\n- **Studios** = kanały: Email, Mobile, Web, Advertising\n- **Builders** = narzędzia: Journey, Content, Contact, Audience, Analytics\n\nNie musisz kupować wszystkiego. Firma może zacząć od jednego lub dwóch kanałów, np. Email Studio + Mobile Studio.",
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "table",
+          "title": "Co buduje który Builder",
+          "headers": [
+            "Builder",
+            "Buduje"
+          ],
+          "rows": [
+            [
+              "Journey Builder",
+              "Ścieżki klienta (automatyzacja kampanii)"
+            ],
+            [
+              "Content Builder",
+              "Treść (maile, bloki, obrazy)"
+            ],
+            [
+              "Contact Builder",
+              "Model danych i kontakty"
+            ],
+            [
+              "Audience Builder",
+              "Segmenty odbiorców"
+            ],
+            [
+              "Analytics Builder",
+              "Raporty"
+            ]
+          ],
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "explain",
+          "title": "Email Studio i Advertising Studio",
+          "body": "- **Email Studio**: tworzenie i wysyłka maili promotional, transactional, triggered. Ścieżka: Interactions → Messages → Email (User-Initiated, Triggered Sends, Journey Builder Sends)\n- **Journey Builder**: automatyczne, cross-channel ścieżki, np. welcome series, porzucony koszyk, onboarding\n- **Advertising Studio**: reklamy 1:1 oparte na CRM (Google, Facebook, LinkedIn, Twitter/X, Pinterest, Display), np. retargeting",
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "mnemonic",
+          "body": "**Studio** = kanał albo miejsce pracy (Email, Mobile, Web, Advertising). **Builder** = narzędzie, które coś buduje (Journey, Content, Contact, Audience, Analytics).",
+          "source": "product-inventory-sap.md"
+        }
+      ],
+      "checks": [
+        "q-prod-01",
+        "q-prod-02",
+        "q-prod-03",
+        "q-prod-04",
+        "q-prod-05"
+      ]
+    },
+    {
+      "id": "mobile-studio",
+      "section": "digital-marketing-proficiency",
+      "subtopic": "dmp-products",
+      "title": "Mobile Studio",
+      "icon": "📱",
+      "source": "product-inventory-sap.md",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Trzy kanały mobilne",
+          "headers": [
+            "Produkt",
+            "Kanał",
+            "Wymaga"
+          ],
+          "rows": [
+            [
+              "MobileConnect",
+              "SMS / MMS",
+              "Numeru telefonu"
+            ],
+            [
+              "MobilePush",
+              "Push w aplikacji firmy",
+              "Aplikacji mobilnej firmy"
+            ],
+            [
+              "GroupConnect",
+              "Czat: LINE, Facebook Messenger",
+              "Konta w komunikatorze"
+            ]
+          ],
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "explain",
+          "title": "Kiedy który",
+          "body": "- **MobileConnect**: tworzenie, wysyłka, odbiór i tracking SMS/MMS, np. kody rabatowe, przypomnienia SMS\n- **MobilePush**: push notifications w aplikacji firmy, np. zachęta do używania apki\n- **GroupConnect**: wiadomości przez LINE i Facebook Messenger",
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "trap",
+          "body": "SMS → **MobileConnect**. Push w aplikacji → **MobilePush**. LINE / Messenger → **GroupConnect**.",
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "mnemonic",
+          "body": "**Connect** = telefon (SMS), **Push** = apka, **Group** = czat (LINE, Messenger).",
+          "source": "product-inventory-sap.md"
+        }
+      ],
+      "checks": [
+        "q-mob-01",
+        "q-mob-02",
+        "q-mob-03",
+        "q-mob-04",
+        "q-mob-05"
+      ]
+    },
+    {
+      "id": "web-content",
+      "section": "digital-marketing-proficiency",
+      "subtopic": "dmp-products",
+      "title": "Web Studio i Content Builder",
+      "icon": "🧩",
+      "source": "product-inventory-sap.md",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Strony, formularze i treści",
+          "headers": [
+            "Narzędzie",
+            "Do czego",
+            "Przykład"
+          ],
+          "rows": [
+            [
+              "Web Studio",
+              "Dane do personalizacji WWW + treści dla landing pages, microsites, forms, mobile apps",
+              "Strony i formularze w SFMC"
+            ],
+            [
+              "CloudPages",
+              "Landing pages, microsites, dynamiczne treści, gate content przez AMPscript",
+              "Preference center, strona zapisu"
+            ],
+            [
+              "Smart Capture",
+              "Formularz drag & drop na CloudPage, dane do Data Extension",
+              "Ankieta, zapis do newslettera bez kodowania"
+            ],
+            [
+              "Content Builder",
+              "Cross-channel biblioteka treści: obrazy, dokumenty, content",
+              "Jedno miejsce na wszystkie treści konta"
+            ]
+          ],
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "trap",
+          "body": "„Formularz bez kodowania zapisujący do DE” → **Smart Capture** na CloudPage.",
+          "source": "product-inventory-sap.md"
+        }
+      ],
+      "checks": [
+        "q-web-01",
+        "q-web-02",
+        "q-web-03",
+        "q-web-04"
+      ]
+    },
+    {
+      "id": "analytics-personalization",
+      "section": "digital-marketing-proficiency",
+      "subtopic": "dmp-products",
+      "title": "Analityka, personalizacja i AI",
+      "icon": "📊",
+      "source": "product-inventory-sap.md",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Które narzędzie kiedy",
+          "headers": [
+            "Narzędzie",
+            "Kiedy"
+          ],
+          "rows": [
+            [
+              "Analytics Builder",
+              "Standardowe raporty o kontaktach w SFMC"
+            ],
+            [
+              "Marketing Cloud Intelligence",
+              "Dane z wielu platform marketingowych, ROI, wglądy AI"
+            ],
+            [
+              "Marketing Cloud Personalization",
+              "Reakcja w czasie rzeczywistym na zachowanie klienta"
+            ],
+            [
+              "Einstein",
+              "AI wewnątrz SFMC: scoring, pora wysyłki, optymalizacja treści"
+            ]
+          ],
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "table",
+          "title": "Stare vs nowe nazwy",
+          "headers": [
+            "Dawniej",
+            "Teraz"
+          ],
+          "rows": [
+            [
+              "Datorama",
+              "Marketing Cloud Intelligence"
+            ],
+            [
+              "Interaction Studio",
+              "Marketing Cloud Personalization"
+            ]
+          ],
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "explain",
+          "title": "Pozostałe produkty",
+          "body": "- **Data 360**: jeden, spójny widok klienta (unifikacja danych)\n- **Google Analytics 360**: integracja z GA360, wglądy cross-channel\n- **Einstein** to np. Send Time Optimization i Engagement Scoring",
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "trap",
+          "body": "„Personalizacja strony w czasie rzeczywistym” → **Marketing Cloud Personalization** (dawniej Interaction Studio), nie Einstein ani CloudPages.",
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "mnemonic",
+          "body": "Nowe nazwy: Datorama → **Intelligence** (dane i ROI), Interaction Studio → **Personalization** (real-time).",
+          "source": "product-inventory-sap.md"
+        }
+      ],
+      "checks": [
+        "q-anl-01",
+        "q-anl-02",
+        "q-anl-03",
+        "q-anl-04",
+        "q-anl-05"
+      ]
+    },
+    {
+      "id": "platform-tools",
+      "section": "digital-marketing-proficiency",
+      "subtopic": "dmp-products",
+      "title": "Package Manager, AppExchange i Distributed Marketing",
+      "icon": "📦",
+      "source": "product-inventory-sap.md",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Narzędzia platformy",
+          "headers": [
+            "Narzędzie",
+            "Co to jest",
+            "Przykład"
+          ],
+          "rows": [
+            [
+              "Package Manager",
+              "Pakowanie rozwiązań i deploy między środowiskami",
+              "Journey z BU testowego na produkcję"
+            ],
+            [
+              "AppExchange",
+              "Aplikacje Salesforce i firm trzecich",
+              "Query Studio – szybki SQL"
+            ],
+            [
+              "Distributed Marketing",
+              "Kampanie centrali wysyłane spójnie przez partnerów",
+              "Franczyzy, doradcy, agenci, resellerzy"
+            ]
+          ],
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "trap",
+          "body": "„Przenieść rozwiązanie między środowiskami” → **Package Manager**, nie AppExchange.",
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "trap",
+          "body": "„Szybki SQL bez budowania automatyzacji” → **Query Studio** z AppExchange. „Franczyzobiorcy wysyłają lokalnie kampanie centrali” → **Distributed Marketing**.",
+          "source": "product-inventory-sap.md"
+        }
+      ],
+      "checks": [
+        "q-plat-01",
+        "q-plat-02",
+        "q-plat-03",
+        "q-plat-04"
+      ]
+    },
+    {
+      "id": "sap-elements",
+      "section": "digital-marketing-proficiency",
+      "subtopic": "dmp-sap",
+      "title": "5 elementów SAP",
+      "icon": "🏷️",
+      "source": "product-inventory-sap.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Sender Authentication Package",
+          "body": "SAP ma **5 elementów**:\n\n- **Account Branding**: View as a Web Page, link tracking i image tracking na domenie SAP. Usuwa odniesienia do Salesforce\n- **Private Domain**: domena do wysyłki (adres „From”), uwierzytelniona przez SPF, Sender ID, DKIM\n- **Custom Domain for CloudPages**: CloudPages na Twojej domenie\n- **Dedicated IP**: własny IP do wszystkich wysyłek konta\n- **Reply Mail Management (RMM)**: kontrola odpowiedzi, filtry na out-of-office i ręczne prośby o wypis",
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "table",
+          "title": "Co można kupić osobno",
+          "headers": [
+            "Element",
+            "Osobno?",
+            "Co daje"
+          ],
+          "rows": [
+            [
+              "Account Branding",
+              "Nie, tylko w SAP",
+              "Linki i obrazy na Twojej domenie"
+            ],
+            [
+              "Private Domain",
+              "Tak",
+              "Uwierzytelniony adres „From”"
+            ],
+            [
+              "Dedicated IP",
+              "Tak",
+              "Własna reputacja"
+            ],
+            [
+              "Reply Mail Management",
+              "Tak",
+              "Obsługa odpowiedzi"
+            ]
+          ],
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "trap",
+          "body": "„Linki View as a Web Page i tracking pokazują domenę Salesforce” → potrzebny **SAP (Account Branding)**. Sama Private Domain tego nie załatwi.",
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "mnemonic",
+          "body": "**B-P-C-I-R**: Branding, Private domain, CloudPages domain, IP, Reply Mail Management. „Bardzo Pewny Człowiek Ignoruje Reklamy”. Tylko w SAP = Branding: resztę kupisz osobno, brandingu nie.",
+          "source": "product-inventory-sap.md"
+        }
+      ],
+      "checks": [
+        "q-sap-01",
+        "q-sap-02",
+        "q-sap-03",
+        "q-sap-04",
+        "q-sap-05"
+      ]
+    },
+    {
+      "id": "sap-volume-ip",
+      "section": "digital-marketing-proficiency",
+      "subtopic": "dmp-sap",
+      "title": "SAP: wolumen i dedicated IP",
+      "icon": "📈",
+      "source": "product-inventory-sap.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Progi wolumenu",
+          "body": "- **> 250 000 maili/mies.** → SAP jest wymagany (dokumentacja). K2U pisze łagodniej: „can be considered”\n- **≥ 100 000/mies.** → dedicated IP utrzyma reputację\n- **< 100 000/mies.** → możesz mieć uwierzytelnianie SAP i poprosić o **shared IP** (albo zwolnienie IP w strukturze konta). Napisz to w zgłoszeniu SAP, inaczej konto dostanie dedicated IP",
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "trap",
+          "body": "„Firma wysyła 60 000 maili/mies. i chce SAP” → można, ale w zgłoszeniu SAP poproś o **shared IP**. „Firma wysyła 400 000 maili/mies.” → **SAP wymagany**.",
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "scenario",
+          "title": "Mały nadawca z dedicated IP",
+          "problem": "Firma wysyłająca 40 000 maili/mies. po wdrożeniu SAP ma coraz gorszą dostarczalność.",
+          "cause": "Konto dostało dedicated IP, a wolumen poniżej 100 000/mies. nie utrzymuje jego reputacji. W zgłoszeniu SAP nikt nie poprosił o shared IP.",
+          "solution": "Zachowaj uwierzytelnianie SAP, ale wróć na shared IP (zgłoszenie do Salesforce).",
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "mnemonic",
+          "body": "**„250 musi, 100 utrzyma”**: > 250k/mies. = SAP wymagany, ≥ 100k/mies. = dedicated IP utrzyma reputację.",
+          "source": "product-inventory-sap.md"
+        }
+      ],
+      "checks": [
+        "q-vol-01",
+        "q-vol-02",
+        "q-vol-03",
+        "q-vol-04",
+        "q-vol-05"
+      ]
+    },
+    {
+      "id": "sap-licenses-ssl",
+      "section": "digital-marketing-proficiency",
+      "subtopic": "dmp-sap",
+      "title": "SAP: licencje i SSL",
+      "icon": "📜",
+      "source": "product-inventory-sap.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Licencje",
+          "body": "- Każda edycja ma min. 1 licencję SAP: **Corporate i Pro = 1, Enterprise = 5**. Kolejne to add-on (account executive)\n- Każda domena potrzebuje licencji SSL: **SAP = 4 licencje SSL**, każda dodatkowa CloudPages = 1\n- Wyszarzone opcje brandingu domen i URL-i = brak licencji SAP, Private Domain albo SSL",
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "explain",
+          "title": "SSL",
+          "body": "- Domeny SAP i CloudPages są domyślnie chronione certyfikatem SSL od Salesforce, zakładanym automatycznie\n- Wybierasz własny certyfikat? Masz **30 dni** na zabezpieczenie domen. Potem Salesforce sam założy swój (na własny możesz przejść później)\n- Niezabezpieczona domena obrazów SAP → Content Builder używa domeny Salesforce dla obrazów, żeby uniknąć mixed content",
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "scenario",
+          "title": "Obrazy z domeny Salesforce",
+          "problem": "Po wdrożeniu SAP obrazy w mailach dalej ładują się z domeny Salesforce.",
+          "cause": "Klient wybrał własny certyfikat SSL i nie zabezpieczył domeny obrazów. Content Builder używa wtedy domeny Salesforce, żeby uniknąć mixed content.",
+          "solution": "Natychmiast zabezpiecz domenę obrazów certyfikatem. Jeśli upłynęło 30 dni, Salesforce założy swój certyfikat automatycznie.",
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "mnemonic",
+          "body": "Licencje **„1-5-4”**: Corporate/Pro = 1 SAP, Enterprise = 5 SAP, 1 SAP = 4 licencje SSL.",
+          "source": "product-inventory-sap.md"
+        }
+      ],
+      "checks": [
+        "q-ssl-01",
+        "q-ssl-02",
+        "q-ssl-03",
+        "q-ssl-04",
+        "q-ssl-05"
+      ]
+    },
+    {
+      "id": "sap-business-units",
+      "section": "digital-marketing-proficiency",
+      "subtopic": "dmp-sap",
+      "title": "SAP a Business Units",
+      "icon": "🏢",
+      "source": "product-inventory-sap.md",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Jedno vs wiele w Business Unit",
+          "headers": [
+            "W jednym BU",
+            "Ile"
+          ],
+          "rows": [
+            [
+              "SAP do brandingu (View as a Web Page, obrazy)",
+              "Tylko 1"
+            ],
+            [
+              "Private Domains jako „From”",
+              "Wiele"
+            ],
+            [
+              "Domeny dla CloudPages",
+              "Wiele"
+            ]
+          ],
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "explain",
+          "title": "Co z tego wynika",
+          "body": "- Przy kilku adresach „From” linki i obrazy i tak prowadzą do **jednej domeny SAP**\n- Zwolnienie domeny SAP dla wielu EID w szczególnych przypadkach: zgłoszenie do supportu z **MID-ami** i numerem pierwotnego zgłoszenia SAP",
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "trap",
+          "body": "„Dwie marki w jednym BU chcą różnych domen w linkach View as a Web Page” → niemożliwe. Rozwiązanie: **osobne BU**. Różne adresy „From” w jednym BU są OK.",
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "scenario",
+          "title": "Dwie marki w jednym BU",
+          "problem": "Firma ma marki „SportX” i „KidsX” w jednym BU. Marketing chce, żeby maile KidsX miały linki i obrazy na kidsx.pl, ale wszystko prowadzi na email.sportx.pl.",
+          "cause": "BU obsługuje tylko jeden SAP do brandingu. Dodatkowe Private Domains zmieniają tylko adres „From”.",
+          "solution": "Utwórz osobny BU dla KidsX z własnym SAP (Enterprise Edition ma 5 licencji SAP).",
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "mnemonic",
+          "body": "**1 BU = 1 twarz** (branding), ale **wiele głosów** (adresów „From”).",
+          "source": "product-inventory-sap.md"
+        }
+      ],
+      "checks": [
+        "q-sapbu-01",
+        "q-sapbu-02",
+        "q-sapbu-03",
+        "q-sapbu-04",
+        "q-sapbu-05"
+      ]
+    },
+    {
+      "id": "sap-changes-dns",
+      "section": "digital-marketing-proficiency",
+      "subtopic": "dmp-sap",
+      "title": "SAP: zmiany, DNS i Hyperforce",
+      "icon": "🔁",
+      "source": "product-inventory-sap.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Zmiany SAP",
+          "body": "- Zmiana domeny SAP = **zakup nowego SAP**. Dedicated IP możesz zachować\n- Możesz dokupić więcej dedicated IP do swojej domeny SAP\n- Konto na Hyperforce, zmiana domeny istniejącego SAP, dodatkowe CloudPages → kontakt z **account managerem**",
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "explain",
+          "title": "DNS",
+          "body": "- Klient **kupuje domenę**. Salesforce wprowadza tylko potrzebne zmiany DNS\n- DNS hostujesz sam albo delegujesz na serwery nazw SFMC\n- Zwykle deleguje się subdomenę (**zone delegation**), np. email.firma.pl\n- Polityka wymaga proxy / WAF → hostuj DNS sam i skieruj proxy na endpoint domeny (DSE), żeby Salesforce mógł wystawiać i odnawiać SSL",
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "trap",
+          "body": "„Firma zmienia nazwę i chce nowej domeny SAP” → **nowy SAP**. Dedicated IP może zostać.",
+          "source": "product-inventory-sap.md"
+        },
+        {
+          "type": "trap",
+          "body": "„Firma wymaga WAF / proxy dla wszystkich domen” → **hostuje DNS sama** i kieruje proxy na endpoint domeny.",
+          "source": "product-inventory-sap.md"
+        }
+      ],
+      "checks": [
+        "q-dns-01",
+        "q-dns-02",
+        "q-dns-03",
+        "q-dns-04",
+        "q-dns-05"
       ]
     }
   ]
