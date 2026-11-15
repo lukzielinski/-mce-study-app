@@ -24,6 +24,18 @@
       "section": "digital-marketing-proficiency",
       "name": "Sender Authentication Package (SAP)",
       "source": "product-inventory-sap.md"
+    },
+    {
+      "id": "dm-contact-model",
+      "section": "data-management",
+      "name": "Contact Model: Data Extensions, relationships, retention and Contact Delete",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "dm-segmentation",
+      "section": "data-management",
+      "name": "Audience segmentation",
+      "source": "contact-model-cz3.md"
     }
   ],
   "lessons": [
@@ -1583,6 +1595,380 @@
         "q-dns-03",
         "q-dns-04",
         "q-dns-05"
+      ]
+    },
+    {
+      "id": "de-types",
+      "section": "data-management",
+      "subtopic": "dm-contact-model",
+      "title": "Templates, Populations i typy DE",
+      "icon": "📂",
+      "source": "contact-model-cz3.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Templates i Populations",
+          "body": "- **Templates**: gotowe attribute groups z predefiniowanymi atrybutami i relacjami. Bierzesz szablon i dopasowujesz go zamiast budować od zera\n- **Populations**: odrębne podgrupy kontaktów, które potrzebują innych danych i innej treści. Przykład: szpital ma pacjentów, lekarzy i ubezpieczycieli\n- Relacja kontakt ↔ populacja jest **one-to-one**: kontakt może być tylko w jednej populacji",
+          "source": "contact-model-cz3.md"
+        },
+        {
+          "type": "table",
+          "title": "Trzy typy Data Extensions",
+          "headers": [
+            "Typ",
+            "Po ludzku",
+            "Przykład"
+          ],
+          "rows": [
+            [
+              "Standard",
+              "Własny zestaw pól, budujesz tabelę od zera",
+              "DE z danymi klientów"
+            ],
+            [
+              "Filtered",
+              "Podzbiór (segment) istniejącej DE, tworzony data filtrem",
+              "„Klienci z Gdańska” z głównej DE klientów"
+            ],
+            [
+              "Random",
+              "Losowy wybór subskrybentów z DE źródłowej",
+              "10% losowych osób jako grupa testowa albo kontrolna"
+            ]
+          ],
+          "source": "contact-model-cz3.md"
+        },
+        {
+          "type": "trap",
+          "body": "„Segment istniejącej DE według kryteriów” → **Filtered DE**. „Losowa próbka / grupa kontrolna” → **Random DE**.",
+          "source": "contact-model-cz3.md"
+        }
+      ],
+      "checks": [
+        "q-detype-01",
+        "q-detype-02",
+        "q-detype-03",
+        "q-detype-04",
+        "q-detype-05"
+      ]
+    },
+    {
+      "id": "relationships-keys",
+      "section": "data-management",
+      "subtopic": "dm-contact-model",
+      "title": "Relacje i klucze",
+      "icon": "🔗",
+      "source": "contact-model-cz3.md",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Cardinality",
+          "headers": [
+            "Relacja",
+            "Po ludzku",
+            "Przykład"
+          ],
+          "rows": [
+            [
+              "One-to-one",
+              "Jeden rekord ↔ jeden rekord, wspólny klucz główny",
+              "Kontakt ↔ jedna populacja"
+            ],
+            [
+              "One-to-many",
+              "Jeden rekord ↔ wiele rekordów w drugiej DE",
+              "Klient ↔ wiele zamówień"
+            ],
+            [
+              "Many-to-many",
+              "Wiele ↔ wiele",
+              "Produkt w wielu koszykach, koszyk z wieloma produktami"
+            ]
+          ],
+          "source": "contact-model-cz3.md"
+        },
+        {
+          "type": "table",
+          "title": "Trzy typy kluczy",
+          "headers": [
+            "Klucz",
+            "Po ludzku",
+            "Przykład"
+          ],
+          "rows": [
+            [
+              "Primary Key",
+              "Unikalne pole, które jednoznacznie identyfikuje rekord w DE. Zwykle Contact Key, ale nie musi",
+              "SKU w katalogu produktów"
+            ],
+            [
+              "Foreign Key",
+              "Pole, które łączy dwie tabele, bo oznacza to samo",
+              "Customer ID ↔ Purchaser ID w danych POS"
+            ],
+            [
+              "Contact Key",
+              "Unikalny ID kontaktu w całym koncie",
+              "CUST-000123"
+            ]
+          ],
+          "source": "contact-model-cz3.md"
+        },
+        {
+          "type": "explain",
+          "title": "Attribute group",
+          "body": "Budujesz nową DE albo **linkujesz istniejące**. Przy linkowaniu wybierasz unikalny identyfikator z każdej DE i **cardinality**.\n\nDobra praktyka: **Subscriber Key (Email Studio) = Contact Key (Contact Builder)**. Ta sama wartość, żeby dane były spójne.",
+          "source": "contact-model-cz3.md"
+        },
+        {
+          "type": "trap",
+          "body": "„Połącz DE z zakupami z kontaktami w Data Designer” → **Foreign Key** w DE z zakupami (np. Customer ID) ↔ **Contact Key** kontaktu.",
+          "source": "contact-model-cz3.md"
+        }
+      ],
+      "checks": [
+        "q-rel-01",
+        "q-rel-02",
+        "q-rel-03",
+        "q-rel-04",
+        "q-rel-05"
+      ]
+    },
+    {
+      "id": "data-retention",
+      "section": "data-management",
+      "subtopic": "dm-contact-model",
+      "title": "Data Retention Policy",
+      "icon": "🗑️",
+      "source": "contact-model-cz3.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Co to jest?",
+          "body": "Ustawiasz ją **przy tworzeniu DE**. Dane po przekroczeniu limitu są **trwale usuwane**.",
+          "source": "contact-model-cz3.md"
+        },
+        {
+          "type": "table",
+          "title": "Co usuwać",
+          "headers": [
+            "Opcja",
+            "DE zostaje?",
+            "Co znika"
+          ],
+          "rows": [
+            [
+              "Individual Records",
+              "✅ Tak",
+              "Pojedyncze rekordy, każdy po swoim czasie od dodania"
+            ],
+            [
+              "All Records",
+              "✅ Tak",
+              "Wszystkie rekordy naraz, pusta DE zostaje"
+            ],
+            [
+              "All Records and Data Extensions",
+              "❌ Nie",
+              "Cała DE razem z rekordami"
+            ]
+          ],
+          "source": "contact-model-cz3.md"
+        },
+        {
+          "type": "explain",
+          "title": "Kiedy usuwać",
+          "body": "- **Retention Period**: po X dniach, tygodniach, miesiącach albo latach\n- albo **konkretna data**\n- **Reset period on import**: nowy import przesuwa datę retencji, licznik zaczyna się od nowa",
+          "source": "contact-model-cz3.md"
+        },
+        {
+          "type": "mnemonic",
+          "body": "Individual = rekord po rekordzie. All Records = czyścimy tabelę. All Records and DE = wyrzucamy całą tabelę.",
+          "source": "contact-model-cz3.md"
+        },
+        {
+          "type": "scenario",
+          "title": "Rosnąca Send Log DE",
+          "problem": "Send Log DE rośnie w nieskończoność.",
+          "cause": "Brak retencji, więc rekordy się kumulują i spada wydajność.",
+          "solution": "Ustaw **Data Retention Policy** na Send Log DE. Zalecane: **10 dni**.",
+          "source": "contact-model-cz3.md"
+        }
+      ],
+      "checks": [
+        "q-ret-01",
+        "q-ret-02",
+        "q-ret-03",
+        "q-ret-04",
+        "q-ret-05"
+      ]
+    },
+    {
+      "id": "contact-delete",
+      "section": "data-management",
+      "subtopic": "dm-contact-model",
+      "title": "Contact Delete",
+      "icon": "🧹",
+      "source": "contact-model-cz3.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Co to jest?",
+          "body": "- Najpierw **włącz** Contact Delete w **Contact Builder → Contacts Configuration**\n- Usuwa wszystko o kontakcie, także **cały jego tracking**\n- Powód może być dowolny, np. compliance (RODO/GDPR: „prawo do bycia zapomnianym”)",
+          "source": "contact-model-cz3.md"
+        },
+        {
+          "type": "table",
+          "title": "Jak usuwać",
+          "headers": [
+            "Sposób",
+            "Szczegóły"
+          ],
+          "rows": [
+            [
+              "UI",
+              "Pojedynczy kontakt w All Contacts → Delete. Można też usuwać kontakty z sendable DE albo mobile list"
+            ],
+            [
+              "REST API",
+              "Podajesz Contact IDs, Contact Keys albo DE. Możesz sprawdzić status żądania usunięcia"
+            ]
+          ],
+          "source": "contact-model-cz3.md"
+        },
+        {
+          "type": "explain",
+          "title": "Co zostaje?",
+          "body": "**Send Log** zachowuje **zagregowane** dane, np. łączną liczbę wysyłek, także do usuniętych kontaktów.\n\nNie da się jednak zobaczyć, że dany mail trafił do tej konkretnej, usuniętej osoby.",
+          "source": "contact-model-cz3.md"
+        },
+        {
+          "type": "warning",
+          "body": "⚠️ Prawdopodobnie przed ostatecznym usunięciem jest okres zawieszenia (suppression period, domyślnie ok. 14 dni): kontakt jest niedostępny, ale fizycznie jeszcze nieusunięty. Tego nie ma w materiale.",
+          "source": "contact-model-cz3.md"
+        }
+      ],
+      "checks": [
+        "q-cdel-01",
+        "q-cdel-02",
+        "q-cdel-03",
+        "q-cdel-04",
+        "q-cdel-05"
+      ]
+    },
+    {
+      "id": "segmentation-tools",
+      "section": "data-management",
+      "subtopic": "dm-segmentation",
+      "title": "Segmentacja: Groups, Data Filters, SQL",
+      "icon": "🎯",
+      "source": "contact-model-cz3.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Po co segmentować?",
+          "body": "Właściwa wiadomość do właściwej osoby we właściwym czasie. Efekty: wyższe CTR i konwersje, lepsza deliverability, mniej wypisów, lepsza analityka.\n\nKryteria: wiek, płeć, lokalizacja, zainteresowania, zachowanie, historia zakupów, preferencje komunikacji, status subskrybenta.",
+          "source": "contact-model-cz3.md"
+        },
+        {
+          "type": "explain",
+          "title": "List vs DE",
+          "body": "- **List**: zbiór subskrybentów, którzy dostają komunikację\n- **Data Extension**: trzyma dane sendable albo relacyjne (produkty, zakupy)",
+          "source": "contact-model-cz3.md"
+        },
+        {
+          "type": "table",
+          "title": "Co segmentuje co",
+          "headers": [
+            "Narzędzie",
+            "Lists",
+            "DE",
+            "Po ludzku"
+          ],
+          "rows": [
+            [
+              "Groups",
+              "✅",
+              "❌",
+              "Podzbiór subskrybentów z listy, po profile i preference attributes"
+            ],
+            [
+              "Data Filters",
+              "✅",
+              "✅",
+              "Kryteria drag & drop, bez SQL. W Email Studio z Profile Attributes albo z DE"
+            ],
+            [
+              "SQL Queries",
+              "❌",
+              "✅",
+              "SQL Query Activity w Automation Studio, wynik trafia do docelowej DE"
+            ]
+          ],
+          "source": "contact-model-cz3.md"
+        },
+        {
+          "type": "mnemonic",
+          "body": "Grupy dla list, Query dla DE, Filtr dla wszystkich.",
+          "source": "contact-model-cz3.md"
+        },
+        {
+          "type": "trap",
+          "body": "„Bez SQL” / „user-friendly” → **Data Filter**. „Złożone łączenie wielu DE, joiny, agregacje” → **SQL Query Activity**.",
+          "source": "contact-model-cz3.md"
+        }
+      ],
+      "checks": [
+        "q-seg-01",
+        "q-seg-02",
+        "q-seg-03",
+        "q-seg-04",
+        "q-seg-05"
+      ]
+    },
+    {
+      "id": "contact-model-scenarios",
+      "section": "data-management",
+      "subtopic": "dm-segmentation",
+      "title": "Contact Model: scenariusze",
+      "icon": "🧪",
+      "source": "contact-model-cz3.md",
+      "cards": [
+        {
+          "type": "scenario",
+          "title": "Contacts Count",
+          "problem": "Contacts Count = 700 000, a suma kanałów = 800 000.",
+          "cause": "Kontakt w kilku kanałach jest liczony w każdym kanale.",
+          "solution": "To poprawne: raport liczy **unikalne** kontakty, każdy raz.",
+          "source": "contact-model-cz3.md"
+        },
+        {
+          "type": "scenario",
+          "title": "Kontakt z Salesforce w All Subscribers",
+          "problem": "Jak znaleźć kontakt z CRM w All Subscribers?",
+          "cause": "MC Connect używa ID Contact/Lead/User jako Subscriber Key.",
+          "solution": "Szukaj po **18-znakowym Subscriber Key** (ID z CRM).",
+          "source": "contact-model-cz3.md"
+        },
+        {
+          "type": "scenario",
+          "title": "Złożony segment bez SQL",
+          "problem": "Zachowanie + zaangażowanie w 30 dni + 25 mil od sklepu, a marketer nie zna SQL.",
+          "cause": "Potrzebne narzędzie drag & drop.",
+          "solution": "**Data Filter**.",
+          "source": "contact-model-cz3.md"
+        },
+        {
+          "type": "trap",
+          "body": "Pułapki: Groups tylko listy, Queries tylko DE, Data Filters oba. „All Records” zostawia pustą DE. Send Log DE: retencja 10 dni. Po Contact Delete w Send Log zostają tylko agregaty.",
+          "source": "contact-model-cz3.md"
+        }
+      ],
+      "checks": [
+        "q-cms-01",
+        "q-cms-02",
+        "q-cms-03",
+        "q-cms-04"
       ]
     }
   ]

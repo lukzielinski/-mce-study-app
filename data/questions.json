@@ -3845,6 +3845,843 @@
       "correct": "T",
       "explanation": "Do swojej domeny SAP można dokupić więcej dedicated IP.",
       "source": "product-inventory-sap.md"
+    },
+    {
+      "id": "q-detype-01",
+      "section": "data-management",
+      "topic": "de-types",
+      "type": "single",
+      "question": "Which type of data extension contains a subset of an existing data extension, created by applying a data filter?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Standard data extension"
+        },
+        {
+          "id": "B",
+          "text": "Filtered data extension"
+        },
+        {
+          "id": "C",
+          "text": "Random data extension"
+        },
+        {
+          "id": "D",
+          "text": "Shared data extension"
+        }
+      ],
+      "correct": "B",
+      "explanation": "Filtered DE to segment istniejącej DE, tworzony data filtrem.",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-detype-02",
+      "section": "data-management",
+      "topic": "de-types",
+      "type": "scenario",
+      "question": "Northern Trails Outfitters wants to send a campaign to a random 10% of customers from its main data extension to use as a test group. What should the administrator create?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A filtered data extension"
+        },
+        {
+          "id": "B",
+          "text": "A standard data extension with a SQL query"
+        },
+        {
+          "id": "C",
+          "text": "A random data extension"
+        },
+        {
+          "id": "D",
+          "text": "A group"
+        }
+      ],
+      "correct": "C",
+      "explanation": "Random DE wybiera losowych subskrybentów z DE źródłowej, np. grupę testową albo kontrolną.",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-detype-03",
+      "section": "data-management",
+      "topic": "de-types",
+      "type": "match",
+      "question": "Match each data extension type with its description.",
+      "options": {
+        "left": [
+          {
+            "id": "1",
+            "text": "Standard"
+          },
+          {
+            "id": "2",
+            "text": "Filtered"
+          },
+          {
+            "id": "3",
+            "text": "Random"
+          }
+        ],
+        "right": [
+          {
+            "id": "a",
+            "text": "Custom set of fields built from scratch"
+          },
+          {
+            "id": "b",
+            "text": "Segment of an existing data extension based on criteria"
+          },
+          {
+            "id": "c",
+            "text": "Random selection of subscribers from a source data extension"
+          }
+        ]
+      },
+      "correct": {
+        "1": "a",
+        "2": "b",
+        "3": "c"
+      },
+      "explanation": "Standard budujesz od zera, Filtered to segment według kryteriów, Random to losowa próbka.",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-detype-04",
+      "section": "data-management",
+      "topic": "de-types",
+      "type": "single",
+      "question": "A hospital needs separate data and content for patients, doctors, and insurers. Which Contact Builder feature represents these distinct subgroups of contacts?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Attribute groups"
+        },
+        {
+          "id": "B",
+          "text": "Populations"
+        },
+        {
+          "id": "C",
+          "text": "Templates"
+        },
+        {
+          "id": "D",
+          "text": "Publication lists"
+        }
+      ],
+      "correct": "B",
+      "explanation": "Populations to odrębne podgrupy kontaktów, które potrzebują innych danych i innej treści.",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-detype-05",
+      "section": "data-management",
+      "topic": "de-types",
+      "type": "truefalse",
+      "question": "In Contact Builder, a contact can belong to multiple populations at the same time.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "F",
+      "explanation": "Według materiału relacja kontakt ↔ populacja jest one-to-one: kontakt może być tylko w jednej populacji.",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-rel-01",
+      "section": "data-management",
+      "topic": "relationships-keys",
+      "type": "single",
+      "question": "One customer can place many orders stored in an Orders data extension. Which cardinality should be used when linking the Customers and Orders data extensions?",
+      "options": [
+        {
+          "id": "A",
+          "text": "One-to-one"
+        },
+        {
+          "id": "B",
+          "text": "One-to-many"
+        },
+        {
+          "id": "C",
+          "text": "Many-to-many"
+        },
+        {
+          "id": "D",
+          "text": "Population"
+        }
+      ],
+      "correct": "B",
+      "explanation": "Jeden klient ma wiele zamówień, więc relacja to one-to-many.",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-rel-02",
+      "section": "data-management",
+      "topic": "relationships-keys",
+      "type": "scenario",
+      "question": "An administrator adds a new data extension with purchase data to Data Designer. The data extension contains a Customer ID field. How should it be linked to contacts?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Link Customer ID as a foreign key to the Contact Key"
+        },
+        {
+          "id": "B",
+          "text": "Create a population for purchasers"
+        },
+        {
+          "id": "C",
+          "text": "Set Customer ID as the primary key of the contact record"
+        },
+        {
+          "id": "D",
+          "text": "Use a random data extension to join the data"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Pole Customer ID w DE z zakupami jest kluczem obcym, a po stronie kontaktu łączy się je z Contact Key.",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-rel-03",
+      "section": "data-management",
+      "topic": "relationships-keys",
+      "type": "match",
+      "question": "Match each key type with its description.",
+      "options": {
+        "left": [
+          {
+            "id": "1",
+            "text": "Primary Key"
+          },
+          {
+            "id": "2",
+            "text": "Foreign Key"
+          },
+          {
+            "id": "3",
+            "text": "Contact Key"
+          }
+        ],
+        "right": [
+          {
+            "id": "a",
+            "text": "Unique field that identifies a record within a data extension"
+          },
+          {
+            "id": "b",
+            "text": "Field that links two tables because it represents the same value"
+          },
+          {
+            "id": "c",
+            "text": "Unique identifier of a contact across the whole account"
+          }
+        ]
+      },
+      "correct": {
+        "1": "a",
+        "2": "b",
+        "3": "c"
+      },
+      "explanation": "Primary Key identyfikuje rekord w DE, Foreign Key łączy tabele, Contact Key identyfikuje kontakt w całym koncie.",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-rel-04",
+      "section": "data-management",
+      "topic": "relationships-keys",
+      "type": "truefalse",
+      "question": "Best practice is to use the same value for the Subscriber Key in Email Studio and the Contact Key in Contact Builder.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "T",
+      "explanation": "Subscriber Key = Contact Key, żeby dane były spójne w całym koncie.",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-rel-05",
+      "section": "data-management",
+      "topic": "relationships-keys",
+      "type": "multi",
+      "question": "Which TWO selections does an administrator make when linking existing data extensions in an attribute group? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "A unique identifier from each data extension"
+        },
+        {
+          "id": "B",
+          "text": "The cardinality of the relationship"
+        },
+        {
+          "id": "C",
+          "text": "A data retention period"
+        },
+        {
+          "id": "D",
+          "text": "The sender profile"
+        }
+      ],
+      "correct": [
+        "A",
+        "B"
+      ],
+      "explanation": "Przy linkowaniu wybierasz unikalny identyfikator z każdej DE i cardinality relacji.",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-ret-01",
+      "section": "data-management",
+      "topic": "data-retention",
+      "type": "single",
+      "question": "Which data retention option deletes all records but keeps the empty data extension?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Individual Records"
+        },
+        {
+          "id": "B",
+          "text": "All Records"
+        },
+        {
+          "id": "C",
+          "text": "All Records and Data Extensions"
+        },
+        {
+          "id": "D",
+          "text": "Reset period on import"
+        }
+      ],
+      "correct": "B",
+      "explanation": "All Records usuwa wszystkie rekordy naraz, a pusta DE zostaje.",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-ret-02",
+      "section": "data-management",
+      "topic": "data-retention",
+      "type": "scenario",
+      "question": "The Send Log data extension keeps growing and affects performance. What should the administrator do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Apply a data retention policy to the Send Log data extension; 10 days is recommended"
+        },
+        {
+          "id": "B",
+          "text": "Enable Contact Delete for all contacts in the Send Log"
+        },
+        {
+          "id": "C",
+          "text": "Convert the Send Log into a random data extension"
+        },
+        {
+          "id": "D",
+          "text": "Move the Send Log data to a list"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Retencja na Send Log DE ogranicza jej rozmiar. Zalecane w materiale: 10 dni.",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-ret-03",
+      "section": "data-management",
+      "topic": "data-retention",
+      "type": "truefalse",
+      "question": "When 'Reset period on import' is enabled, each new import restarts the retention period.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "T",
+      "explanation": "Nowy import przesuwa datę retencji, więc licznik zaczyna się od nowa.",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-ret-04",
+      "section": "data-management",
+      "topic": "data-retention",
+      "type": "match",
+      "question": "Match each data retention option with what happens.",
+      "options": {
+        "left": [
+          {
+            "id": "1",
+            "text": "Individual Records"
+          },
+          {
+            "id": "2",
+            "text": "All Records"
+          },
+          {
+            "id": "3",
+            "text": "All Records and Data Extensions"
+          }
+        ],
+        "right": [
+          {
+            "id": "a",
+            "text": "Each record is deleted after its own period since it was added"
+          },
+          {
+            "id": "b",
+            "text": "All records are deleted at once; the data extension remains"
+          },
+          {
+            "id": "c",
+            "text": "The data extension is deleted together with its records"
+          }
+        ]
+      },
+      "correct": {
+        "1": "a",
+        "2": "b",
+        "3": "c"
+      },
+      "explanation": "Individual = rekord po rekordzie, All Records = pusta DE zostaje, All Records and DE = znika wszystko.",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-ret-05",
+      "section": "data-management",
+      "topic": "data-retention",
+      "type": "multi",
+      "question": "Which TWO ways can define when data is deleted under a data retention policy? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "A retention period in days, weeks, months, or years"
+        },
+        {
+          "id": "B",
+          "text": "A specific date"
+        },
+        {
+          "id": "C",
+          "text": "The number of sends from the data extension"
+        },
+        {
+          "id": "D",
+          "text": "The number of subscribers who unsubscribed"
+        }
+      ],
+      "correct": [
+        "A",
+        "B"
+      ],
+      "explanation": "Retencję określasz okresem (dni, tygodnie, miesiące, lata) albo konkretną datą.",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-cdel-01",
+      "section": "data-management",
+      "topic": "contact-delete",
+      "type": "single",
+      "question": "Where must Contact Delete be enabled before contacts can be deleted?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Email Studio > Admin > Send Classifications"
+        },
+        {
+          "id": "B",
+          "text": "Contact Builder > Contacts Configuration"
+        },
+        {
+          "id": "C",
+          "text": "Setup > Security Settings"
+        },
+        {
+          "id": "D",
+          "text": "Automation Studio > Activities"
+        }
+      ],
+      "correct": "B",
+      "explanation": "Contact Delete najpierw włączasz w Contact Builder → Contacts Configuration.",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-cdel-02",
+      "section": "data-management",
+      "topic": "contact-delete",
+      "type": "scenario",
+      "question": "After a contact is deleted with Contact Delete, a marketer asks what tracking data is still available. What should the administrator tell them?",
+      "options": [
+        {
+          "id": "A",
+          "text": "All tracking for the contact remains in Email Studio reports"
+        },
+        {
+          "id": "B",
+          "text": "Only aggregate data in the Send Log, such as total sends, without identifying the deleted contact"
+        },
+        {
+          "id": "C",
+          "text": "Opens and clicks remain, but bounces are deleted"
+        },
+        {
+          "id": "D",
+          "text": "No data remains anywhere, including aggregate send counts"
+        }
+      ],
+      "correct": "B",
+      "explanation": "Send Log zachowuje dane zagregowane, ale nie widać, że mail trafił do usuniętej osoby.",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-cdel-03",
+      "section": "data-management",
+      "topic": "contact-delete",
+      "type": "multi",
+      "question": "Which TWO methods can be used to delete contacts? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Delete in All Contacts in Contact Builder"
+        },
+        {
+          "id": "B",
+          "text": "The REST API with Contact IDs, Contact Keys, or a data extension"
+        },
+        {
+          "id": "C",
+          "text": "A data retention policy on the All Subscribers list"
+        },
+        {
+          "id": "D",
+          "text": "A Filtered data extension"
+        }
+      ],
+      "correct": [
+        "A",
+        "B"
+      ],
+      "explanation": "Kontakty usuwasz w UI (All Contacts → Delete) albo przez REST API.",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-cdel-04",
+      "section": "data-management",
+      "topic": "contact-delete",
+      "type": "truefalse",
+      "question": "Contact Delete removes the contact's tracking data in addition to its profile information.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "T",
+      "explanation": "Contact Delete usuwa wszystko o kontakcie, łącznie z całym trackingiem.",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-cdel-05",
+      "section": "data-management",
+      "topic": "contact-delete",
+      "type": "scenario",
+      "question": "A subscriber invokes the GDPR right to be forgotten. What should the administrator use to remove the person's data from Marketing Cloud?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Unsubscribe the subscriber from all lists"
+        },
+        {
+          "id": "B",
+          "text": "Contact Delete"
+        },
+        {
+          "id": "C",
+          "text": "A data retention policy on the sendable data extension"
+        },
+        {
+          "id": "D",
+          "text": "A suppression list"
+        }
+      ],
+      "correct": "B",
+      "explanation": "Contact Delete usuwa wszystkie dane kontaktu, np. z powodów compliance (RODO/GDPR).",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-seg-01",
+      "section": "data-management",
+      "topic": "segmentation-tools",
+      "type": "single",
+      "question": "Which segmentation tool can be used with both lists and data extensions?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Groups"
+        },
+        {
+          "id": "B",
+          "text": "Data Filters"
+        },
+        {
+          "id": "C",
+          "text": "SQL Query Activity"
+        },
+        {
+          "id": "D",
+          "text": "Random data extensions"
+        }
+      ],
+      "correct": "B",
+      "explanation": "Data Filters działają na listach i na DE. Groups tylko na listach, Queries tylko na DE.",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-seg-02",
+      "section": "data-management",
+      "topic": "segmentation-tools",
+      "type": "truefalse",
+      "question": "Groups can be used to segment data extensions.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "F",
+      "explanation": "Groups to podzbiór subskrybentów z listy. Nie działają na DE.",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-seg-03",
+      "section": "data-management",
+      "topic": "segmentation-tools",
+      "type": "scenario",
+      "question": "A marketer needs to segment customers by behavior, engagement in the last 30 days, and distance of 25 miles from a store. The marketer does not know SQL. What should the administrator recommend?",
+      "options": [
+        {
+          "id": "A",
+          "text": "SQL Query Activity"
+        },
+        {
+          "id": "B",
+          "text": "Data Filter"
+        },
+        {
+          "id": "C",
+          "text": "Groups"
+        },
+        {
+          "id": "D",
+          "text": "A random data extension"
+        }
+      ],
+      "correct": "B",
+      "explanation": "„Bez SQL” to sygnał Data Filter: kryteria drag & drop.",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-seg-04",
+      "section": "data-management",
+      "topic": "segmentation-tools",
+      "type": "scenario",
+      "question": "An administrator must create a segment by joining several data extensions and aggregating purchase data. Which tool should be used?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Groups"
+        },
+        {
+          "id": "B",
+          "text": "Data Filter"
+        },
+        {
+          "id": "C",
+          "text": "SQL Query Activity in Automation Studio"
+        },
+        {
+          "id": "D",
+          "text": "Filtered data extension"
+        }
+      ],
+      "correct": "C",
+      "explanation": "Złożone łączenie wielu DE, joiny i agregacje to SQL Query Activity. Wynik trafia do docelowej DE.",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-seg-05",
+      "section": "data-management",
+      "topic": "segmentation-tools",
+      "type": "match",
+      "question": "Match each segmentation tool with what it can segment.",
+      "options": {
+        "left": [
+          {
+            "id": "1",
+            "text": "Groups"
+          },
+          {
+            "id": "2",
+            "text": "Data Filters"
+          },
+          {
+            "id": "3",
+            "text": "SQL Queries"
+          }
+        ],
+        "right": [
+          {
+            "id": "a",
+            "text": "Lists only"
+          },
+          {
+            "id": "b",
+            "text": "Lists and data extensions"
+          },
+          {
+            "id": "c",
+            "text": "Data extensions only"
+          }
+        ]
+      },
+      "correct": {
+        "1": "a",
+        "2": "b",
+        "3": "c"
+      },
+      "explanation": "Grupy dla list, Query dla DE, Filtr dla wszystkich.",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-cms-01",
+      "section": "data-management",
+      "topic": "contact-model-scenarios",
+      "type": "scenario",
+      "question": "The Contacts Count shows 700,000 contacts, but the channel counts add up to 800,000. What explains the difference?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Contact Delete is still processing 100,000 contacts"
+        },
+        {
+          "id": "B",
+          "text": "A contact present in several channels is counted only once in the total"
+        },
+        {
+          "id": "C",
+          "text": "The Send Log retention policy removed 100,000 contacts"
+        },
+        {
+          "id": "D",
+          "text": "Contacts in populations are excluded from the total"
+        }
+      ],
+      "correct": "B",
+      "explanation": "Raport liczy unikalne kontakty, więc kontakt w kilku kanałach liczy się raz.",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-cms-02",
+      "section": "data-management",
+      "topic": "contact-model-scenarios",
+      "type": "scenario",
+      "question": "Marketing Cloud Connect is used. How can the administrator find a Salesforce CRM contact in All Subscribers?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Search by the 18-character Salesforce ID used as the Subscriber Key"
+        },
+        {
+          "id": "B",
+          "text": "Search by the contact's phone number"
+        },
+        {
+          "id": "C",
+          "text": "Search by the 15-character Account ID"
+        },
+        {
+          "id": "D",
+          "text": "Search in the Send Log data extension"
+        }
+      ],
+      "correct": "A",
+      "explanation": "MC Connect używa 18-znakowego ID Contact/Lead/User jako Subscriber Key.",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-cms-03",
+      "section": "data-management",
+      "topic": "contact-model-scenarios",
+      "type": "single",
+      "question": "What is the recommended retention period for the Send Log data extension?",
+      "options": [
+        {
+          "id": "A",
+          "text": "1 day"
+        },
+        {
+          "id": "B",
+          "text": "10 days"
+        },
+        {
+          "id": "C",
+          "text": "6 months"
+        },
+        {
+          "id": "D",
+          "text": "No retention"
+        }
+      ],
+      "correct": "B",
+      "explanation": "Według materiału zalecana retencja Send Log DE to 10 dni.",
+      "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-cms-04",
+      "section": "data-management",
+      "topic": "contact-model-scenarios",
+      "type": "truefalse",
+      "question": "Lists store relational data such as products and purchases, while data extensions only store subscribers.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "F",
+      "explanation": "Odwrotnie: lista to zbiór subskrybentów, a DE trzyma dane sendable albo relacyjne, np. produkty i zakupy.",
+      "source": "contact-model-cz3.md"
     }
   ]
 }
