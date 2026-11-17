@@ -309,14 +309,13 @@ export function runSession(root, cfg) {
         ${ok ? '' : `<div class="fb-correct"><span>Poprawna odpowiedź:</span> ${inline(answerText(q, q.correct)).replace(/\n/g, '<br>')}</div>`}
         <div class="fb-expl">${inline(q.explanation)}</div>
         <div class="fb-source">📄 ${esc(q.source)}</div>
-        ${outOfHearts ? '<div class="fb-hearts">💔 Skończyły się serduszka. Odnawiają się 1 na 30 min. Powtórki i Próbny egzamin działają bez serduszek.</div>' : ''}
+        ${outOfHearts ? '<div class="fb-hearts">💔 Skończyły się serduszka (odnawiają się 1 na 30 min). Możesz grać dalej bez ograniczeń.</div>' : ''}
       </div>`;
     sheet.className = `feedback show ${ok ? 'ok' : 'bad'}`;
     $('.session').dataset.state = ok ? 'ok' : 'bad';
     checkBtn.disabled = false;
-    checkBtn.textContent = outOfHearts ? 'Zakończ' : 'Dalej';
+    checkBtn.textContent = 'Dalej';
     checkBtn.classList.toggle('btn-danger', !ok);
-    if (outOfHearts) checkBtn.dataset.end = '1';
   }
 
   function next() {

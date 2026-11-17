@@ -143,11 +143,9 @@ function lessonUnlocked(lesson) {
   return !!store.get().lessons[list[i - 1].id]?.done;
 }
 
+// Serduszka są tylko licznikiem — brak serduszek niczego nie blokuje.
 function requireHearts() {
-  const h = hearts();
-  if (h.count > 0) return true;
-  toast(`💔 Brak serduszek. Następne za ${formatMinutes(h.nextIn)}. Zrób Powtórki albo Próbny egzamin.`);
-  return false;
+  return true;
 }
 
 function questionsFor(ids) {
@@ -560,7 +558,7 @@ function renderProfile() {
     </div>`;
   html += `<section class="mode-card"><h2>Serduszka</h2>
       <div class="hearts-row">${Array.from({ length: MAX_HEARTS }, (_, i) => `<span class="${i < h.count ? '' : 'empty'}">❤️</span>`).join('')}</div>
-      <p class="muted-text">${h.nextIn ? `Następne serduszko za ${formatMinutes(h.nextIn)}.` : 'Komplet serduszek.'} Tracisz 1 za błąd w lekcjach, Szybkim quizie i Moich błędach.</p></section>`;
+      <p class="muted-text">${h.nextIn ? `Następne serduszko za ${formatMinutes(h.nextIn)}.` : 'Komplet serduszek.'} Tracisz 1 za błąd w lekcjach, Szybkim quizie i Moich błędach. Po utracie wszystkich możesz grać dalej.</p></section>`;
   html += `<section class="mode-card"><h2>Ostatnie 7 dni</h2>
       <div class="week">${days.map((d) => `<div class="day"><div class="day-bar"><div style="height:${(d.xp / maxXp) * 100}%"></div></div><div class="day-xp">${d.xp || ''}</div><div class="day-label">${esc(d.label)}</div></div>`).join('')}</div></section>`;
   if (exams.length) {

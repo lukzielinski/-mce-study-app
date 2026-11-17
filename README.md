@@ -243,7 +243,7 @@ Kod wyjścia 1 oznacza błędy, które trzeba poprawić.
 ## Mechanika
 
 - **XP:** +10 za dobrą odpowiedź, +20 za zaliczoną lekcję, +5 za dobrą odpowiedź w próbnym egzaminie.
-- **Serduszka:** 5, tracisz 1 za błąd w lekcji, Szybkim quizie i Moich błędach. Odnawiają się 1 na 30 min. Powtórki i Próbny egzamin nie zużywają serduszek.
+- **Serduszka:** 5, tracisz 1 za błąd w lekcji, Szybkim quizie i Moich błędach. Odnawiają się 1 na 30 min. Powtórki i Próbny egzamin nie zużywają serduszek. Brak serduszek niczego nie blokuje — można dalej odpowiadać.
 - **Streak:** liczba kolejnych dni z co najmniej jedną ukończoną sesją.
 - **Leitner:** dobra odpowiedź przesuwa pytanie o pudełko w górę (wraca po 1 → 3 → 7 → 14 dniach), błąd cofa je do pudełka 1 (wraca od razu).
 - **Moje błędy:** pytania z ostatnią złą odpowiedzią. Dobra odpowiedź usuwa pytanie z listy.
