@@ -4682,6 +4682,1742 @@
       "correct": "F",
       "explanation": "Odwrotnie: lista to zbiór subskrybentów, a DE trzyma dane sendable albo relacyjne, np. produkty i zakupy.",
       "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "q-bu-01",
+      "section": "setup",
+      "topic": "business-units",
+      "type": "single",
+      "question": "Which Marketing Cloud Engagement account type supports business units?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Enterprise 2.0"
+        },
+        {
+          "id": "B",
+          "text": "Core"
+        },
+        {
+          "id": "C",
+          "text": "Pro"
+        },
+        {
+          "id": "D",
+          "text": "Agency"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Business Units są dostępne w kontach Enterprise 2.0.",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-bu-02",
+      "section": "setup",
+      "topic": "business-units",
+      "type": "single",
+      "question": "Where does an administrator add an existing user to additional business units and set the user's default business unit?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Setup > Users > select the user > Manage Business Units"
+        },
+        {
+          "id": "B",
+          "text": "Setup > Business Units > Create"
+        },
+        {
+          "id": "C",
+          "text": "Email Studio > Subscribers > Profile Management"
+        },
+        {
+          "id": "D",
+          "text": "Setup > Security > Security Settings"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Userów do BU dodajesz na stronie Users przez Manage Business Units, gdzie wybierasz domyślny i powiązane BU.",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-bu-03",
+      "section": "setup",
+      "topic": "business-units",
+      "type": "scenario",
+      "question": "Northern Trails Outfitters wants a role assigned at a parent business unit to also apply to every user in all of its child business units. What should the administrator do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Assign the role with Manage Roles on the parent business unit and select force inheritance"
+        },
+        {
+          "id": "B",
+          "text": "Assign the role to each user individually in every child business unit"
+        },
+        {
+          "id": "C",
+          "text": "Create a Subscriber Filter on the parent business unit"
+        },
+        {
+          "id": "D",
+          "text": "Move the role into the Shared Items folder"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Manage Roles na poziomie BU przypisuje rolę wszystkim userom BU, a force inheritance rozciąga ją na wszystkie child BU.",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-bu-04",
+      "section": "setup",
+      "topic": "business-units",
+      "type": "truefalse",
+      "question": "A user in a business unit has access to all items created in that business unit.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "T",
+      "explanation": "Tak: user w BU widzi elementy utworzone w tym BU. Innym BU udostępniasz je przez shared folders.",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-bu-05",
+      "section": "setup",
+      "topic": "business-units",
+      "type": "multi",
+      "question": "Which TWO fields are configured when creating a new business unit? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Unsubscribe Settings"
+        },
+        {
+          "id": "B",
+          "text": "Business Unit Parent"
+        },
+        {
+          "id": "C",
+          "text": "Session Timeout"
+        },
+        {
+          "id": "D",
+          "text": "Login IP Allowlist"
+        }
+      ],
+      "correct": [
+        "A",
+        "B"
+      ],
+      "explanation": "Przy tworzeniu BU podajesz m.in. Business Unit Parent i Unsubscribe Settings. Session timeout i IP allowlist to Security Settings.",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-sf-01",
+      "section": "setup",
+      "topic": "subscriber-filters",
+      "type": "scenario",
+      "question": "A child business unit at Cloud Kicks cannot send to All Subscribers, while the parent business unit can. What is the most likely cause?",
+      "options": [
+        {
+          "id": "A",
+          "text": "No Subscriber Filter has been defined for the child business unit"
+        },
+        {
+          "id": "B",
+          "text": "The child business unit has no Sender Authentication Package"
+        },
+        {
+          "id": "C",
+          "text": "The session timeout is too short"
+        },
+        {
+          "id": "D",
+          "text": "The child business unit uses a shared IP"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Każdy child BU, który ma wysyłać do All Subscribers, musi mieć zdefiniowany Subscriber Filter.",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-sf-02",
+      "section": "setup",
+      "topic": "subscriber-filters",
+      "type": "multi",
+      "question": "Which TWO conditions must a user meet to define a Subscriber Filter? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Belong to the parent business unit"
+        },
+        {
+          "id": "B",
+          "text": "Have the Define Subscriber Filter permission"
+        },
+        {
+          "id": "C",
+          "text": "Have the Marketing Cloud Viewer role"
+        },
+        {
+          "id": "D",
+          "text": "Belong to the child business unit being filtered"
+        }
+      ],
+      "correct": [
+        "A",
+        "B"
+      ],
+      "explanation": "Filtr definiuje user z parent BU, który ma uprawnienie Define Subscriber Filter.",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-sf-03",
+      "section": "setup",
+      "topic": "subscriber-filters",
+      "type": "scenario",
+      "question": "A company runs each region as a separate business unit. The Poland business unit should only see subscribers whose region attribute is Poland. What should the administrator configure?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A Subscriber Filter on the Poland business unit based on the region attribute"
+        },
+        {
+          "id": "B",
+          "text": "A separate publication list for Poland"
+        },
+        {
+          "id": "C",
+          "text": "A Login IP Allowlist for the Poland office"
+        },
+        {
+          "id": "D",
+          "text": "A suppression list of non-Polish subscribers"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Subscriber Filter po atrybucie region ogranicza, których subskrybentów widzi dany BU.",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-user-01",
+      "section": "setup",
+      "topic": "users-sftp",
+      "type": "truefalse",
+      "question": "Disabling a Marketing Cloud user also stops the automations and sends that the user created.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "F",
+      "explanation": "Wyłączenie usera zwalnia licencję, ale jego automatyzacje i wysyłki działają dalej.",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-user-02",
+      "section": "setup",
+      "topic": "users-sftp",
+      "type": "single",
+      "question": "What is the maximum length of a Marketing Cloud user password?",
+      "options": [
+        {
+          "id": "A",
+          "text": "30 characters"
+        },
+        {
+          "id": "B",
+          "text": "16 characters"
+        },
+        {
+          "id": "C",
+          "text": "64 characters"
+        },
+        {
+          "id": "D",
+          "text": "128 characters"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Hasło usera może mieć maksymalnie 30 znaków i musi spełniać konwencje z Security Settings.",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-user-03",
+      "section": "setup",
+      "topic": "users-sftp",
+      "type": "single",
+      "question": "By default, what is the username of an SFTP account in Marketing Cloud Engagement?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The MID of the account"
+        },
+        {
+          "id": "B",
+          "text": "The administrator's email address"
+        },
+        {
+          "id": "C",
+          "text": "The business unit name"
+        },
+        {
+          "id": "D",
+          "text": "The External Key of the user"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Domyślny username konta SFTP to MID konta.",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-user-04",
+      "section": "setup",
+      "topic": "users-sftp",
+      "type": "scenario",
+      "question": "A company is short on licenses. An employee is leaving for several months and should keep their user record so they can return later. What should the administrator do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Disable the user to free the license; the security record stays and the user can be re-enabled later"
+        },
+        {
+          "id": "B",
+          "text": "Delete the user and recreate it when the employee returns"
+        },
+        {
+          "id": "C",
+          "text": "Remove all roles from the user but keep it active"
+        },
+        {
+          "id": "D",
+          "text": "Change the user's default business unit"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Wyłączony user zwalnia licencję, a jego security record zostaje w koncie, więc można go ponownie włączyć.",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-user-05",
+      "section": "setup",
+      "topic": "users-sftp",
+      "type": "single",
+      "question": "Where does an administrator reset the password of an SFTP account?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Setup > Data Management > FTP Accounts > Reset Password"
+        },
+        {
+          "id": "B",
+          "text": "Setup > Security > Security Settings > Password Policies"
+        },
+        {
+          "id": "C",
+          "text": "Setup > Users > Manage Roles"
+        },
+        {
+          "id": "D",
+          "text": "Email Studio > Admin > Send Management"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Konta SFTP i ich hasła zarządzasz w Setup → Data Management → FTP Accounts (Reset Password).",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-srole-01",
+      "section": "setup",
+      "topic": "setup-roles",
+      "type": "scenario",
+      "question": "Cosmic Solutions has a user with the Content Creator, Data Manager and Marketing Cloud Viewer roles who cannot send emails. What should the administrator do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Remove the Marketing Cloud Viewer role"
+        },
+        {
+          "id": "B",
+          "text": "Add the Analyst role"
+        },
+        {
+          "id": "C",
+          "text": "Add the Marketing Cloud Channel Manager role"
+        },
+        {
+          "id": "D",
+          "text": "Reset the user's password"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Marketing Cloud Viewer ma Deny m.in. na Email Send Wizard, a Deny wygrywa z uprawnieniami z innych ról.",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-srole-02",
+      "section": "setup",
+      "topic": "setup-roles",
+      "type": "multi",
+      "question": "A user must add users, configure features, check contact counts and view Journey Builder campaigns. Which TWO roles should be assigned? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Administrator"
+        },
+        {
+          "id": "B",
+          "text": "Marketing Cloud Administrator"
+        },
+        {
+          "id": "C",
+          "text": "Marketing Cloud Viewer"
+        },
+        {
+          "id": "D",
+          "text": "Analyst"
+        }
+      ],
+      "correct": [
+        "A",
+        "B"
+      ],
+      "explanation": "Administrator obejmuje Email Studio, a Marketing Cloud Administrator resztę platformy. Taki user potrzebuje obu.",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-srole-03",
+      "section": "setup",
+      "topic": "setup-roles",
+      "type": "multi",
+      "question": "Which THREE are standard Marketing Cloud roles? (Choose 3)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Marketing Cloud Channel Manager"
+        },
+        {
+          "id": "B",
+          "text": "Marketing Cloud Security Administrator"
+        },
+        {
+          "id": "C",
+          "text": "Marketing Cloud Content Editor/Publisher"
+        },
+        {
+          "id": "D",
+          "text": "Data Manager"
+        },
+        {
+          "id": "E",
+          "text": "Content Creator"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "Data Manager i Content Creator to standardowe role Email Studio, a nie role Marketing Cloud.",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-srole-04",
+      "section": "setup",
+      "topic": "setup-roles",
+      "type": "truefalse",
+      "question": "A Deny permission in one role blocks the feature even if another assigned role grants it.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "T",
+      "explanation": "Deny zawsze wygrywa z uprawnieniami nadanymi przez inne role.",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-srole-05",
+      "section": "setup",
+      "topic": "setup-roles",
+      "type": "match",
+      "question": "Match each role with its description.",
+      "options": {
+        "left": [
+          {
+            "id": "1",
+            "text": "Administrator"
+          },
+          {
+            "id": "2",
+            "text": "Marketing Cloud Administrator"
+          },
+          {
+            "id": "3",
+            "text": "Marketing Cloud Viewer"
+          },
+          {
+            "id": "4",
+            "text": "Analyst"
+          }
+        ],
+        "right": [
+          {
+            "id": "a",
+            "text": "Full access within Email Studio: setup, emails, data extensions"
+          },
+          {
+            "id": "b",
+            "text": "Access to Engagement features outside Email Studio"
+          },
+          {
+            "id": "c",
+            "text": "Very restrictive role with Deny on features such as Email Send Wizard"
+          },
+          {
+            "id": "d",
+            "text": "Standard Email Studio role, not a Marketing Cloud role"
+          }
+        ]
+      },
+      "correct": {
+        "1": "a",
+        "2": "b",
+        "3": "c",
+        "4": "d"
+      },
+      "explanation": "Administrator = Email Studio, Marketing Cloud Administrator = reszta platformy, Viewer jest najbardziej restrykcyjny, Analyst to rola Email Studio.",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-shared-01",
+      "section": "setup",
+      "topic": "shared-items",
+      "type": "scenario",
+      "question": "Cosmic Outfitters needs one business unit to view and edit the data extensions for B2C campaigns, but not those for B2B campaigns. What should the administrator do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Store B2C and B2B data extensions in separate folders in Shared Data Extensions and set folder-level permissions"
+        },
+        {
+          "id": "B",
+          "text": "Copy the B2C data extensions into the business unit manually every week"
+        },
+        {
+          "id": "C",
+          "text": "Create a Subscriber Filter for B2C subscribers"
+        },
+        {
+          "id": "D",
+          "text": "Assign the Marketing Cloud Viewer role to the business unit"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Uprawnienia w Shared Data Extensions ustawiasz per folder, więc B2C i B2B trzeba rozdzielić na osobne foldery.",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-shared-02",
+      "section": "setup",
+      "topic": "shared-items",
+      "type": "single",
+      "question": "How is a data extension made available to other business units in an Enterprise 2.0 account?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Move it into the Shared Data Extensions folder or one of its subfolders"
+        },
+        {
+          "id": "B",
+          "text": "Enable Tokenized Sending on it"
+        },
+        {
+          "id": "C",
+          "text": "Set a Data Retention Policy on it"
+        },
+        {
+          "id": "D",
+          "text": "Add it to a publication list"
+        }
+      ],
+      "correct": "A",
+      "explanation": "DE udostępniasz innym BU, przenosząc je do folderu Shared Data Extensions.",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-shared-03",
+      "section": "setup",
+      "topic": "shared-items",
+      "type": "multi",
+      "question": "Which TWO item types can be shared between business units using shared items folders? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Email templates"
+        },
+        {
+          "id": "B",
+          "text": "Content areas"
+        },
+        {
+          "id": "C",
+          "text": "Login IP Allowlist entries"
+        },
+        {
+          "id": "D",
+          "text": "Security Settings"
+        }
+      ],
+      "correct": [
+        "A",
+        "B"
+      ],
+      "explanation": "Shared items to m.in. emaile, templates, portfolio, DE i content areas. Ustawienia security nie są shared items.",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-ssec-01",
+      "section": "setup",
+      "topic": "setup-security",
+      "type": "scenario",
+      "question": "Cosmic Solutions wants to prevent users from accessing the API with their Marketing Cloud username and password. What should the administrator do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Set Enable Username and Password for Web Services to No in Security Settings"
+        },
+        {
+          "id": "B",
+          "text": "Shorten the session timeout to 20 minutes"
+        },
+        {
+          "id": "C",
+          "text": "Enable the Export Email Allowlist"
+        },
+        {
+          "id": "D",
+          "text": "Remove the API User checkbox from every business unit"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Enable Username and Password for Web Services = No blokuje dostęp do API loginem i hasłem do Marketing Cloud.",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-ssec-02",
+      "section": "setup",
+      "topic": "setup-security",
+      "type": "scenario",
+      "question": "Cosmic Retail wants tracking data exports to be emailed only to addresses at cosmicretail.com, while users can still view the data in the account. What should the administrator configure?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Export Email Allowlist with the cosmicretail.com domain"
+        },
+        {
+          "id": "B",
+          "text": "Login IP Allowlist with the company's IP range"
+        },
+        {
+          "id": "C",
+          "text": "A Subscriber Filter on the tracking data"
+        },
+        {
+          "id": "D",
+          "text": "The Marketing Cloud Viewer role for all users"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Export Email Allowlist ogranicza, na jakie adresy i domeny mogą trafiać eksporty (subscriber exports i tracking).",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-ssec-03",
+      "section": "setup",
+      "topic": "setup-security",
+      "type": "single",
+      "question": "Cosmic Solutions wants to reduce the session timeout from 4 hours. Which value is recommended?",
+      "options": [
+        {
+          "id": "A",
+          "text": "20 minutes"
+        },
+        {
+          "id": "B",
+          "text": "2 hours"
+        },
+        {
+          "id": "C",
+          "text": "8 hours"
+        },
+        {
+          "id": "D",
+          "text": "5 minutes"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Zalecany session timeout to 20 minut: krótsza bezczynność zmniejsza ryzyko przejęcia porzuconej sesji.",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-ssec-04",
+      "section": "setup",
+      "topic": "setup-security",
+      "type": "truefalse",
+      "question": "The Login IP Allowlist blocks access from unauthorized IP addresses through both the user interface and the API.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "T",
+      "explanation": "Login IP Allowlist działa zarówno dla logowania przez UI, jak i dla API.",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-ssec-05",
+      "section": "setup",
+      "topic": "setup-security",
+      "type": "multi",
+      "question": "Which THREE settings belong to Password Policies in Security Settings? (Choose 3)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Minimum Password Length"
+        },
+        {
+          "id": "B",
+          "text": "Enforce Password History"
+        },
+        {
+          "id": "C",
+          "text": "User Passwords Expire In"
+        },
+        {
+          "id": "D",
+          "text": "Session Timeout"
+        },
+        {
+          "id": "E",
+          "text": "Login IP Allowlist"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "Password Policies to m.in. Minimum Password Length, Password Complexity, Enforce Password History i User Passwords Expire In. Session Timeout i IP Allowlist to inne sekcje.",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-sscn-01",
+      "section": "setup",
+      "topic": "setup-scenarios",
+      "type": "scenario",
+      "question": "Cosmic Financial has limited licenses. A campaign manager is going on extended parental leave and a replacement needs full administrator access. What should the administrator do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Disable the campaign manager's user, create a new user for the replacement and assign the Administrator and Marketing Cloud Administrator roles"
+        },
+        {
+          "id": "B",
+          "text": "Share the campaign manager's login with the replacement"
+        },
+        {
+          "id": "C",
+          "text": "Delete the campaign manager's user and assign Marketing Cloud Viewer to the replacement"
+        },
+        {
+          "id": "D",
+          "text": "Buy a new business unit for the replacement"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Wyłączenie usera zwalnia licencję, a pełny admin potrzebuje ról Administrator i Marketing Cloud Administrator. Udostępnianie loginu łamie zasady security.",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-sscn-02",
+      "section": "setup",
+      "topic": "setup-scenarios",
+      "type": "truefalse",
+      "question": "While a disabled user's account is inactive, the automations that user created continue to run.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "T",
+      "explanation": "Wyłączenie usera nie zatrzymuje jego automatyzacji ani wysyłek.",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-sscn-03",
+      "section": "setup",
+      "topic": "setup-scenarios",
+      "type": "multi",
+      "question": "Cosmic Solutions must block API access with Marketing Cloud credentials and change the main SFTP account password. Which TWO actions are needed? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Set Enable Username and Password for Web Services to No"
+        },
+        {
+          "id": "B",
+          "text": "Use Reset Password on the account in Setup > Data Management > FTP Accounts"
+        },
+        {
+          "id": "C",
+          "text": "Enable the Export Email Allowlist"
+        },
+        {
+          "id": "D",
+          "text": "Assign the Marketing Cloud Security Administrator role to all users"
+        }
+      ],
+      "correct": [
+        "A",
+        "B"
+      ],
+      "explanation": "Blokada API to ustawienie Web Services = No, a hasło SFTP zmieniasz przez Reset Password w FTP Accounts.",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "q-list-01",
+      "section": "data-management",
+      "topic": "lists-all-subscribers",
+      "type": "scenario",
+      "question": "An administrator changed a subscriber's status back to Active in All Subscribers, but the subscriber still does not receive the monthly newsletter list sends. Why?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Reactivating in All Subscribers does not resubscribe the subscriber to other lists; they must opt in to the newsletter list separately"
+        },
+        {
+          "id": "B",
+          "text": "The subscriber must first be deleted with Contact Delete"
+        },
+        {
+          "id": "C",
+          "text": "The newsletter list has a Data Retention Policy"
+        },
+        {
+          "id": "D",
+          "text": "The Profile Center link is missing from the newsletter"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Wypis z All Subscribers wypisuje ze wszystkich list, ale przywrócenie statusu Active nie zapisuje z powrotem na listy.",
+      "source": "profile-preference-centers.md"
+    },
+    {
+      "id": "q-list-02",
+      "section": "data-management",
+      "topic": "lists-all-subscribers",
+      "type": "single",
+      "question": "When is a subscriber stored only in a data extension added to All Subscribers?",
+      "options": [
+        {
+          "id": "A",
+          "text": "When the first send to that subscriber occurs"
+        },
+        {
+          "id": "B",
+          "text": "Immediately when the data extension row is created"
+        },
+        {
+          "id": "C",
+          "text": "Only after they visit the Profile Center"
+        },
+        {
+          "id": "D",
+          "text": "Never; data extension subscribers are not added to All Subscribers"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Subskrybent z DE trafia do All Subscribers przy pierwszej wysyłce do niego.",
+      "source": "profile-preference-centers.md"
+    },
+    {
+      "id": "q-list-03",
+      "section": "data-management",
+      "topic": "lists-all-subscribers",
+      "type": "truefalse",
+      "question": "Unsubscribing a subscriber from All Subscribers unsubscribes them from all lists and groups.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "T",
+      "explanation": "All Subscribers to master list, więc wypis z niej oznacza wypis ze wszystkich list i grup.",
+      "source": "profile-preference-centers.md"
+    },
+    {
+      "id": "q-list-04",
+      "section": "data-management",
+      "topic": "lists-all-subscribers",
+      "type": "truefalse",
+      "question": "Adding a subscriber to any list also adds them to All Subscribers.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "T",
+      "explanation": "Dodanie do dowolnej listy od razu dodaje subskrybenta do All Subscribers.",
+      "source": "profile-preference-centers.md"
+    },
+    {
+      "id": "q-pub-01",
+      "section": "data-management",
+      "topic": "publication-suppression-lists",
+      "type": "match",
+      "question": "Match each list type with its purpose.",
+      "options": {
+        "left": [
+          {
+            "id": "1",
+            "text": "Publication List"
+          },
+          {
+            "id": "2",
+            "text": "Suppression List"
+          },
+          {
+            "id": "3",
+            "text": "Exclusion List"
+          }
+        ],
+        "right": [
+          {
+            "id": "a",
+            "text": "Manages opt-outs for a category of messages, such as a newsletter"
+          },
+          {
+            "id": "b",
+            "text": "Contains people who must not receive communications of a category"
+          },
+          {
+            "id": "c",
+            "text": "Selected at send time to skip specific people for that send"
+          }
+        ]
+      },
+      "correct": {
+        "1": "a",
+        "2": "b",
+        "3": "c"
+      },
+      "explanation": "Publication = kategoria i opt-out, Suppression = nigdy nie wysyłaj, Exclusion = pomiń przy tej wysyłce.",
+      "source": "profile-preference-centers.md"
+    },
+    {
+      "id": "q-pub-02",
+      "section": "data-management",
+      "topic": "publication-suppression-lists",
+      "type": "scenario",
+      "question": "Subscribers who unsubscribe from the newsletter should still receive promotional emails. What should the administrator use?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Assign newsletter sends to a Newsletter publication list"
+        },
+        {
+          "id": "B",
+          "text": "Add newsletter unsubscribers to All Subscribers as Unsubscribed"
+        },
+        {
+          "id": "C",
+          "text": "Use an exclusion list built from all subscribers"
+        },
+        {
+          "id": "D",
+          "text": "Disable one-click unsubscribe"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Wypis z maila przypisanego do publication list wypisuje tylko z tej kategorii, np. newslettera.",
+      "source": "profile-preference-centers.md"
+    },
+    {
+      "id": "q-pub-03",
+      "section": "data-management",
+      "topic": "publication-suppression-lists",
+      "type": "scenario",
+      "question": "A marketer wants to skip subscribers who already received the same email earlier when sending it again. Which list type fits best?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Exclusion list"
+        },
+        {
+          "id": "B",
+          "text": "Publication list"
+        },
+        {
+          "id": "C",
+          "text": "All Subscribers"
+        },
+        {
+          "id": "D",
+          "text": "Suppression list for hard bounces"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Exclusion list wybierasz przy konkretnej wysyłce, żeby pominąć np. osoby, które już dostały ten mail.",
+      "source": "profile-preference-centers.md"
+    },
+    {
+      "id": "q-pub-04",
+      "section": "data-management",
+      "topic": "publication-suppression-lists",
+      "type": "single",
+      "question": "Which is the recommended practice for managing subscriber preferences in the Subscription Center?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use either publication lists or suppression lists, not both"
+        },
+        {
+          "id": "B",
+          "text": "Use publication and suppression lists together for every category"
+        },
+        {
+          "id": "C",
+          "text": "Use only exclusion lists"
+        },
+        {
+          "id": "D",
+          "text": "Store preferences only in data extensions"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Materiał zaleca zarządzać preferencjami albo publication, albo suppression lists, nie oboma naraz.",
+      "source": "profile-preference-centers.md"
+    },
+    {
+      "id": "q-attr-01",
+      "section": "data-management",
+      "topic": "profile-preference-attributes",
+      "type": "single",
+      "question": "A profile attribute must be visible to subscribers in the Profile Center, but they must not be able to change it. Which setting should be used?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Read-Only"
+        },
+        {
+          "id": "B",
+          "text": "Hidden"
+        },
+        {
+          "id": "C",
+          "text": "Required"
+        },
+        {
+          "id": "D",
+          "text": "Data Type: Date"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Read-Only = widoczny, ale nieedytowalny. Hidden ukrywa atrybut całkowicie.",
+      "source": "profile-preference-centers.md"
+    },
+    {
+      "id": "q-attr-02",
+      "section": "data-management",
+      "topic": "profile-preference-attributes",
+      "type": "truefalse",
+      "question": "Preference attributes support the Data Type, Minimum Length and Maximum Length properties.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "F",
+      "explanation": "Data Type oraz Minimum i Maximum Length mają tylko profile attributes. Preference attributes to wartości tak/nie.",
+      "source": "profile-preference-centers.md"
+    },
+    {
+      "id": "q-attr-03",
+      "section": "data-management",
+      "topic": "profile-preference-attributes",
+      "type": "single",
+      "question": "Which preference attribute exists by default in every account?",
+      "options": [
+        {
+          "id": "A",
+          "text": "HTML Email"
+        },
+        {
+          "id": "B",
+          "text": "UserDefined"
+        },
+        {
+          "id": "C",
+          "text": "Full Name"
+        },
+        {
+          "id": "D",
+          "text": "Birthday"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Domyślny preference attribute to HTML Email = Yes. Full Name i UserDefined to domyślne profile attributes.",
+      "source": "profile-preference-centers.md"
+    },
+    {
+      "id": "q-attr-04",
+      "section": "data-management",
+      "topic": "profile-preference-attributes",
+      "type": "single",
+      "question": "Where does an administrator create new profile attributes in Email Studio?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Subscribers > Profile Management"
+        },
+        {
+          "id": "B",
+          "text": "Setup > Business Units > Manage Roles"
+        },
+        {
+          "id": "C",
+          "text": "Content Builder > Shared Content"
+        },
+        {
+          "id": "D",
+          "text": "Automation Studio > File Transfer"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Profile attributes tworzysz w Email Studio → Subscribers → Profile Management, a preference w Preference Management.",
+      "source": "profile-preference-centers.md"
+    },
+    {
+      "id": "q-pc-01",
+      "section": "data-management",
+      "topic": "profile-subscription-center",
+      "type": "scenario",
+      "question": "A subscriber updated their birthday in the standard Profile Center, but the value does not appear in the data extension used for sends. What explains this?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Profile Center updates are saved to All Subscribers; saving them to data extensions is not supported"
+        },
+        {
+          "id": "B",
+          "text": "The data extension has a Data Retention Policy that deleted the value"
+        },
+        {
+          "id": "C",
+          "text": "The subscriber must confirm the change by Double Opt-In"
+        },
+        {
+          "id": "D",
+          "text": "The Profile Center only saves preference attributes"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Zmiany z Profile Center trafiają do All Subscribers, a nie do DE.",
+      "source": "profile-preference-centers.md"
+    },
+    {
+      "id": "q-pc-02",
+      "section": "data-management",
+      "topic": "profile-subscription-center",
+      "type": "match",
+      "question": "Match each personalization string with where it leads.",
+      "options": {
+        "left": [
+          {
+            "id": "1",
+            "text": "%%profile_center_url%%"
+          },
+          {
+            "id": "2",
+            "text": "%%subscription_center_url%%"
+          },
+          {
+            "id": "3",
+            "text": "%%unsub_center_url%%"
+          }
+        ],
+        "right": [
+          {
+            "id": "a",
+            "text": "Profile Center: personal data"
+          },
+          {
+            "id": "b",
+            "text": "Subscription Center: lists and publications"
+          },
+          {
+            "id": "c",
+            "text": "One-click unsubscribe from the list used for the send"
+          }
+        ]
+      },
+      "correct": {
+        "1": "a",
+        "2": "b",
+        "3": "c"
+      },
+      "explanation": "profile_center_url = dane osobowe, subscription_center_url = listy, unsub_center_url = szybki wypis z listy wysyłki.",
+      "source": "profile-preference-centers.md"
+    },
+    {
+      "id": "q-pc-03",
+      "section": "data-management",
+      "topic": "profile-subscription-center",
+      "type": "single",
+      "question": "Which lists are shown to subscribers in the Subscription Center?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Publication and suppression lists set as public, regardless of current subscription"
+        },
+        {
+          "id": "B",
+          "text": "Only lists the subscriber is currently subscribed to"
+        },
+        {
+          "id": "C",
+          "text": "All data extensions in the account"
+        },
+        {
+          "id": "D",
+          "text": "Only the All Subscribers list"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Subscription Center pokazuje listy ustawione jako public, niezależnie od tego, czy subskrybent jest na nich zapisany.",
+      "source": "profile-preference-centers.md"
+    },
+    {
+      "id": "q-pc-04",
+      "section": "data-management",
+      "topic": "profile-subscription-center",
+      "type": "truefalse",
+      "question": "The standard Profile Center displays profile attributes marked as Hidden in read-only mode.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "F",
+      "explanation": "Hidden atrybuty w ogóle się nie wyświetlają. Widoczne, ale nieedytowalne są atrybuty Read-Only.",
+      "source": "profile-preference-centers.md"
+    },
+    {
+      "id": "q-pcc-01",
+      "section": "data-management",
+      "topic": "preference-center-considerations",
+      "type": "scenario",
+      "question": "Subscribers often reply to emails asking to be removed from the list. The company wants these requests processed automatically. What should the administrator do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Set Unsubscribe Manual Requests to Yes in Reply Mail Management"
+        },
+        {
+          "id": "B",
+          "text": "Create a suppression list from the Bounce Data View"
+        },
+        {
+          "id": "C",
+          "text": "Enable the Export Email Allowlist"
+        },
+        {
+          "id": "D",
+          "text": "Add a Subscriber Filter to every business unit"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Automatyczne wypisy z odpowiedzi na maile włączasz w Reply Mail Management (Unsubscribe Manual Requests = Yes).",
+      "source": "profile-preference-centers.md"
+    },
+    {
+      "id": "q-pcc-02",
+      "section": "data-management",
+      "topic": "preference-center-considerations",
+      "type": "single",
+      "question": "What determines whether Unsubscribe From All removes a subscriber from one business unit or from the whole Enterprise account?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The Unsubscribe Setting in the business unit properties"
+        },
+        {
+          "id": "B",
+          "text": "The subscriber's preference attributes"
+        },
+        {
+          "id": "C",
+          "text": "The Sender Authentication Package"
+        },
+        {
+          "id": "D",
+          "text": "The send classification of the email"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Zasięg Unsubscribe From All zależy od Unsubscribe Setting we właściwościach BU.",
+      "source": "profile-preference-centers.md"
+    },
+    {
+      "id": "q-pcc-03",
+      "section": "data-management",
+      "topic": "preference-center-considerations",
+      "type": "single",
+      "question": "A company wants a fully custom, responsive preference center that matches its brand. What should be used?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A custom preference center built with CloudPages"
+        },
+        {
+          "id": "B",
+          "text": "BrandBuilder only"
+        },
+        {
+          "id": "C",
+          "text": "The standard Subscription Center with a new logo"
+        },
+        {
+          "id": "D",
+          "text": "An exclusion list"
+        }
+      ],
+      "correct": "A",
+      "explanation": "BrandBuilder zmienia tylko kolory standardowych centrów. Nowoczesny, responsywny UX wymaga custom preference center w CloudPages.",
+      "source": "profile-preference-centers.md"
+    },
+    {
+      "id": "q-pcc-04",
+      "section": "data-management",
+      "topic": "preference-center-considerations",
+      "type": "truefalse",
+      "question": "With one-click unsubscribe, clicking Unsubscribe in the email removes the subscriber from the list used for the send without visiting the Subscription Center.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "T",
+      "explanation": "One-click unsubscribe (%%unsub_center_url%%) wypisuje od razu z listy użytej do wysyłki.",
+      "source": "profile-preference-centers.md"
+    },
+    {
+      "id": "q-k2u-01",
+      "section": "data-management",
+      "topic": "contact-delete",
+      "type": "single",
+      "question": "Which data remains intact in the Send Log data extension after a Contact Delete request?",
+      "options": [
+        {
+          "id": "A",
+          "text": "General tracking data at the job level"
+        },
+        {
+          "id": "B",
+          "text": "The deleted contact's email address"
+        },
+        {
+          "id": "C",
+          "text": "The deleted contact's open and click history"
+        },
+        {
+          "id": "D",
+          "text": "All profile attributes of the contact"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Po Contact Delete w Send Log zostają tylko agregaty wysyłki na poziomie joba, bez danych usuniętej osoby.",
+      "source": "fiszki-k2u.md"
+    },
+    {
+      "id": "q-k2u-02",
+      "section": "data-management",
+      "topic": "contact-model-scenarios",
+      "type": "single",
+      "question": "Which report shows the total number of unique contacts across all marketing channels?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Contacts Counts"
+        },
+        {
+          "id": "B",
+          "text": "Send Log"
+        },
+        {
+          "id": "C",
+          "text": "Bounce Data View"
+        },
+        {
+          "id": "D",
+          "text": "Audit Trail"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Contacts Counts w Analytics Builder liczy unikalne kontakty: kontakt w kilku kanałach liczony jest raz.",
+      "source": "fiszki-k2u.md"
+    },
+    {
+      "id": "q-k2u-03",
+      "section": "data-management",
+      "topic": "file-transfer-safehouse",
+      "type": "single",
+      "question": "Where is a decrypted file stored once a File Transfer activity completes in Automation Studio?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Safehouse"
+        },
+        {
+          "id": "B",
+          "text": "Enhanced FTP Import folder"
+        },
+        {
+          "id": "C",
+          "text": "Content Builder"
+        },
+        {
+          "id": "D",
+          "text": "Shared Data Extensions folder"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Safehouse to tymczasowe, bezpieczne miejsce na pliki odszyfrowane i rozpakowane (usuwane po 21 dniach).",
+      "source": "fiszki-k2u.md"
+    },
+    {
+      "id": "q-k2u-04",
+      "section": "data-management",
+      "topic": "relationships-keys",
+      "type": "single",
+      "question": "Which keys should be used to manage and relate contacts to ensure consistent identification of subscribers across multiple channels?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Contact Keys"
+        },
+        {
+          "id": "B",
+          "text": "Primary Keys of each data extension"
+        },
+        {
+          "id": "C",
+          "text": "Email addresses"
+        },
+        {
+          "id": "D",
+          "text": "External Keys of the user"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Contact Key to jeden identyfikator, który łączy kontakt w Email, SMS i Push.",
+      "source": "fiszki-k2u.md"
+    },
+    {
+      "id": "q-k2u-05",
+      "section": "data-management",
+      "topic": "publication-suppression-lists",
+      "type": "single",
+      "question": "Which type of list contains subscribers who don't want to receive communications of a particular category?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Suppression List"
+        },
+        {
+          "id": "B",
+          "text": "Publication List"
+        },
+        {
+          "id": "C",
+          "text": "Exclusion List"
+        },
+        {
+          "id": "D",
+          "text": "All Subscribers"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Suppression list zawiera osoby, które nie chcą komunikacji z danej kategorii, np. hard bounce’y z Bounce Data View.",
+      "source": "fiszki-k2u.md"
+    },
+    {
+      "id": "q-k2u-06",
+      "section": "data-management",
+      "topic": "preference-center-considerations",
+      "type": "single",
+      "question": "Which AMPscript function can be used to securely pass information from a subscriber's email to a landing page?",
+      "options": [
+        {
+          "id": "A",
+          "text": "CloudPagesURL()"
+        },
+        {
+          "id": "B",
+          "text": "Lookup()"
+        },
+        {
+          "id": "C",
+          "text": "RedirectTo()"
+        },
+        {
+          "id": "D",
+          "text": "AttributeValue()"
+        }
+      ],
+      "correct": "A",
+      "explanation": "CloudPagesURL() bezpiecznie (szyfrując parametry) przekazuje dane, np. email, na CloudPage preference center.",
+      "source": "fiszki-k2u.md"
+    },
+    {
+      "id": "q-k2u-07",
+      "section": "data-management",
+      "topic": "data-retention",
+      "type": "single",
+      "question": "Which policy can be configured for a data extension to permanently delete the stored records after a specific time period?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Data Retention Policy"
+        },
+        {
+          "id": "B",
+          "text": "Contact Delete"
+        },
+        {
+          "id": "C",
+          "text": "Suppression List"
+        },
+        {
+          "id": "D",
+          "text": "Subscriber Filter"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Data Retention Policy ustawiasz przy tworzeniu DE: okres albo konkretna data, po których rekordy są usuwane.",
+      "source": "fiszki-k2u.md"
+    },
+    {
+      "id": "q-k2u-08",
+      "section": "data-management",
+      "topic": "relationships-keys",
+      "type": "single",
+      "question": "Which key should be used to connect the data in a data extension to existing contact records based on a common field?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Foreign Key"
+        },
+        {
+          "id": "B",
+          "text": "Encryption Key"
+        },
+        {
+          "id": "C",
+          "text": "Primary Key of the Send Log"
+        },
+        {
+          "id": "D",
+          "text": "External Key"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Foreign Key, czyli wspólne pole (np. Customer ID), łączy DE z Contact Key w Data Designer.",
+      "source": "fiszki-k2u.md"
+    },
+    {
+      "id": "q-k2u-09",
+      "section": "data-management",
+      "topic": "data-retention",
+      "type": "single",
+      "question": "Which data retention policy should be utilized to prevent retention of stagnant data?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Row-Based Data Retention Policy"
+        },
+        {
+          "id": "B",
+          "text": "All Records and Data Extension"
+        },
+        {
+          "id": "C",
+          "text": "All Records"
+        },
+        {
+          "id": "D",
+          "text": "No retention policy"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Row-based (Delete option = Individual Records) usuwa każdy wiersz po jego własnym okresie.",
+      "source": "fiszki-k2u.md"
+    },
+    {
+      "id": "q-k2u-10",
+      "section": "data-management",
+      "topic": "file-transfer-safehouse",
+      "type": "single",
+      "question": "Which activity can be used to decrypt files in Automation Studio?",
+      "options": [
+        {
+          "id": "A",
+          "text": "File Transfer"
+        },
+        {
+          "id": "B",
+          "text": "Import File"
+        },
+        {
+          "id": "C",
+          "text": "SQL Query"
+        },
+        {
+          "id": "D",
+          "text": "Data Extract"
+        }
+      ],
+      "correct": "A",
+      "explanation": "File Transfer przenosi plik do Safehouse i go odszyfrowuje albo rozpakowuje przed importem.",
+      "source": "fiszki-k2u.md"
+    },
+    {
+      "id": "q-k2u-11",
+      "section": "data-management",
+      "topic": "profile-preference-attributes",
+      "type": "single",
+      "question": "Which attributes can be created to store information about subscribers' characteristics and preferences?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Profile and Preference Attributes"
+        },
+        {
+          "id": "B",
+          "text": "Data Extension Primary Keys"
+        },
+        {
+          "id": "C",
+          "text": "Send Classifications"
+        },
+        {
+          "id": "D",
+          "text": "Delivery Profiles"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Profile attributes przechowują cechy (np. data urodzenia), a preference attributes to, jak subskrybent woli dostawać maile.",
+      "source": "fiszki-k2u.md"
+    },
+    {
+      "id": "q-k2u-12",
+      "section": "data-management",
+      "topic": "preference-center-considerations",
+      "type": "single",
+      "question": "Where can automatic unsubscribes be enabled in Marketing Cloud Engagement?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Reply Mail Management"
+        },
+        {
+          "id": "B",
+          "text": "Security Settings"
+        },
+        {
+          "id": "C",
+          "text": "Profile Management"
+        },
+        {
+          "id": "D",
+          "text": "Data Designer"
+        }
+      ],
+      "correct": "A",
+      "explanation": "W Reply Mail Management ustawiasz Unsubscribe Manual Requests = Yes (Email Studio albo Setup).",
+      "source": "fiszki-k2u.md"
+    },
+    {
+      "id": "q-ft-01",
+      "section": "data-management",
+      "topic": "file-transfer-safehouse",
+      "type": "truefalse",
+      "question": "Files in the Safehouse are stored temporarily and are deleted after 21 days.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "T",
+      "explanation": "Safehouse to tymczasowe miejsce: pliki odszyfrowane i rozpakowane są usuwane po 21 dniach.",
+      "source": "fiszki-k2u.md"
     }
   ]
 }

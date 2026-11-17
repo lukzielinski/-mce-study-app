@@ -36,6 +36,36 @@
       "section": "data-management",
       "name": "Audience segmentation",
       "source": "contact-model-cz3.md"
+    },
+    {
+      "id": "setup-bu",
+      "section": "setup",
+      "name": "Business units and subscriber filters",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "setup-users",
+      "section": "setup",
+      "name": "Users, roles, permissions and shared items",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "setup-security",
+      "section": "setup",
+      "name": "Security and passwords",
+      "source": "setup-bu-users-roles.md"
+    },
+    {
+      "id": "dm-pref-centers",
+      "section": "data-management",
+      "name": "Lists, attributes, Profile & Preference Centers",
+      "source": "profile-preference-centers.md"
+    },
+    {
+      "id": "dm-import",
+      "section": "data-management",
+      "name": "Data import: File Transfer and Safehouse",
+      "source": "fiszki-k2u.md"
     }
   ],
   "lessons": [
@@ -1969,6 +1999,733 @@
         "q-cms-02",
         "q-cms-03",
         "q-cms-04"
+      ]
+    },
+    {
+      "id": "business-units",
+      "section": "setup",
+      "subtopic": "setup-bu",
+      "title": "Business Units",
+      "icon": "🏢",
+      "source": "setup-bu-users-roles.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Po co są BU?",
+          "body": "Business Units kontrolują **dostęp do informacji i ich współdzielenie**. Są dostępne w kontach **Enterprise 2.0**.\n\n- Firma z kilkoma markami lub oddziałami tworzy BU dla każdej.\n- User w BU ma dostęp do wszystkiego, co utworzono w tym BU.\n- Żeby udostępnić coś innym BU → folder **shared items** (sekcje Content i Subscribers).\n- Strukturę BU dopasowujesz do procesów pracy, danych subskrybentów albo struktury organizacyjnej.",
+          "source": "setup-bu-users-roles.md"
+        },
+        {
+          "type": "steps",
+          "title": "Tworzenie BU",
+          "items": [
+            "Setup → Business Units → Create",
+            "Pola: Name, Description, Time Zone, Date Format, Business Unit Parent",
+            "Email Display Name, Email Reply Address, Physical Address",
+            "Unsubscribe Settings (wypis tylko z BU albo z całego Enterprise)"
+          ],
+          "source": "setup-bu-users-roles.md"
+        },
+        {
+          "type": "table",
+          "title": "Userzy i role w BU",
+          "headers": [
+            "Czynność",
+            "Ścieżka"
+          ],
+          "rows": [
+            [
+              "Dodanie usera do BU",
+              "Setup → Users → user → **Manage Business Units** (domyślny BU + powiązane BU)"
+            ],
+            [
+              "Rola dla BU",
+              "Setup → Business Units → BU → **Manage Roles**: rola trafia do wszystkich userów BU"
+            ],
+            [
+              "Force inheritance",
+              "Rola przypisana też wszystkim **child BU**"
+            ]
+          ],
+          "source": "setup-bu-users-roles.md"
+        },
+        {
+          "type": "mnemonic",
+          "body": "Nowy BU dziedziczy security settings od rodzica, dopóki nie zmienisz w nim żadnego ustawienia. Unsubscribe Settings BU = zasięg „Unsubscribe from All”.",
+          "source": "setup-bu-users-roles.md"
+        }
+      ],
+      "checks": [
+        "q-bu-01",
+        "q-bu-02",
+        "q-bu-03",
+        "q-bu-04",
+        "q-bu-05"
+      ]
+    },
+    {
+      "id": "subscriber-filters",
+      "section": "setup",
+      "subtopic": "setup-bu",
+      "title": "Subscriber Filters",
+      "icon": "🔎",
+      "source": "setup-bu-users-roles.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Co robi Subscriber Filter?",
+          "body": "W Enterprise 2.0 filtr decyduje, **do których subskrybentów z All Subscribers** dany BU ma dostęp i może wysyłać.\n\nŚcieżka: Setup → Business Units → BU → **Define Subscriber Filter**. Kryteria budujesz z warunków i grupowań.",
+          "source": "setup-bu-users-roles.md"
+        },
+        {
+          "type": "table",
+          "title": "Zasady",
+          "headers": [
+            "Zasada",
+            "Szczegół"
+          ],
+          "rows": [
+            [
+              "Kto definiuje",
+              "User z **parent BU** z uprawnieniem **Define Subscriber Filter**"
+            ],
+            [
+              "Kiedy wymagany",
+              "Każdy **child BU**, który ma wysyłać do All Subscribers"
+            ],
+            [
+              "Przykład",
+              "Filtr po atrybucie region: BU „Polska” widzi tylko subskrybentów z Polski"
+            ]
+          ],
+          "source": "setup-bu-users-roles.md"
+        },
+        {
+          "type": "trap",
+          "body": "„Child BU nie może wysłać do All Subscribers” → brakuje **Subscriber Filter** dla tego BU.",
+          "source": "setup-bu-users-roles.md"
+        }
+      ],
+      "checks": [
+        "q-sf-01",
+        "q-sf-02",
+        "q-sf-03"
+      ]
+    },
+    {
+      "id": "users-sftp",
+      "section": "setup",
+      "subtopic": "setup-users",
+      "title": "Users, hasła i SFTP",
+      "icon": "👤",
+      "source": "setup-bu-users-roles.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Zarządzanie userami",
+          "body": "Na stronie **Users** w Setup admin: dodaje userów, zmienia uprawnienia i ustawienia, zmienia i resetuje hasła, wyłącza userów, przypisuje BU.\n\nPola usera: Name, Reply Email Address, Add to From Name Dropdown, Notification Email Address, Username, External Key, Time Zone, Culture Code, API User, Temporary Password.",
+          "source": "setup-bu-users-roles.md"
+        },
+        {
+          "type": "explain",
+          "title": "Wyłączanie usera",
+          "body": "- Zwalnia **licencję** dla kogoś innego.\n- Security record zostaje, więc usera można później **włączyć ponownie**.\n- ❗ Wyłączenie **nie zatrzymuje** automatyzacji ani wysyłek utworzonych przez tego usera.",
+          "source": "setup-bu-users-roles.md"
+        },
+        {
+          "type": "table",
+          "title": "Hasła i SFTP",
+          "headers": [
+            "",
+            "Zasada"
+          ],
+          "rows": [
+            [
+              "Hasło usera",
+              "Max **30 znaków** + konwencje z Security Settings"
+            ],
+            [
+              "Uprawnienia",
+              "Każde można włączyć/wyłączyć dla pojedynczego usera"
+            ],
+            [
+              "Konta SFTP",
+              "Do **10 na MID**: Setup → Data Management → **FTP Accounts**"
+            ],
+            [
+              "Username SFTP",
+              "Domyślnie = **MID** konta"
+            ],
+            [
+              "Hasło SFTP",
+              "Wymagane, zmiana opcją **Reset Password**"
+            ]
+          ],
+          "source": "setup-bu-users-roles.md"
+        },
+        {
+          "type": "warning",
+          "body": "⚠️ W notatkach z Trailhead było jedno hasło FTP na konto, a materiał K2U mówi o do 10 kontach SFTP na MID z osobnymi hasłami. Na egzaminie przy pytaniu o liczbę kont SFTP wybierz 10 na MID.",
+          "source": "setup-bu-users-roles.md"
+        }
+      ],
+      "checks": [
+        "q-user-01",
+        "q-user-02",
+        "q-user-03",
+        "q-user-04",
+        "q-user-05"
+      ]
+    },
+    {
+      "id": "setup-roles",
+      "section": "setup",
+      "subtopic": "setup-users",
+      "title": "Role i uprawnienia w Setup",
+      "icon": "🎭",
+      "source": "setup-bu-users-roles.md",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Role standardowe",
+          "headers": [
+            "Marketing Cloud (5)",
+            "Email Studio (4)"
+          ],
+          "rows": [
+            [
+              "Marketing Cloud Administrator",
+              "Administrator"
+            ],
+            [
+              "Marketing Cloud Viewer",
+              "Content Creator"
+            ],
+            [
+              "Marketing Cloud Channel Manager",
+              "Data Manager"
+            ],
+            [
+              "Marketing Cloud Security Administrator",
+              "Analyst"
+            ],
+            [
+              "Marketing Cloud Content Editor/Publisher",
+              "—"
+            ]
+          ],
+          "source": "setup-bu-users-roles.md"
+        },
+        {
+          "type": "explain",
+          "title": "Jak to działa",
+          "body": "- Role Assignment: Setup → Users → user → **Manage Roles** (bezpośrednio albo w kontekście BU).\n- Custom role: Setup → Roles → **Create**.\n- **Deny** blokuje funkcję niezależnie od innych ról.\n- Administrator i Marketing Cloud Administrator dają dostęp do większości funkcji: **ograniczaj** liczbę takich userów.",
+          "source": "setup-bu-users-roles.md"
+        },
+        {
+          "type": "mnemonic",
+          "body": "„Marketing Cloud …” = cała platforma poza Email Studio. Rola bez prefiksu = Email Studio. Pełny admin = **Administrator + Marketing Cloud Administrator**.",
+          "source": "setup-bu-users-roles.md"
+        },
+        {
+          "type": "trap",
+          "body": "User ma Content Creator + Data Manager + Marketing Cloud Viewer i nie może wysyłać → usuń **Marketing Cloud Viewer** (Deny m.in. na Email Send Wizard, a Deny wygrywa).",
+          "source": "setup-bu-users-roles.md"
+        }
+      ],
+      "checks": [
+        "q-srole-01",
+        "q-srole-02",
+        "q-srole-03",
+        "q-srole-04",
+        "q-srole-05"
+      ]
+    },
+    {
+      "id": "shared-items",
+      "section": "setup",
+      "subtopic": "setup-users",
+      "title": "Shared Items i Shared DE",
+      "icon": "🤝",
+      "source": "setup-bu-users-roles.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Shared Items",
+          "body": "Współdzielenie brandingu, treści i obrazów między BU w koncie **Enterprise 2.0**.\n\n- Shared item: email, template, portfolio, data extension, content area w folderze shared items.\n- Dostęp kontrolują role i uprawnienia.\n- Foldery można współdzielić między BU w tym samym koncie Enterprise 2.0.",
+          "source": "setup-bu-users-roles.md"
+        },
+        {
+          "type": "explain",
+          "title": "Shared Data Extensions",
+          "body": "DE udostępniasz, przenosząc je do folderu **Shared Data Extensions** (lub podfolderu). **Uprawnienia per folder** decydują, które BU mogą DE przeglądać albo aktualizować.",
+          "source": "setup-bu-users-roles.md"
+        },
+        {
+          "type": "scenario",
+          "title": "B2C tak, B2B nie",
+          "problem": "Jeden BU ma widzieć i edytować DE kampanii B2C, ale nie B2B.",
+          "cause": "DE w jednym folderze mają te same uprawnienia.",
+          "solution": "DE B2C i B2B w **osobnych folderach** w Shared Data Extensions, z uprawnieniami per folder.",
+          "source": "setup-bu-users-roles.md"
+        }
+      ],
+      "checks": [
+        "q-shared-01",
+        "q-shared-02",
+        "q-shared-03"
+      ]
+    },
+    {
+      "id": "setup-security",
+      "section": "setup",
+      "subtopic": "setup-security",
+      "title": "Security Settings w Setup",
+      "icon": "🛡️",
+      "source": "setup-bu-users-roles.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Gdzie?",
+          "body": "Setup → Security → **Security Settings**. Sekcje: Session Settings, Username and Logins, Password Policies, Single Sign-On Settings, Data Export Settings, Connection Security, Audit Trail.",
+          "source": "setup-bu-users-roles.md"
+        },
+        {
+          "type": "table",
+          "title": "Najważniejsze ustawienia",
+          "headers": [
+            "Ustawienie",
+            "Co robi"
+          ],
+          "rows": [
+            [
+              "Session Timeout",
+              "Wylogowanie po bezczynności, zalecane **20 min**"
+            ],
+            [
+              "Enable Username and Password for Web Services = No",
+              "Userzy **nie wejdą do API** loginem i hasłem do MC"
+            ],
+            [
+              "Password Policies",
+              "Minimum Length, Complexity, Enforce Password History, Passwords Expire In"
+            ],
+            [
+              "Enforce Export Email Allowlist",
+              "Eksporty tylko na wskazane adresy/domeny (strona Export Email Allowlist)"
+            ],
+            [
+              "Login IP Allowlist",
+              "Blokuje nieautoryzowane IP w **UI i API**"
+            ],
+            [
+              "MFA",
+              "Ochrona przed phishingiem, credential stuffing, przejęciem konta"
+            ]
+          ],
+          "source": "setup-bu-users-roles.md"
+        },
+        {
+          "type": "trap",
+          "body": "Eksporty tylko do domeny firmy → **Export Email Allowlist**. Logowanie tylko z sieci firmy → **Login IP Allowlist**.",
+          "source": "setup-bu-users-roles.md"
+        },
+        {
+          "type": "warning",
+          "body": "⚠️ Checkbox Audit Trail: materiał K2U pisze „Enable Audit Logging Data Collection”, Trailhead „Enable Audit Trail Data Collection”. Rozpoznasz go po słowach „Audit” i „Data Collection”.",
+          "source": "setup-bu-users-roles.md"
+        }
+      ],
+      "checks": [
+        "q-ssec-01",
+        "q-ssec-02",
+        "q-ssec-03",
+        "q-ssec-04",
+        "q-ssec-05"
+      ]
+    },
+    {
+      "id": "setup-scenarios",
+      "section": "setup",
+      "subtopic": "setup-security",
+      "title": "Setup: scenariusze",
+      "icon": "🎬",
+      "source": "setup-bu-users-roles.md",
+      "cards": [
+        {
+          "type": "scenario",
+          "title": "User nie może wysyłać",
+          "problem": "Role: Content Creator, Data Manager, Marketing Cloud Viewer.",
+          "cause": "Viewer ma Deny na Email Send Wizard, a Deny wygrywa.",
+          "solution": "Usuń **Marketing Cloud Viewer**.",
+          "source": "setup-bu-users-roles.md"
+        },
+        {
+          "type": "scenario",
+          "title": "Urlop rodzicielski, mało licencji",
+          "problem": "Campaign manager idzie na długi urlop, zastępca potrzebuje pełnych uprawnień admina.",
+          "cause": "Brak wolnych licencji.",
+          "solution": "**Wyłącz** konto managera, utwórz usera zastępcy z rolami **Administrator + Marketing Cloud Administrator**. Po powrocie managera włączysz go ponownie.",
+          "source": "setup-bu-users-roles.md"
+        },
+        {
+          "type": "scenario",
+          "title": "API i SFTP",
+          "problem": "Zakaz wejścia do API loginem i hasłem + zmiana hasła głównego konta SFTP.",
+          "cause": "Dwa osobne ustawienia.",
+          "solution": "Web Services = **No** w Security Settings. Hasło SFTP: Setup → Data Management → FTP Accounts → **Reset Password**.",
+          "source": "setup-bu-users-roles.md"
+        },
+        {
+          "type": "trap",
+          "body": "Pułapki: force inheritance = rola także w child BU. Child BU bez Subscriber Filter nie wyśle do All Subscribers. Wyłączenie usera nie zatrzymuje automatyzacji. Hasło usera max 30 znaków. SFTP: do 10 kont na MID.",
+          "source": "setup-bu-users-roles.md"
+        }
+      ],
+      "checks": [
+        "q-sscn-01",
+        "q-sscn-02",
+        "q-sscn-03"
+      ]
+    },
+    {
+      "id": "lists-all-subscribers",
+      "section": "data-management",
+      "subtopic": "dm-pref-centers",
+      "title": "Listy i All Subscribers",
+      "icon": "📋",
+      "source": "profile-preference-centers.md",
+      "cards": [
+        {
+          "type": "warning",
+          "body": "⚠️ Przypisanie Profile & Preference Centers do działu egzaminu jest do sprawdzenia z Exam Guide (Setup albo Channel Management). W apce temat jest w Data Management, razem z resztą modułu K2U o Contact Model.",
+          "source": "profile-preference-centers.md"
+        },
+        {
+          "type": "explain",
+          "title": "Lista",
+          "body": "Zbiór subskrybentów. Zależnie od typu: **audience wysyłki** albo mechanizm do **przechwytywania wypisów** przy wysyłce do Data Extension.\n\n- Subscriber lists do segmentacji (newsletter, kupony, ogłoszenia).\n- Subskrybentów dodajesz pojedynczo albo importem.",
+          "source": "profile-preference-centers.md"
+        },
+        {
+          "type": "table",
+          "title": "All Subscribers",
+          "headers": [
+            "Zasada",
+            "Szczegół"
+          ],
+          "rows": [
+            [
+              "Czym jest",
+              "Master list wszystkich subskrybentów w Email Studio"
+            ],
+            [
+              "Dodanie do listy",
+              "= od razu dodanie do All Subscribers"
+            ],
+            [
+              "Subskrybent z DE",
+              "Trafia do All Subscribers przy **pierwszej wysyłce** do niego"
+            ],
+            [
+              "Wypis z All Subscribers",
+              "= wypis ze **wszystkich** list i grup"
+            ],
+            [
+              "Przywrócenie Active",
+              "**Nie** zapisuje z powrotem na listy: potrzebny osobny opt-in"
+            ]
+          ],
+          "source": "profile-preference-centers.md"
+        },
+        {
+          "type": "trap",
+          "body": "„Przywrócono Active w All Subscribers, a subskrybent dalej nie dostaje newslettera” → trzeba osobnego **opt-in na listę** newslettera.",
+          "source": "profile-preference-centers.md"
+        }
+      ],
+      "checks": [
+        "q-list-01",
+        "q-list-02",
+        "q-list-03",
+        "q-list-04"
+      ]
+    },
+    {
+      "id": "publication-suppression-lists",
+      "section": "data-management",
+      "subtopic": "dm-pref-centers",
+      "title": "Publication, Suppression, Exclusion",
+      "icon": "🗂️",
+      "source": "profile-preference-centers.md",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Trzy typy list",
+          "headers": [
+            "Lista",
+            "Po ludzku",
+            "Przykład"
+          ],
+          "rows": [
+            [
+              "Publication",
+              "Kategorie maili/SMS, obsługuje opt-out z danej kategorii",
+              "Wypis z newslettera = tylko z newslettera"
+            ],
+            [
+              "Suppression",
+              "Osoby, które nie chcą komunikacji z danej kategorii",
+              "Hard bounce’y z zapytania do Bounce Data View"
+            ],
+            [
+              "Exclusion",
+              "Lista/grupa/DE wybrana przy wysyłce, żeby kogoś pominąć",
+              "Osoby, które już dostały ten mail"
+            ]
+          ],
+          "source": "profile-preference-centers.md"
+        },
+        {
+          "type": "mnemonic",
+          "body": "Publication = „na co jestem zapisany”. Suppression = „do kogo nigdy nie wysyłać”. Exclusion = „tym razem pomiń”.",
+          "source": "profile-preference-centers.md"
+        },
+        {
+          "type": "trap",
+          "body": "Dobra praktyka: do zarządzania preferencjami używaj **albo** publication, **albo** suppression lists, nie obu naraz.",
+          "source": "profile-preference-centers.md"
+        }
+      ],
+      "checks": [
+        "q-pub-01",
+        "q-pub-02",
+        "q-pub-03",
+        "q-pub-04"
+      ]
+    },
+    {
+      "id": "profile-preference-attributes",
+      "section": "data-management",
+      "subtopic": "dm-pref-centers",
+      "title": "Profile i Preference Attributes",
+      "icon": "🏷️",
+      "source": "profile-preference-centers.md",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Dwa typy atrybutów",
+          "headers": [
+            "",
+            "Profile",
+            "Preference"
+          ],
+          "rows": [
+            [
+              "Co przechowuje",
+              "Cechy subskrybenta (data urodzenia, email)",
+              "Jak woli dostawać maile"
+            ],
+            [
+              "Postać",
+              "Text / Numeric / Date",
+              "Tak / nie"
+            ],
+            [
+              "Domyślne",
+              "Full Name, Email, UserDefined",
+              "HTML Email = Yes"
+            ],
+            [
+              "Data Type, Min/Max Length",
+              "✅",
+              "❌"
+            ]
+          ],
+          "source": "profile-preference-centers.md"
+        },
+        {
+          "type": "explain",
+          "title": "Ustawienia profile attributes",
+          "body": "Tworzenie: Email Studio → Subscribers → **Profile Management** / **Preference Management**.\n\n- **Hidden**: niewidoczny i nieedytowalny w Profile Center.\n- **Read-Only**: widoczny, ale nieedytowalny.\n- **Required**: wymagany przy tworzeniu/imporcie subskrybentów.",
+          "source": "profile-preference-centers.md"
+        },
+        {
+          "type": "explain",
+          "title": "Skąd dane?",
+          "body": "Wartości uzupełniają się przy tworzeniu w UI, imporcie albo przez API. Subskrybent sam poda je przez landing pages ze **Smart Capture** albo HTML z AMPscriptem/SSJS.",
+          "source": "profile-preference-centers.md"
+        },
+        {
+          "type": "trap",
+          "body": "Hidden vs Read-Only: Hidden = **niewidoczny**, Read-Only = **widoczny**, ale bez edycji.",
+          "source": "profile-preference-centers.md"
+        }
+      ],
+      "checks": [
+        "q-attr-01",
+        "q-attr-02",
+        "q-attr-03",
+        "q-attr-04"
+      ]
+    },
+    {
+      "id": "profile-subscription-center",
+      "section": "data-management",
+      "subtopic": "dm-pref-centers",
+      "title": "Profile Center i Subscription Center",
+      "icon": "🪪",
+      "source": "profile-preference-centers.md",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Dwa centra",
+          "headers": [
+            "",
+            "Profile Center",
+            "Subscription Center"
+          ],
+          "rows": [
+            [
+              "Do czego",
+              "Dane osobowe subskrybenta",
+              "Subskrypcje list ustawionych jako **public**"
+            ],
+            [
+              "Pokazuje",
+              "Tylko atrybuty nie-Hidden, edycja tylko nie Read-Only",
+              "Available Publications + Unsubscribe from All"
+            ],
+            [
+              "Kod linku",
+              "%%profile_center_url%%",
+              "%%subscription_center_url%%"
+            ],
+            [
+              "Wg materiału",
+              "Link wymagany w commercial sends",
+              "Link zalecany"
+            ]
+          ],
+          "source": "profile-preference-centers.md"
+        },
+        {
+          "type": "explain",
+          "title": "Gdzie lądują zmiany?",
+          "body": "Zmiany z Profile Center zapisują się w **All Subscribers**. Zapisywanie ich w DE **nie jest wspierane**. Jeden zestaw wartości na Subscriber Key.",
+          "source": "profile-preference-centers.md"
+        },
+        {
+          "type": "warning",
+          "body": "⚠️ SFMC przy commercial send akceptuje kilka linków (profile, subscription albo unsub center). Na egzaminie trzymaj się materiału: Profile Center link = required.",
+          "source": "profile-preference-centers.md"
+        },
+        {
+          "type": "trap",
+          "body": "„Subskrybent zmienił dane w Profile Center, a DE ich nie pokazuje” → tak ma być: zmiany idą do **All Subscribers**.",
+          "source": "profile-preference-centers.md"
+        }
+      ],
+      "checks": [
+        "q-pc-01",
+        "q-pc-02",
+        "q-pc-03",
+        "q-pc-04"
+      ]
+    },
+    {
+      "id": "preference-center-considerations",
+      "section": "data-management",
+      "subtopic": "dm-pref-centers",
+      "title": "Centra preferencji: zasady i wypisy",
+      "icon": "🚪",
+      "source": "profile-preference-centers.md",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Zasady użycia",
+          "headers": [
+            "Punkt",
+            "Po ludzku"
+          ],
+          "rows": [
+            [
+              "CloudPages",
+              "Własne (custom) profile / preference center z landing pages"
+            ],
+            [
+              "BrandBuilder",
+              "W Setup: kolory centrów na podstawie logo. Responsywny UX = custom preference management"
+            ],
+            [
+              "CloudPagesURL()",
+              "Funkcja AMPscript: **bezpiecznie** przekazuje dane z maila na CloudPage"
+            ],
+            [
+              "Unsubscribe From All",
+              "Wypis z BU albo z całego konta, zależnie od **Unsubscribe Setting** BU"
+            ],
+            [
+              "One-Click Unsubscribe",
+              "%%unsub_center_url%%: wypis od razu z listy wysyłki"
+            ]
+          ],
+          "source": "profile-preference-centers.md"
+        },
+        {
+          "type": "explain",
+          "title": "Automatyczne wypisy",
+          "body": "Subskrybent odpisuje „usuńcie mnie z listy”? Ustaw **Unsubscribe Manual Requests = Yes** na stronie **Reply Mail Management** (Email Studio albo Setup). RMM to jeden z 5 elementów SAP.",
+          "source": "profile-preference-centers.md"
+        },
+        {
+          "type": "mnemonic",
+          "body": "CloudPagesURL() szyfruje parametry linku, tak jak MicrositeURL(): Subscriber Key nie leci jawnie.",
+          "source": "profile-preference-centers.md"
+        }
+      ],
+      "checks": [
+        "q-pcc-01",
+        "q-pcc-02",
+        "q-pcc-03",
+        "q-pcc-04"
+      ]
+    },
+    {
+      "id": "file-transfer-safehouse",
+      "section": "data-management",
+      "subtopic": "dm-import",
+      "title": "File Transfer i Safehouse",
+      "icon": "📦",
+      "source": "fiszki-k2u.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "File Transfer activity",
+          "body": "Aktywność w **Automation Studio**, która przenosi plik do **Safehouse** i go **odszyfrowuje** albo **rozpakowuje** przed importem.",
+          "source": "fiszki-k2u.md"
+        },
+        {
+          "type": "explain",
+          "title": "Safehouse",
+          "body": "Tymczasowe, bezpieczne miejsce na pliki odszyfrowane i rozpakowane. Pliki są usuwane po **21 dniach**.",
+          "source": "fiszki-k2u.md"
+        },
+        {
+          "type": "steps",
+          "title": "Typowy import zaszyfrowanego pliku",
+          "items": [
+            "Plik trafia na SFTP",
+            "File Transfer: odszyfrowanie/rozpakowanie → Safehouse",
+            "Import File: dane z Safehouse do DE"
+          ],
+          "source": "fiszki-k2u.md"
+        }
+      ],
+      "checks": [
+        "q-k2u-03",
+        "q-k2u-10",
+        "q-ft-01"
       ]
     }
   ]
