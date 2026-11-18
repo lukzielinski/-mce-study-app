@@ -6418,6 +6418,1174 @@
       "correct": "T",
       "explanation": "Safehouse to tymczasowe miejsce: pliki odszyfrowane i rozpakowane są usuwane po 21 dniach.",
       "source": "fiszki-k2u.md"
+    },
+    {
+      "id": "q-mcc-01",
+      "section": "setup",
+      "topic": "mc-connect",
+      "type": "scenario",
+      "question": "An administrator is preparing to install Marketing Cloud Connect, but Subscriber Key is not enabled in the Marketing Cloud Engagement account. What should the administrator do first?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Install the managed package and enable Subscriber Key later"
+        },
+        {
+          "id": "B",
+          "text": "Complete a Subscriber Key migration"
+        },
+        {
+          "id": "C",
+          "text": "Create a Synchronized Data Source for contacts"
+        },
+        {
+          "id": "D",
+          "text": "Assign the Marketing Cloud for AppExchange Admin permission"
+        }
+      ],
+      "correct": "B",
+      "explanation": "Subscriber Key jest wymagany przed połączeniem. Jeśli nie jest włączony, najpierw migracja Subscriber Key.",
+      "source": "setup-integrations-home-extensions.md"
+    },
+    {
+      "id": "q-mcc-02",
+      "section": "setup",
+      "topic": "mc-connect",
+      "type": "multi",
+      "question": "Which TWO licenses does a user need to use Marketing Cloud Connect? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Marketing Cloud Engagement license"
+        },
+        {
+          "id": "B",
+          "text": "Sales Cloud or Service Cloud license"
+        },
+        {
+          "id": "C",
+          "text": "Query Studio license"
+        },
+        {
+          "id": "D",
+          "text": "Distributed Marketing license"
+        }
+      ],
+      "correct": [
+        "A",
+        "B"
+      ],
+      "explanation": "MC Connect wymaga licencji Marketing Cloud Engagement oraz licencji Sales Cloud albo Service Cloud.",
+      "source": "setup-integrations-home-extensions.md"
+    },
+    {
+      "id": "q-mcc-03",
+      "section": "setup",
+      "topic": "mc-connect",
+      "type": "truefalse",
+      "question": "Marketing Cloud Connect can connect one Marketing Cloud Engagement account to one or multiple Salesforce CRM orgs.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "T",
+      "explanation": "Relacja: jedno konto Engagement ↔ jeden lub wiele orgów Salesforce CRM (multi-org z zastrzeżeniami).",
+      "source": "setup-integrations-home-extensions.md"
+    },
+    {
+      "id": "q-mcc-04",
+      "section": "setup",
+      "topic": "mc-connect",
+      "type": "multi",
+      "question": "Which TWO system users are required for Marketing Cloud Connect? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Marketing Cloud Connect API user"
+        },
+        {
+          "id": "B",
+          "text": "CRM API user"
+        },
+        {
+          "id": "C",
+          "text": "SFTP user"
+        },
+        {
+          "id": "D",
+          "text": "Distributed Marketing user"
+        }
+      ],
+      "correct": [
+        "A",
+        "B"
+      ],
+      "explanation": "Wymagani są dwaj system users: Marketing Cloud Connect API user i CRM API user.",
+      "source": "setup-integrations-home-extensions.md"
+    },
+    {
+      "id": "q-mcp-01",
+      "section": "setup",
+      "topic": "mc-connect-permissions",
+      "type": "scenario",
+      "question": "A Sales Cloud user at Cosmic Technologies sees the error \"Insufficient User Permissions. You have not been designated as an Integrated Marketing Cloud user.\" on the Marketing Cloud tab. What should the administrator do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Add the user to the Login IP Allowlist"
+        },
+        {
+          "id": "B",
+          "text": "Assign the Marketing Cloud for AppExchange User permission"
+        },
+        {
+          "id": "C",
+          "text": "Create a Custom Profile Center"
+        },
+        {
+          "id": "D",
+          "text": "Assign a Query Studio license"
+        }
+      ],
+      "correct": "B",
+      "explanation": "Marketing Cloud for AppExchange User daje dostęp do zakładki Marketing Cloud w CRM i możliwość wysyłania.",
+      "source": "setup-integrations-home-extensions.md"
+    },
+    {
+      "id": "q-mcp-02",
+      "section": "setup",
+      "topic": "mc-connect-permissions",
+      "type": "match",
+      "question": "Match each Marketing Cloud Connect permission with what it allows.",
+      "options": {
+        "left": [
+          {
+            "id": "1",
+            "text": "Marketing Cloud for AppExchange User"
+          },
+          {
+            "id": "2",
+            "text": "Marketing Cloud for AppExchange Admin"
+          }
+        ],
+        "right": [
+          {
+            "id": "a",
+            "text": "Access to the Marketing Cloud tab and the ability to send"
+          },
+          {
+            "id": "b",
+            "text": "View all data and send to any contact, lead, campaign or report"
+          }
+        ]
+      },
+      "correct": {
+        "1": "a",
+        "2": "b"
+      },
+      "explanation": "User = dostęp do zakładki i wysyłka. Admin = wszystkie dane i wysyłka do wszystkiego.",
+      "source": "setup-integrations-home-extensions.md"
+    },
+    {
+      "id": "q-mcp-03",
+      "section": "setup",
+      "topic": "mc-connect-permissions",
+      "type": "scenario",
+      "question": "Individual email results are not appearing in Sales Cloud for a specific send, although Marketing Cloud Connect is working correctly. What should the administrator check?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Whether the sending data extension is stored in the Salesforce Data Extensions folder"
+        },
+        {
+          "id": "B",
+          "text": "Whether the Standard Profile Center is enabled"
+        },
+        {
+          "id": "C",
+          "text": "Whether the installed package uses the server-to-server integration type"
+        },
+        {
+          "id": "D",
+          "text": "Whether Parameter Manager is configured for the business unit"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Individual email results wracają do CRM tylko przy wysyłce z DE w folderze Salesforce Data Extensions (SFDE).",
+      "source": "setup-integrations-home-extensions.md"
+    },
+    {
+      "id": "q-sds-01",
+      "section": "setup",
+      "topic": "synchronized-data-sources",
+      "type": "scenario",
+      "question": "Cosmic Solutions wants to segment audiences based on Sales Cloud contacts. Marketing Cloud Connect is configured. How should the Contact object be synchronized?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Contact Builder > Data Sources > Synchronized tab > select the connected source > Set Up Object"
+        },
+        {
+          "id": "B",
+          "text": "Email Studio > Subscribers > Import > select the Contact object"
+        },
+        {
+          "id": "C",
+          "text": "Setup > Apps > Installed Packages > add an API Integration component"
+        },
+        {
+          "id": "D",
+          "text": "Automation Studio > File Transfer activity > Contact object"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Obiekt synchronizujesz w Contact Builder → Data Sources → Synchronized, przyciskiem Set Up Object.",
+      "source": "setup-integrations-home-extensions.md"
+    },
+    {
+      "id": "q-sds-02",
+      "section": "setup",
+      "topic": "synchronized-data-sources",
+      "type": "scenario",
+      "question": "A company wants to synchronize only selected contacts from Sales Cloud to Marketing Cloud Engagement. Which filter option should be used?",
+      "options": [
+        {
+          "id": "A",
+          "text": "All records with an email address"
+        },
+        {
+          "id": "B",
+          "text": "All records with the selected Boolean value of an attribute"
+        },
+        {
+          "id": "C",
+          "text": "All records created since the specified date"
+        },
+        {
+          "id": "D",
+          "text": "All records"
+        }
+      ],
+      "correct": "B",
+      "explanation": "Atrybut Boolean (True/False) pozwala wskazać dokładnie, które rekordy mają być synchronizowane.",
+      "source": "setup-integrations-home-extensions.md"
+    },
+    {
+      "id": "q-sds-03",
+      "section": "setup",
+      "topic": "synchronized-data-sources",
+      "type": "multi",
+      "question": "Which TWO are filter options available when setting up a synchronized object? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "All records with an email address"
+        },
+        {
+          "id": "B",
+          "text": "All records created since the specified date"
+        },
+        {
+          "id": "C",
+          "text": "All records with an open opportunity"
+        },
+        {
+          "id": "D",
+          "text": "All records owned by the integration user"
+        }
+      ],
+      "correct": [
+        "A",
+        "B"
+      ],
+      "explanation": "Opcje filtrów: All records, with an email address, created since a date, with a selected Boolean value.",
+      "source": "setup-integrations-home-extensions.md"
+    },
+    {
+      "id": "q-api-01",
+      "section": "setup",
+      "topic": "apis-installed-packages",
+      "type": "multi",
+      "question": "A developer needs to build an integration that adds contacts to a journey and sends push notifications. Which API and setup should be used? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "REST API"
+        },
+        {
+          "id": "B",
+          "text": "SOAP API"
+        },
+        {
+          "id": "C",
+          "text": "An installed package with an API Integration component"
+        },
+        {
+          "id": "D",
+          "text": "A Synchronized Data Source"
+        }
+      ],
+      "correct": [
+        "A",
+        "C"
+      ],
+      "explanation": "Journey Builder i MobilePush to REST API, a aplikacja zewnętrzna łączy się przez installed package z komponentem API Integration.",
+      "source": "setup-integrations-home-extensions.md"
+    },
+    {
+      "id": "q-api-02",
+      "section": "setup",
+      "topic": "apis-installed-packages",
+      "type": "single",
+      "question": "Which authentication method is used by both the REST and SOAP APIs in Marketing Cloud Engagement?",
+      "options": [
+        {
+          "id": "A",
+          "text": "OAuth 2.0 with a Client ID and Client Secret"
+        },
+        {
+          "id": "B",
+          "text": "Basic authentication with the Marketing Cloud username and password"
+        },
+        {
+          "id": "C",
+          "text": "SFTP key authentication"
+        },
+        {
+          "id": "D",
+          "text": "SAML single sign-on"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Oba API używają OAuth 2.0: Client ID i Client Secret z installed package, potem token OAuth.",
+      "source": "setup-integrations-home-extensions.md"
+    },
+    {
+      "id": "q-api-03",
+      "section": "setup",
+      "topic": "apis-installed-packages",
+      "type": "match",
+      "question": "Match each API with its typical use.",
+      "options": {
+        "left": [
+          {
+            "id": "1",
+            "text": "REST API"
+          },
+          {
+            "id": "2",
+            "text": "SOAP API"
+          }
+        ],
+        "right": [
+          {
+            "id": "a",
+            "text": "Functionality across all Marketing Cloud apps, transactional messages, event notifications"
+          },
+          {
+            "id": "b",
+            "text": "New functionality in Email Studio or an existing integration"
+          }
+        ]
+      },
+      "correct": {
+        "1": "a",
+        "2": "b"
+      },
+      "explanation": "REST = „Reszta” platformy. SOAP = Email Studio i istniejące integracje.",
+      "source": "setup-integrations-home-extensions.md"
+    },
+    {
+      "id": "q-api-04",
+      "section": "setup",
+      "topic": "apis-installed-packages",
+      "type": "multi",
+      "question": "Which THREE integration types can be selected for an API Integration component in an installed package? (Choose 3)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Public app"
+        },
+        {
+          "id": "B",
+          "text": "Web app"
+        },
+        {
+          "id": "C",
+          "text": "Server-to-server"
+        },
+        {
+          "id": "D",
+          "text": "Peer-to-peer"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "Integration types: public app, web app i server-to-server.",
+      "source": "setup-integrations-home-extensions.md"
+    },
+    {
+      "id": "q-iscn-01",
+      "section": "setup",
+      "topic": "integrations-scenarios",
+      "type": "scenario",
+      "question": "Cosmic Learning Solutions has an external application that must use the REST API. How should authentication be configured?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Create an installed package in Setup and add an API Integration component"
+        },
+        {
+          "id": "B",
+          "text": "Share the Marketing Cloud administrator's username and password with the application"
+        },
+        {
+          "id": "C",
+          "text": "Create a Synchronized Data Source for the application"
+        },
+        {
+          "id": "D",
+          "text": "Enable Distributed Marketing for the application"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Integrację API dla aplikacji zewnętrznej robisz przez installed package z komponentem API Integration (Client ID i Secret).",
+      "source": "setup-integrations-home-extensions.md"
+    },
+    {
+      "id": "q-iscn-02",
+      "section": "setup",
+      "topic": "integrations-scenarios",
+      "type": "scenario",
+      "question": "Cosmic Electronics uses Marketing Cloud Connect in a multi-org configuration. Which profile center setup should be used for its business units?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The Standard Profile Center in every business unit"
+        },
+        {
+          "id": "B",
+          "text": "Custom Profile Centers, with at most one per business unit"
+        },
+        {
+          "id": "C",
+          "text": "One Standard Profile Center shared by all orgs"
+        },
+        {
+          "id": "D",
+          "text": "No profile center, because multi-org manages unsubscribes in CRM"
+        }
+      ],
+      "correct": "B",
+      "explanation": "Przy multi-org Standard Profile Center nie jest wspierany. Używasz Custom Profile Centers, jeden na BU.",
+      "source": "setup-integrations-home-extensions.md"
+    },
+    {
+      "id": "q-iscn-03",
+      "section": "setup",
+      "topic": "integrations-scenarios",
+      "type": "truefalse",
+      "question": "Individual email tracking results are returned to Salesforce CRM only when the send uses a data extension in the Salesforce Data Extensions folder.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "T",
+      "explanation": "Tracking pojedynczych wyników wraca do CRM tylko przy wysyłce z SFDE.",
+      "source": "setup-integrations-home-extensions.md"
+    },
+    {
+      "id": "q-home-01",
+      "section": "setup",
+      "topic": "setup-home",
+      "type": "multi",
+      "question": "Which THREE elements are available in Setup Home? (Choose 3)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Metrics"
+        },
+        {
+          "id": "B",
+          "text": "Setup Assistant"
+        },
+        {
+          "id": "C",
+          "text": "Resources"
+        },
+        {
+          "id": "D",
+          "text": "Query Studio"
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "Setup Home = Metrics, Setup Assistant i Resources. Query Studio to aplikacja z AppExchange.",
+      "source": "setup-integrations-home-extensions.md"
+    },
+    {
+      "id": "q-home-02",
+      "section": "setup",
+      "topic": "setup-home",
+      "type": "truefalse",
+      "question": "The Setup Home metrics include the total number of content pieces, including shared assets.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "T",
+      "explanation": "Metrics pokazują łączną liczbę userów i elementów treści, w tym shared assets.",
+      "source": "setup-integrations-home-extensions.md"
+    },
+    {
+      "id": "q-ext-01",
+      "section": "setup",
+      "topic": "extension-tracking",
+      "type": "scenario",
+      "question": "A company wants UTM parameters to be automatically appended to links in all emails sent from a business unit. Which feature should the administrator configure?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Einstein Email Recommendations"
+        },
+        {
+          "id": "B",
+          "text": "Collect Tracking Code"
+        },
+        {
+          "id": "C",
+          "text": "Parameter Manager"
+        },
+        {
+          "id": "D",
+          "text": "Distributed Marketing"
+        }
+      ],
+      "correct": "C",
+      "explanation": "Parameter Manager dokleja parametry (np. UTM) do linków we wszystkich mailach z BU.",
+      "source": "setup-integrations-home-extensions.md"
+    },
+    {
+      "id": "q-ext-02",
+      "section": "setup",
+      "topic": "extension-tracking",
+      "type": "multi",
+      "question": "Which TWO are levels at which Web Analytics Connector parameters can be set? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Email"
+        },
+        {
+          "id": "B",
+          "text": "Subscriber"
+        },
+        {
+          "id": "C",
+          "text": "Journey"
+        },
+        {
+          "id": "D",
+          "text": "Automation"
+        }
+      ],
+      "correct": [
+        "A",
+        "B"
+      ],
+      "explanation": "Poziomy WAC: Account, Email, Subscriber, Link.",
+      "source": "setup-integrations-home-extensions.md"
+    },
+    {
+      "id": "q-ext-03",
+      "section": "setup",
+      "topic": "extension-tracking",
+      "type": "single",
+      "question": "Which extension product allows journey activity to be tracked and analyzed in a Google Analytics account?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Google Analytics Integration"
+        },
+        {
+          "id": "B",
+          "text": "Einstein Web Recommendations"
+        },
+        {
+          "id": "C",
+          "text": "Query Studio"
+        },
+        {
+          "id": "D",
+          "text": "Distributed Marketing"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Google Analytics Integration śledzi i analizuje aktywność w journeys przez konto Google Analytics.",
+      "source": "setup-integrations-home-extensions.md"
+    },
+    {
+      "id": "q-ein-01",
+      "section": "setup",
+      "topic": "extension-einstein-dm",
+      "type": "match",
+      "question": "Match each Einstein Web Recommendations code with its purpose.",
+      "options": {
+        "left": [
+          {
+            "id": "1",
+            "text": "Collect Tracking Code"
+          },
+          {
+            "id": "2",
+            "text": "Einstein Web Recommendations code"
+          }
+        ],
+        "right": [
+          {
+            "id": "a",
+            "text": "Gathers behavioral data and passes it to Marketing Cloud"
+          },
+          {
+            "id": "b",
+            "text": "Calls and displays recommendations in a placeholder on the page"
+          }
+        ]
+      },
+      "correct": {
+        "1": "a",
+        "2": "b"
+      },
+      "explanation": "Collect Tracking Code = wejście (zbiera dane). Recommendations code = wyjście (wyświetla).",
+      "source": "setup-integrations-home-extensions.md"
+    },
+    {
+      "id": "q-ein-02",
+      "section": "setup",
+      "topic": "extension-einstein-dm",
+      "type": "scenario",
+      "question": "Sales Cloud users and partners need to send pre-approved messages and journeys prepared by corporate marketing without having access to Marketing Cloud. Which product should be used?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Distributed Marketing"
+        },
+        {
+          "id": "B",
+          "text": "Query Studio"
+        },
+        {
+          "id": "C",
+          "text": "Web Analytics Connector"
+        },
+        {
+          "id": "D",
+          "text": "Parameter Manager"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Distributed Marketing pozwala business userom i partnerom uruchamiać gotowe wysyłki bez dostępu do MC.",
+      "source": "setup-integrations-home-extensions.md"
+    },
+    {
+      "id": "q-ein-03",
+      "section": "setup",
+      "topic": "extension-einstein-dm",
+      "type": "scenario",
+      "question": "A user cannot access Query Studio although the app is installed. What should the administrator do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Assign a license on the Licenses tab of the Query Studio installed package"
+        },
+        {
+          "id": "B",
+          "text": "Add the Deny permission for Query Studio"
+        },
+        {
+          "id": "C",
+          "text": "Create a Synchronized Data Source"
+        },
+        {
+          "id": "D",
+          "text": "Enable Parameter Manager for the business unit"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Licencje Query Studio przypisujesz w Setup → Installed Packages → Query Studio → Licenses.",
+      "source": "setup-integrations-home-extensions.md"
+    },
+    {
+      "id": "q-k2u-s01",
+      "section": "setup",
+      "topic": "setup-roles",
+      "type": "single",
+      "question": "Which permission in a role prevents access to a feature, no matter what other roles grant access to that feature?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deny"
+        },
+        {
+          "id": "B",
+          "text": "Allow"
+        },
+        {
+          "id": "C",
+          "text": "Not set"
+        },
+        {
+          "id": "D",
+          "text": "Inherit"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Deny wygrywa z każdym Allow. Rozwiązanie: usuń rolę, która ma Deny (np. Marketing Cloud Viewer).",
+      "source": "fiszki-k2u-setup.md"
+    },
+    {
+      "id": "q-k2u-s02",
+      "section": "setup",
+      "topic": "setup-roles",
+      "type": "single",
+      "question": "In Marketing Cloud Engagement, which standard roles should be assigned to a user to grant full administrator permissions?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Administrator and Marketing Cloud Administrator"
+        },
+        {
+          "id": "B",
+          "text": "Marketing Cloud Administrator and Content Creator"
+        },
+        {
+          "id": "C",
+          "text": "Administrator and Marketing Cloud Viewer"
+        },
+        {
+          "id": "D",
+          "text": "Data Manager and Analyst"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Administrator = całe Email Studio, Marketing Cloud Administrator = reszta platformy.",
+      "source": "fiszki-k2u-setup.md"
+    },
+    {
+      "id": "q-k2u-s03",
+      "section": "setup",
+      "topic": "mc-connect-permissions",
+      "type": "single",
+      "question": "Which permission provides access to the Marketing Cloud Connect interface in Sales Cloud?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Marketing Cloud for AppExchange User Permission"
+        },
+        {
+          "id": "B",
+          "text": "Marketing Cloud Viewer role"
+        },
+        {
+          "id": "C",
+          "text": "API User permission"
+        },
+        {
+          "id": "D",
+          "text": "Query Studio license"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Daje dostęp do zakładki Marketing Cloud w CRM i możliwość wysyłania.",
+      "source": "fiszki-k2u-setup.md"
+    },
+    {
+      "id": "q-k2u-s04",
+      "section": "setup",
+      "topic": "mc-connect-permissions",
+      "type": "single",
+      "question": "When using Marketing Cloud Connect, which type of profile center is not supported in a multi-org configuration?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Standard Profile Center"
+        },
+        {
+          "id": "B",
+          "text": "Custom Profile Center"
+        },
+        {
+          "id": "C",
+          "text": "Subscription Center built on CloudPages"
+        },
+        {
+          "id": "D",
+          "text": "Preference Center built on CloudPages"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Przy multi-org potrzebne są Custom Profile Centers (max jeden na BU).",
+      "source": "fiszki-k2u-setup.md"
+    },
+    {
+      "id": "q-k2u-s05",
+      "section": "setup",
+      "topic": "setup-home",
+      "type": "single",
+      "question": "Where can a Marketing Cloud admin view metrics such as the total number of users in the account?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Setup Home"
+        },
+        {
+          "id": "B",
+          "text": "Audit Trail"
+        },
+        {
+          "id": "C",
+          "text": "Contacts Counts report"
+        },
+        {
+          "id": "D",
+          "text": "Account Settings"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Setup Home – Metrics: userzy, elementy treści, shared assets.",
+      "source": "fiszki-k2u-setup.md"
+    },
+    {
+      "id": "q-k2u-s06",
+      "section": "setup",
+      "topic": "setup-home",
+      "type": "single",
+      "question": "Which tool in Setup Home can be used by a Marketing Cloud admin to set up the data structure?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Setup Assistant"
+        },
+        {
+          "id": "B",
+          "text": "Data Designer"
+        },
+        {
+          "id": "C",
+          "text": "Parameter Manager"
+        },
+        {
+          "id": "D",
+          "text": "Query Studio"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Setup Assistant prowadzi przez konfigurację nowego konta, łącznie ze strukturą danych.",
+      "source": "fiszki-k2u-setup.md"
+    },
+    {
+      "id": "q-k2u-s07",
+      "section": "setup",
+      "topic": "extension-tracking",
+      "type": "single",
+      "question": "What can be used to set up or edit tracking parameters that are automatically appended to links in the emails sent from Marketing Cloud Engagement?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Parameter Manager"
+        },
+        {
+          "id": "B",
+          "text": "Collect Tracking Code"
+        },
+        {
+          "id": "C",
+          "text": "Einstein Email Recommendations"
+        },
+        {
+          "id": "D",
+          "text": "Send Classifications"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Setup → Data Management → Parameter Management, działa dla całego BU (np. UTM).",
+      "source": "fiszki-k2u-setup.md"
+    },
+    {
+      "id": "q-k2u-s08",
+      "section": "setup",
+      "topic": "extension-einstein-dm",
+      "type": "single",
+      "question": "Which extension product enables business users to initiate pre-configured sends created in Journey Builder?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Distributed Marketing"
+        },
+        {
+          "id": "B",
+          "text": "Marketing Cloud Connect"
+        },
+        {
+          "id": "C",
+          "text": "Web Analytics Connector"
+        },
+        {
+          "id": "D",
+          "text": "Einstein Email Recommendations"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Userzy Sales Cloud i partnerzy wysyłają gotowe wiadomości bez dostępu do MC.",
+      "source": "fiszki-k2u-setup.md"
+    },
+    {
+      "id": "q-k2u-s09",
+      "section": "setup",
+      "topic": "setup-security",
+      "type": "single",
+      "question": "Which feature can be utilized to ensure that exported data can only be received by specific email addresses?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Export Email Allowlist"
+        },
+        {
+          "id": "B",
+          "text": "Login IP Allowlist"
+        },
+        {
+          "id": "C",
+          "text": "Domain Allowlist"
+        },
+        {
+          "id": "D",
+          "text": "Reply Mail Management"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Eksporty tylko na wskazane adresy i domeny (np. domena firmy).",
+      "source": "fiszki-k2u-setup.md"
+    },
+    {
+      "id": "q-k2u-s10",
+      "section": "setup",
+      "topic": "shared-items",
+      "type": "single",
+      "question": "Which folder can be used to share data extensions across business units?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Shared Data Extensions"
+        },
+        {
+          "id": "B",
+          "text": "Salesforce Data Extensions"
+        },
+        {
+          "id": "C",
+          "text": "Synchronized Data Extensions"
+        },
+        {
+          "id": "D",
+          "text": "Data Extensions (local)"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Uprawnienia per folder decydują, które BU mogą przeglądać albo aktualizować DE.",
+      "source": "fiszki-k2u-setup.md"
+    },
+    {
+      "id": "q-k2u-s11",
+      "section": "setup",
+      "topic": "apis-installed-packages",
+      "type": "single",
+      "question": "Where can REST or SOAP API integrations be configured in Marketing Cloud Engagement?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Setup > Apps > Installed Packages"
+        },
+        {
+          "id": "B",
+          "text": "Setup > Data Management > Parameter Management"
+        },
+        {
+          "id": "C",
+          "text": "Contact Builder > Data Sources"
+        },
+        {
+          "id": "D",
+          "text": "Email Studio > Admin > Send Management"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Installed package z komponentem API Integration (public app, web app, server-to-server).",
+      "source": "fiszki-k2u-setup.md"
+    },
+    {
+      "id": "q-k2u-s12",
+      "section": "setup",
+      "topic": "synchronized-data-sources",
+      "type": "single",
+      "question": "After setting up Marketing Cloud Connect, what can be created in Contact Builder to sync contact data?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Synchronized Data Source"
+        },
+        {
+          "id": "B",
+          "text": "Shared Data Extension"
+        },
+        {
+          "id": "C",
+          "text": "Data Filter"
+        },
+        {
+          "id": "D",
+          "text": "Attribute Group only"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Contact Builder → Data Sources → Synchronized → Set Up Object.",
+      "source": "fiszki-k2u-setup.md"
+    },
+    {
+      "id": "q-k2u-s13",
+      "section": "setup",
+      "topic": "setup-home",
+      "type": "single",
+      "question": "Which tool guides an admin through the process of configuring a Marketing Cloud Engagement account?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Setup Assistant"
+        },
+        {
+          "id": "B",
+          "text": "Audit Trail"
+        },
+        {
+          "id": "C",
+          "text": "Package Manager"
+        },
+        {
+          "id": "D",
+          "text": "Journey Builder"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Setup Assistant: konfiguracja, struktura danych, treść, wysyłki, analityka.",
+      "source": "fiszki-k2u-setup.md"
+    },
+    {
+      "id": "q-k2u-s14",
+      "section": "setup",
+      "topic": "setup-home",
+      "type": "single",
+      "question": "Where can a Marketing Cloud admin access resources such as Trailhead and release notes?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Setup Home"
+        },
+        {
+          "id": "B",
+          "text": "Content Builder"
+        },
+        {
+          "id": "C",
+          "text": "Installed Packages"
+        },
+        {
+          "id": "D",
+          "text": "Analytics Builder"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Setup Home – Resources: Trailhead, release notes, wydajność i bezpieczeństwo systemu.",
+      "source": "fiszki-k2u-setup.md"
+    },
+    {
+      "id": "q-k2u-s15",
+      "section": "setup",
+      "topic": "extension-einstein-dm",
+      "type": "single",
+      "question": "Which code is used by Einstein Web Recommendations to gather behavioral data and pass it to Marketing Cloud Engagement?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Collect Tracking Code"
+        },
+        {
+          "id": "B",
+          "text": "Einstein Web Recommendations code"
+        },
+        {
+          "id": "C",
+          "text": "Parameter Manager code"
+        },
+        {
+          "id": "D",
+          "text": "AMPscript CloudPagesURL()"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Collect Tracking Code zbiera dane (wejście). Rekomendacje wyświetla Einstein Web Recommendations code.",
+      "source": "fiszki-k2u-setup.md"
+    },
+    {
+      "id": "q-k2u-s16",
+      "section": "setup",
+      "topic": "extension-einstein-dm",
+      "type": "single",
+      "question": "Where can a Marketing Cloud admin assign licenses to users who require access to Query Studio for Marketing Cloud?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Setup > Installed Packages > Query Studio"
+        },
+        {
+          "id": "B",
+          "text": "Setup > Users > Roles"
+        },
+        {
+          "id": "C",
+          "text": "Email Studio > Admin > Account Settings"
+        },
+        {
+          "id": "D",
+          "text": "AppExchange > My Licenses"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Zakładka Licenses w pakiecie Query Studio.",
+      "source": "fiszki-k2u-setup.md"
     }
   ]
 }

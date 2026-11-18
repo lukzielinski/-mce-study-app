@@ -66,6 +66,18 @@
       "section": "data-management",
       "name": "Data import: File Transfer and Safehouse",
       "source": "fiszki-k2u.md"
+    },
+    {
+      "id": "setup-integrations",
+      "section": "setup",
+      "name": "Integrations: Marketing Cloud Connect, APIs and installed packages",
+      "source": "setup-integrations-home-extensions.md"
+    },
+    {
+      "id": "setup-home-ext",
+      "section": "setup",
+      "name": "Setup Home and extension products",
+      "source": "setup-integrations-home-extensions.md"
     }
   ],
   "lessons": [
@@ -2386,6 +2398,444 @@
         "q-sscn-01",
         "q-sscn-02",
         "q-sscn-03"
+      ]
+    },
+    {
+      "id": "mc-connect",
+      "section": "setup",
+      "subtopic": "setup-integrations",
+      "title": "Marketing Cloud Connect: instalacja i wymagania",
+      "icon": "🔗",
+      "source": "setup-integrations-home-extensions.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Czym jest MC Connect",
+          "body": "Łącznik między **Marketing Cloud Engagement** a **Sales Cloud** albo **Service Cloud**. Wymiana danych między chmurami + dostęp do narzędzi engagement bezpośrednio w CRM.\n\nRelacja: **jedno konto Engagement ↔ jeden lub wiele orgów** Salesforce CRM.",
+          "source": "setup-integrations-home-extensions.md"
+        },
+        {
+          "type": "steps",
+          "title": "Instalacja: 6 kroków",
+          "items": [
+            "Review prerequisites",
+            "Install the managed package",
+            "Configure CRM settings",
+            "Configure setup in Marketing Cloud Engagement",
+            "Finalize configuration",
+            "Test the connection"
+          ],
+          "source": "setup-integrations-home-extensions.md"
+        },
+        {
+          "type": "table",
+          "title": "Prerequisites",
+          "headers": [
+            "Wymaganie",
+            "Po ludzku"
+          ],
+          "rows": [
+            [
+              "Licenses",
+              "Licencja Marketing Cloud Engagement **i** Sales/Service Cloud"
+            ],
+            [
+              "Custom Tabs",
+              "4 custom tabs w orgu (Salesforce Classic UI)"
+            ],
+            [
+              "Subscriber Key",
+              "Wymagany. Jeśli nie jest włączony → najpierw Subscriber Key migration"
+            ],
+            [
+              "Users",
+              "2 system users: Marketing Cloud Connect API user + CRM API user"
+            ],
+            [
+              "Managed Package",
+              "Komponenty i aplikacje, dzięki którym połączenie działa"
+            ]
+          ],
+          "source": "setup-integrations-home-extensions.md"
+        },
+        {
+          "type": "trap",
+          "body": "Subscriber Key nie jest włączony? **Nie instalujesz** pakietu „na razie”. Najpierw **migracja Subscriber Key**, dopiero potem łączenie.",
+          "source": "setup-integrations-home-extensions.md"
+        }
+      ],
+      "checks": [
+        "q-mcc-01",
+        "q-mcc-02",
+        "q-mcc-03",
+        "q-mcc-04"
+      ]
+    },
+    {
+      "id": "mc-connect-permissions",
+      "section": "setup",
+      "subtopic": "setup-integrations",
+      "title": "MC Connect: uprawnienia, multi-org i wysyłki z CRM",
+      "icon": "🔑",
+      "source": "setup-integrations-home-extensions.md",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Uprawnienia w CRM",
+          "headers": [
+            "Uprawnienie",
+            "Co daje"
+          ],
+          "rows": [
+            [
+              "Marketing Cloud for AppExchange User",
+              "Dostęp do zakładki Marketing Cloud w CRM i możliwość wysyłania"
+            ],
+            [
+              "Marketing Cloud for AppExchange Admin",
+              "Widzi wszystkie dane i wysyła do dowolnego contact, lead, campaign albo report"
+            ]
+          ],
+          "source": "setup-integrations-home-extensions.md"
+        },
+        {
+          "type": "explain",
+          "title": "Multiple Orgs",
+          "body": "Multi-org jest wspierany z zastrzeżeniami: **Standard Profile Center nie działa**. Potrzebne są **Custom Profile Centers (CPCs)**, maksymalnie **jeden na BU**.",
+          "source": "setup-integrations-home-extensions.md"
+        },
+        {
+          "type": "explain",
+          "title": "Wysyłki z CRM",
+          "body": "Userzy po onboardingu wysyłają jednorazowe maile do lead, contact, person account oraz do list przez **campaigns** i **reports**.\n\n**Individual email results** wracają do CRM tylko przy wysyłce z DE w folderze **Salesforce Data Extensions (SFDE)**.",
+          "source": "setup-integrations-home-extensions.md"
+        },
+        {
+          "type": "trap",
+          "body": "Błąd „You have not been designated as an **Integrated Marketing Cloud user**” → nadaj **Marketing Cloud for AppExchange User**. To nie jest problem z allowlistą ani licencją Query Studio.",
+          "source": "setup-integrations-home-extensions.md"
+        }
+      ],
+      "checks": [
+        "q-mcp-01",
+        "q-mcp-02",
+        "q-mcp-03",
+        "q-k2u-s03",
+        "q-k2u-s04"
+      ]
+    },
+    {
+      "id": "synchronized-data-sources",
+      "section": "setup",
+      "subtopic": "setup-integrations",
+      "title": "Synchronized Data Sources",
+      "icon": "🔄",
+      "source": "setup-integrations-home-extensions.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Po co",
+          "body": "Synchronizują rekordy obiektów (np. leads, contacts) z Sales/Service Cloud do **segmentacji, personalizacji i automatyzacji**. Po synchronizacji dane można odpytywać i używać w data extensions.",
+          "source": "setup-integrations-home-extensions.md"
+        },
+        {
+          "type": "steps",
+          "title": "Jak zsynchronizować obiekt",
+          "items": [
+            "Contact Builder → Data Sources",
+            "Zakładka Synchronized",
+            "Wybierz źródło połączone przez account integration",
+            "Set Up Object"
+          ],
+          "source": "setup-integrations-home-extensions.md"
+        },
+        {
+          "type": "table",
+          "title": "Filter Options",
+          "headers": [
+            "Opcja",
+            "Kiedy"
+          ],
+          "rows": [
+            [
+              "All records",
+              "Wszystkie rekordy obiektu"
+            ],
+            [
+              "All records with an email address",
+              "Tylko rekordy z adresem email"
+            ],
+            [
+              "All records created since the specified date",
+              "Rekordy od wskazanej daty"
+            ],
+            [
+              "All records with the selected Boolean value",
+              "Tylko wybrane rekordy: atrybut Boolean = True albo False"
+            ]
+          ],
+          "source": "setup-integrations-home-extensions.md"
+        },
+        {
+          "type": "mnemonic",
+          "body": "Chcesz **tylko wybrane** kontakty z CRM? **Boolean** = przełącznik „synchronizuj / nie synchronizuj”.",
+          "source": "setup-integrations-home-extensions.md"
+        }
+      ],
+      "checks": [
+        "q-sds-01",
+        "q-sds-02",
+        "q-sds-03",
+        "q-k2u-s12"
+      ]
+    },
+    {
+      "id": "apis-installed-packages",
+      "section": "setup",
+      "subtopic": "setup-integrations",
+      "title": "REST, SOAP, OAuth i Installed Packages",
+      "icon": "🧩",
+      "source": "setup-integrations-home-extensions.md",
+      "cards": [
+        {
+          "type": "table",
+          "title": "REST vs SOAP",
+          "headers": [
+            "",
+            "REST API",
+            "SOAP API"
+          ],
+          "rows": [
+            [
+              "Zasięg",
+              "Wszystkie aplikacje MC",
+              "Głównie Email Studio"
+            ],
+            [
+              "Obszary",
+              "Contact Builder, Content Builder, GroupConnect, Journey Builder, MobileConnect, MobilePush, Personalization Builder",
+              "Automatyzacje, treści, subscribers i lists, tracking, triggered sends"
+            ],
+            [
+              "Dodatkowo",
+              "Transactional (triggered) messages, kampanie, event notifications",
+              "Nowe funkcje w Email Studio albo istniejąca integracja"
+            ]
+          ],
+          "source": "setup-integrations-home-extensions.md"
+        },
+        {
+          "type": "mnemonic",
+          "body": "**REST = „Reszta”** platformy (wszystkie aplikacje).\n\n**SOAP = „Stary”** Email Studio i istniejące integracje.",
+          "source": "setup-integrations-home-extensions.md"
+        },
+        {
+          "type": "explain",
+          "title": "OAuth",
+          "body": "REST i SOAP używają tego samego uwierzytelniania: **OAuth 2.0**. Potrzebujesz **Client ID** i **Client Secret**, a dostęp wymaga **tokenu OAuth**.",
+          "source": "setup-integrations-home-extensions.md"
+        },
+        {
+          "type": "explain",
+          "title": "Installed Packages",
+          "body": "Ścieżka: **Setup → Apps → Installed Packages**. Do pakietu dodajesz komponent **API Integration**.\n\nIntegration types: **public app, web app, server-to-server**.",
+          "source": "setup-integrations-home-extensions.md"
+        }
+      ],
+      "checks": [
+        "q-api-01",
+        "q-api-02",
+        "q-api-03",
+        "q-api-04",
+        "q-k2u-s11"
+      ]
+    },
+    {
+      "id": "integrations-scenarios",
+      "section": "setup",
+      "subtopic": "setup-integrations",
+      "title": "Integrations: scenariusze",
+      "icon": "🎬",
+      "source": "setup-integrations-home-extensions.md",
+      "cards": [
+        {
+          "type": "scenario",
+          "title": "Brak individual email results w CRM",
+          "problem": "Cosmic Computing: individual email results nie wracają do Salesforce dla jednej wysyłki, choć MC Connect działa.",
+          "cause": "DE użyta do wysyłki nie leży w folderze Salesforce Data Extensions.",
+          "solution": "Wysyłaj z DE w folderze **Salesforce Data Extensions (SFDE)**. Tylko wtedy tracking pojedynczych wyników wraca do CRM.",
+          "source": "setup-integrations-home-extensions.md"
+        },
+        {
+          "type": "scenario",
+          "title": "Aplikacja zewnętrzna i REST API",
+          "problem": "Cosmic Learning Solutions: aplikacja zewnętrzna ma używać REST API, trzeba skonfigurować uwierzytelnianie.",
+          "cause": "Brak pakietu, który wydaje Client ID i Client Secret.",
+          "solution": "Utwórz **installed package** w Setup i dodaj komponent **API Integration**.",
+          "source": "setup-integrations-home-extensions.md"
+        },
+        {
+          "type": "scenario",
+          "title": "Profile centers przy multi-org",
+          "problem": "Cosmic Electronics: MC Connect w trybie multi-org, trzeba dobrać profile centers dla BU.",
+          "cause": "Standard Profile Center nie jest wspierany przy multi-org.",
+          "solution": "**Custom Profile Centers (CPCs)**: jeden CPC na BU.",
+          "source": "setup-integrations-home-extensions.md"
+        },
+        {
+          "type": "trap",
+          "body": "Problem z danymi w CRM po wysyłce? Najpierw pytaj **skąd** była wysyłka (SFDE?), a nie czy działa samo połączenie.",
+          "source": "setup-integrations-home-extensions.md"
+        }
+      ],
+      "checks": [
+        "q-iscn-01",
+        "q-iscn-02",
+        "q-iscn-03"
+      ]
+    },
+    {
+      "id": "setup-home",
+      "section": "setup",
+      "subtopic": "setup-home-ext",
+      "title": "Setup Home",
+      "icon": "🏠",
+      "source": "setup-integrations-home-extensions.md",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Elementy Setup Home",
+          "headers": [
+            "Element",
+            "Po ludzku"
+          ],
+          "rows": [
+            [
+              "Metrics",
+              "Łączna liczba userów i elementów treści, w tym shared assets"
+            ],
+            [
+              "Setup Assistant",
+              "Prowadzi przez konfigurację nowego konta: struktura danych, treść, wysyłki, analityka"
+            ],
+            [
+              "Resources",
+              "Trailhead, release notes, informacje o wydajności systemu i bezpieczeństwie"
+            ]
+          ],
+          "source": "setup-integrations-home-extensions.md"
+        },
+        {
+          "type": "mnemonic",
+          "body": "Kroki Setup Assistant: **Dane → Treść → Wysyłka → Analityka**.",
+          "source": "setup-integrations-home-extensions.md"
+        },
+        {
+          "type": "trap",
+          "body": "„Ilu mamy userów / ile treści?” → **Setup Home – Metrics**, nie Audit Trail ani Contacts Counts.\n\n„Przewodnik po konfiguracji konta / strukturze danych” → **Setup Assistant**.",
+          "source": "setup-integrations-home-extensions.md"
+        }
+      ],
+      "checks": [
+        "q-home-01",
+        "q-home-02",
+        "q-k2u-s05",
+        "q-k2u-s06",
+        "q-k2u-s14"
+      ]
+    },
+    {
+      "id": "extension-tracking",
+      "section": "setup",
+      "subtopic": "setup-home-ext",
+      "title": "Extension Products: tracking i parametry",
+      "icon": "📈",
+      "source": "setup-integrations-home-extensions.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Web Analytics Connector (WAC)",
+          "body": "Rozszerza narzędzie analityki WWW (np. **Google, WebTrends, Coremetrics**), żeby śledziło dane z wysyłek MC. Automatycznie dodaje zmienne do URL-i w mailach.\n\nPoziomy: **Account, Email, Subscriber, Link**.",
+          "source": "setup-integrations-home-extensions.md"
+        },
+        {
+          "type": "explain",
+          "title": "Parameter Manager",
+          "body": "Automatycznie dokleja parametry śledzące (np. **utm_source, utm_medium, utm_campaign**) do linków we **wszystkich wiadomościach z BU**.\n\nŚcieżka: **Setup → Data Management → Parameter Management**.",
+          "source": "setup-integrations-home-extensions.md"
+        },
+        {
+          "type": "explain",
+          "title": "Google Analytics Integration",
+          "body": "Śledzenie i analiza aktywności w **journeys** przez konto Google Analytics.",
+          "source": "setup-integrations-home-extensions.md"
+        },
+        {
+          "type": "trap",
+          "body": "UTM automatycznie w każdym mailu z BU → **Parameter Manager**. Einstein ani Collect Tracking Code nie doklejają parametrów do linków.",
+          "source": "setup-integrations-home-extensions.md"
+        }
+      ],
+      "checks": [
+        "q-ext-01",
+        "q-ext-02",
+        "q-ext-03",
+        "q-k2u-s07"
+      ]
+    },
+    {
+      "id": "extension-einstein-dm",
+      "section": "setup",
+      "subtopic": "setup-home-ext",
+      "title": "Einstein, Distributed Marketing i Query Studio",
+      "icon": "🤖",
+      "source": "setup-integrations-home-extensions.md",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Produkty",
+          "headers": [
+            "Produkt",
+            "Po ludzku"
+          ],
+          "rows": [
+            [
+              "Einstein Email Recommendations",
+              "Buduje profile preferencji i podsuwa next-best content or product w mailach"
+            ],
+            [
+              "Einstein Web Recommendations",
+              "To samo na stronie WWW"
+            ],
+            [
+              "Distributed Marketing",
+              "Business userzy i partnerzy uruchamiają gotowe wysyłki z Journey Builder bez dostępu do MC"
+            ],
+            [
+              "Query Studio",
+              "Aplikacja z AppExchange do zapytań SQL. Licencje: Setup → Installed Packages → Query Studio → Licenses"
+            ]
+          ],
+          "source": "setup-integrations-home-extensions.md"
+        },
+        {
+          "type": "explain",
+          "title": "Dwa kody Einstein Web Recommendations",
+          "body": "**Collect Tracking Code** = JavaScript zbierający dane o zachowaniu (**wejście**), które trafiają do data extensions.\n\n**Einstein Web Recommendations code** = JavaScript + placeholder HTML wyświetlający rekomendacje (**wyjście**).",
+          "source": "setup-integrations-home-extensions.md"
+        },
+        {
+          "type": "trap",
+          "body": "**Distributed Marketing** = gotowe wiadomości i journeys przygotowane przez centralę.\n\n**MC Connect** = jednorazowe maile i wysyłki do list (campaigns, reports) z CRM.",
+          "source": "setup-integrations-home-extensions.md"
+        }
+      ],
+      "checks": [
+        "q-ein-01",
+        "q-ein-02",
+        "q-ein-03",
+        "q-k2u-s08",
+        "q-k2u-s15"
       ]
     },
     {
