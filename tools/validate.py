@@ -1,4 +1,4 @@
-"""Walidator treści apki: data/sections.json, data/lessons.json, data/questions.json.
+"""Walidator treści apki: data/sections.json, data/lessons.json, data/questions.json, data/exam.json.
 
 Użycie:  python tools/validate.py
 Kod wyjścia 0 = OK, 1 = są błędy.
@@ -84,7 +84,7 @@ def check_question(q, section_ids, topic_ids):
     check_source(where, q)
     if q.get("section") not in section_ids:
         err(f"{where}: nieznany section '{q.get('section')}'")
-    if q.get("topic") not in topic_ids:
+    if q.get("topic") not in topic_ids and q.get("topic") != "final-exam":
         warnings.append(f"{where}: topic '{q.get('topic')}' nie odpowiada żadnej lekcji (będzie dostępny tylko w quizie)")
     blob = json.dumps({k: q.get(k) for k in ("question", "options", "correct")}, ensure_ascii=False)
     if "⚠️" in blob or "⚠" in blob:
@@ -216,6 +216,21 @@ def main():
         err(f"questions.json: zduplikowane id pytań {dup}")
     for q in qlist:
         check_question(q, section_ids, set(lesson_ids))
+
+    exam = load("exam.json") or {}
+    elist = exam.get("questions", [])
+    eids = [q.get("id") for q in elist]
+    dup = [k for k, c in Counter(eids).items() if c > 1]
+    if dup:
+        err(f"exam.json: zduplikowane id pytań {dup}")
+    clash = set(eids) & set(ids)
+    if clash:
+        err(f"exam.json: id kolidują z questions.json: {sorted(clash)}")
+    for q in elist:
+        if q.get("topic") != "final-exam":
+            err(f"exam {q.get('id')}: topic musi być 'final-exam'")
+        check_question(q, section_ids, set())
+    print(f"Final Exam: {len(elist)} pytań |", dict(Counter(q.get("section") for q in elist)))
 
     types = Counter(q.get("type") for q in qlist)
     print(f"Działy: {len(sec_list)} | Podtematy: {len(subtopics)} | Lekcje: {len(lesson_ids)} | Pytania: {len(qlist)}")

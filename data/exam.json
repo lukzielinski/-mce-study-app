@@ -1,0 +1,3724 @@
+{
+  "version": 1,
+  "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf",
+  "questions": [
+    {
+      "id": "fe-001",
+      "n": 1,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "A company has an Enterprise 2.0 account with Contact Delete enabled. Where should a contact deletion request be performed?",
+      "options": [
+        {
+          "id": "A",
+          "text": "In the specific business unit"
+        },
+        {
+          "id": "B",
+          "text": "Only in the top-level (parent) account"
+        },
+        {
+          "id": "C",
+          "text": "In the top-level account and every business unit"
+        },
+        {
+          "id": "D",
+          "text": "All of the above"
+        }
+      ],
+      "type": "single",
+      "correct": "B",
+      "shuffle": false,
+      "explanation": "Kontakty są wspólne dla całego Enterprise, więc Contact Delete wykonujesz tylko na koncie najwyższego poziomu (parent).",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-002",
+      "n": 2,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "A sister company will start sending email from a new domain. Which THREE options can be used to validate a new domain for sending? (Choose 3)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Create a new sender or delivery profile"
+        },
+        {
+          "id": "B",
+          "text": "Set up a new account"
+        },
+        {
+          "id": "C",
+          "text": "Verify individual From addresses"
+        },
+        {
+          "id": "D",
+          "text": "Register the domain using domain registration"
+        },
+        {
+          "id": "E",
+          "text": "Use authenticated domains"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "C",
+        "D",
+        "E"
+      ],
+      "explanation": "Nową domenę potwierdzisz przez weryfikację pojedynczych adresów From, rejestrację całej domeny (domain registration) albo domenę uwierzytelnioną (SAP lub private domain). Sender/delivery profile niczego nie walidują.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-003",
+      "n": 3,
+      "section": "digital-marketing-proficiency",
+      "topic": "final-exam",
+      "question": "Which feature lets sales users promote marketing campaigns from Sales Cloud without accessing Marketing Cloud directly?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Marketing Engaged"
+        },
+        {
+          "id": "B",
+          "text": "Distributed Marketing"
+        },
+        {
+          "id": "C",
+          "text": "Cloud Connect"
+        },
+        {
+          "id": "D",
+          "text": "Sales Connect"
+        }
+      ],
+      "type": "single",
+      "correct": "B",
+      "explanation": "Distributed Marketing pozwala użytkownikom Sales Cloud wysyłać przygotowane journeys bez logowania do Marketing Cloud.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-004",
+      "n": 4,
+      "section": "digital-marketing-proficiency",
+      "topic": "final-exam",
+      "question": "What does the Marketing Cloud and Google Analytics 360 integration provide?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Analytics 360 reports and views in Marketing Cloud"
+        },
+        {
+          "id": "B",
+          "text": "Easier access to Marketing Cloud email engagement data in Analytics 360"
+        },
+        {
+          "id": "C",
+          "text": "Second- and third-party data in Marketing Cloud"
+        },
+        {
+          "id": "D",
+          "text": "A and B"
+        },
+        {
+          "id": "E",
+          "text": "B and C"
+        }
+      ],
+      "type": "single",
+      "correct": "D",
+      "shuffle": false,
+      "explanation": "Integracja z GA360 działa w obie strony: raporty Analytics 360 w Marketing Cloud oraz dane zaangażowania z maili w Analytics 360.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-005",
+      "n": 5,
+      "section": "data-management",
+      "topic": "final-exam",
+      "type": "truefalse",
+      "question": "A Contact Delete request removes contact data from sendable data extensions but does not affect data in non-sendable data extensions.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "T",
+      "explanation": "Contact Delete nie usuwa danych z non-sendable DE – te dane zostają i trzeba je wyczyścić samemu.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-006",
+      "n": 6,
+      "section": "digital-marketing-proficiency",
+      "topic": "final-exam",
+      "question": "What is included in a Sender Authentication Package (SAP)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A shared IP address, link and image wrapping, and Reply Mail Management"
+        },
+        {
+          "id": "B",
+          "text": "A domain and a dedicated IP address only"
+        },
+        {
+          "id": "C",
+          "text": "A domain, a dedicated IP address, link and image wrapping, and Reply Mail Management"
+        },
+        {
+          "id": "D",
+          "text": "SSL and DKIM authentication only"
+        }
+      ],
+      "type": "single",
+      "correct": "C",
+      "explanation": "SAP = private domain + dedicated IP + account branding (link i image wrapping) + Reply Mail Management.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-007",
+      "n": 7,
+      "section": "digital-marketing-proficiency",
+      "topic": "final-exam",
+      "question": "A company must prevent sensitive contact data from being stored in its Marketing Cloud database. What should it use?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Encrypted sending"
+        },
+        {
+          "id": "B",
+          "text": "PII encryption"
+        },
+        {
+          "id": "C",
+          "text": "Data tokens"
+        },
+        {
+          "id": "D",
+          "text": "Tokenized Sending"
+        }
+      ],
+      "type": "single",
+      "correct": "D",
+      "explanation": "Tokenized Sending trzyma w Marketing Cloud tylko tokeny. Prawdziwe dane są pobierane z systemu klienta w chwili wysyłki.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-008",
+      "n": 8,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "Where in Setup can an admin create a default header and footer for emails?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Email Studio Settings"
+        },
+        {
+          "id": "B",
+          "text": "Content Builder Settings"
+        },
+        {
+          "id": "C",
+          "text": "Account Settings"
+        },
+        {
+          "id": "D",
+          "text": "Campaign Settings"
+        }
+      ],
+      "type": "single",
+      "correct": "C",
+      "explanation": "Domyślny header i footer (HTML i tekst) ustawiasz w Setup → Account Settings.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-009",
+      "n": 9,
+      "section": "digital-marketing-proficiency",
+      "topic": "final-exam",
+      "question": "A company wants to pass a subscriber's email address from a promotional email to a landing page through a URL parameter. Which capability transmits it securely?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The CloudPagesURL AMPscript function"
+        },
+        {
+          "id": "B",
+          "text": "Web Analytics Connector"
+        },
+        {
+          "id": "C",
+          "text": "Link wrapping"
+        }
+      ],
+      "type": "single",
+      "correct": "A",
+      "explanation": "Funkcja AMPscript CloudPagesURL szyfruje parametry przekazywane na landing page.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-010",
+      "n": 10,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "A nightly automation with a File Transfer and an Import activity started failing after an IT change. The admin suspects bad rows in the CSV file. How can the admin receive details about the bad rows?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Add a notification email address to the import definition"
+        },
+        {
+          "id": "B",
+          "text": "Add a notification email address for runtime errors in the automation"
+        },
+        {
+          "id": "C",
+          "text": "Move the import into its own automation and add a notification email"
+        },
+        {
+          "id": "D",
+          "text": "Move the File Transfer into its own automation and add a notification email"
+        }
+      ],
+      "type": "scenario",
+      "correct": "A",
+      "explanation": "Tylko powiadomienie ustawione w import definition zawiera szczegóły złych wierszy. Powiadomienie automatyzacji mówi jedynie, że coś się nie udało.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-011",
+      "n": 11,
+      "section": "maintenance",
+      "topic": "final-exam",
+      "question": "An admin needs the total number of emails sent across all business units in the last calendar year. Where should the admin look?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Email Studio > Tracking > Sends"
+        },
+        {
+          "id": "B",
+          "text": "Email Studio > Subscribers > All Subscribers"
+        },
+        {
+          "id": "C",
+          "text": "Analytics Builder > Reports"
+        },
+        {
+          "id": "D",
+          "text": "Contact Builder > All Contacts > Email"
+        }
+      ],
+      "type": "single",
+      "correct": "C",
+      "explanation": "Raporty obejmujące wszystkie BU są w Analytics Builder. Raporty w Email Studio → Tracking nie są już aktualizowane.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-012",
+      "n": 12,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "Which security setting prevents users from accessing the API with their Marketing Cloud user credentials?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Select Enable Audit Trail Data Collection"
+        },
+        {
+          "id": "B",
+          "text": "Deselect Exclude API Users From Password Expiration"
+        },
+        {
+          "id": "C",
+          "text": "Select Identity Verification"
+        },
+        {
+          "id": "D",
+          "text": "Deselect Enable Username and Password for Web Services"
+        }
+      ],
+      "type": "single",
+      "correct": "D",
+      "explanation": "Enable Username and Password for Web Services = No blokuje logowanie do API danymi zwykłego usera.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-013",
+      "n": 13,
+      "section": "digital-marketing-proficiency",
+      "topic": "final-exam",
+      "question": "A company purchased one SAP to keep its branding on every marketing communication. What will the SAP achieve?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The standard profile center will display the company's branding"
+        },
+        {
+          "id": "B",
+          "text": "A different click domain can be used for each brand"
+        },
+        {
+          "id": "C",
+          "text": "The dedicated IP is warmed up automatically"
+        },
+        {
+          "id": "D",
+          "text": "Image URLs are wrapped with the brand's domain"
+        }
+      ],
+      "type": "single",
+      "correct": "D",
+      "explanation": "Account branding z SAP opakowuje linki i obrazy domeną marki. Jeden SAP = jedna domena brandingu.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-014",
+      "n": 14,
+      "section": "maintenance",
+      "topic": "final-exam",
+      "question": "Which report shows how a specific content area within a triggered send email is performing?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Email Performance by Attribute"
+        },
+        {
+          "id": "B",
+          "text": "Dynamic Content for Triggered Sends"
+        },
+        {
+          "id": "C",
+          "text": "Impression Tracking for Triggered Sends"
+        },
+        {
+          "id": "D",
+          "text": "Account Send Summary"
+        }
+      ],
+      "type": "single",
+      "correct": "C",
+      "explanation": "Impression Tracking mierzy skuteczność konkretnych obszarów treści (content areas) w mailu.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-015",
+      "n": 15,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "An admin must automatically add four tracking parameters to all links in emails sent from Email Studio. Which solution should be used?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Marketing Cloud Connect"
+        },
+        {
+          "id": "B",
+          "text": "Google Analytics 360"
+        },
+        {
+          "id": "C",
+          "text": "Web Analytics Connector"
+        },
+        {
+          "id": "D",
+          "text": "AMPscript"
+        }
+      ],
+      "type": "single",
+      "correct": "C",
+      "explanation": "Web Analytics Connector automatycznie dokleja parametry śledzące do wszystkich linków (podobnie działa Parameter Manager).",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-016",
+      "n": 16,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "What must be considered for profile and preference centers when enabling Marketing Cloud Connect multi-org?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Branding is inherited from the default business unit"
+        },
+        {
+          "id": "B",
+          "text": "Multi-org does not support the standard profile center"
+        },
+        {
+          "id": "C",
+          "text": "Profile and preference centers are configured in Salesforce CRM settings"
+        },
+        {
+          "id": "D",
+          "text": "Profile and preference centers are created automatically for each business unit"
+        }
+      ],
+      "type": "single",
+      "correct": "B",
+      "explanation": "Multi-org w MC Connect wymaga Custom Profile Center – standardowy profile center nie jest obsługiwany.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-017",
+      "n": 17,
+      "section": "channel-management",
+      "topic": "final-exam",
+      "question": "While setting up an SMS campaign, an admin finds that the desired keyword is unavailable. What is the most likely cause?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The keyword has too many characters"
+        },
+        {
+          "id": "B",
+          "text": "The keyword is a reserved word"
+        },
+        {
+          "id": "C",
+          "text": "The keyword fails content standards"
+        },
+        {
+          "id": "D",
+          "text": "The keyword is already used in another business unit"
+        }
+      ],
+      "type": "single",
+      "correct": "D",
+      "explanation": "Keywords utworzone na poziomie BU są dostępne tylko w tym BU, więc niedostępny keyword jest zajęty w innym BU.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-018",
+      "n": 18,
+      "section": "digital-marketing-proficiency",
+      "topic": "final-exam",
+      "question": "A new admin wants to confirm that a Sender Authentication Package (SAP) is set up on the account. Which TWO observations would confirm it? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "CloudPages URLs are served from the company's domain (for example, cloud.email.company.com)"
+        },
+        {
+          "id": "B",
+          "text": "Users receive Marketing Cloud password reset emails from the company's domain"
+        },
+        {
+          "id": "C",
+          "text": "Tracked links in received emails start with the company's domain (for example, click.email.company.com)"
+        },
+        {
+          "id": "D",
+          "text": "The Marketing Cloud login page uses the company's domain and colors"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "A",
+        "C"
+      ],
+      "explanation": "SAP brandinguje CloudPages i śledzone linki. Maile systemowe (np. reset hasła) i strona logowania nie są brandowane.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-019",
+      "n": 19,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "When should an admin create separate business units for each of a company's brands?",
+      "options": [
+        {
+          "id": "A",
+          "text": "When multiple brand logos must fit in an email header"
+        },
+        {
+          "id": "B",
+          "text": "When brand-specific private domains are needed to wrap images and links"
+        },
+        {
+          "id": "C",
+          "text": "When SSL certificates are needed for Content Builder and Portfolio images"
+        },
+        {
+          "id": "D",
+          "text": "When a new sender profile is needed for transactional emails"
+        }
+      ],
+      "type": "single",
+      "correct": "B",
+      "explanation": "Jeden BU obsługuje tylko jeden SAP do brandingu linków i obrazów, więc marki z osobnymi domenami potrzebują osobnych BU.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-020",
+      "n": 20,
+      "section": "digital-marketing-proficiency",
+      "topic": "final-exam",
+      "question": "Employees are not receiving company marketing emails because spam filters block them. What should the admin do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Import employee addresses into All Subscribers with an Active status"
+        },
+        {
+          "id": "B",
+          "text": "Make sure employees opted in to the test list or data extension"
+        },
+        {
+          "id": "C",
+          "text": "Ask employees to use personal email addresses"
+        },
+        {
+          "id": "D",
+          "text": "Give the IT team the relevant Marketing Cloud IP addresses to allowlist in the spam filter"
+        }
+      ],
+      "type": "single",
+      "correct": "D",
+      "explanation": "Blokada jest po stronie firmy – IT musi dodać adresy IP Marketing Cloud do allowlisty filtra antyspamowego.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-021",
+      "n": 21,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "A user reports that Sales Cloud data used in journeys through Marketing Cloud Connect is not up to date. Where should the admin start troubleshooting?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Automation Studio > File Transfers"
+        },
+        {
+          "id": "B",
+          "text": "Contact Builder > Data Sources"
+        },
+        {
+          "id": "C",
+          "text": "Contact Builder > Synchronized Data Extensions"
+        },
+        {
+          "id": "D",
+          "text": "Email Studio > Synchronized Data Extensions"
+        }
+      ],
+      "type": "single",
+      "correct": "B",
+      "explanation": "Contact Builder → Data Sources pokazuje status synchronizowanych obiektów – tam zaczynasz diagnozę.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-022",
+      "n": 22,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "A customer wants to automate three membership renewal emails: one month before, one week before, and on the renewal date. A master audience is updated in real time through the API. Which steps should the automation include?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Three Filter activities followed by three Send activities to the filtered audiences"
+        },
+        {
+          "id": "B",
+          "text": "An Import activity followed by three Send activities to the master data extension"
+        },
+        {
+          "id": "C",
+          "text": "Three Send activities to the master data extension"
+        },
+        {
+          "id": "D",
+          "text": "An Import activity, three Filter activities, and three Send activities"
+        }
+      ],
+      "type": "scenario",
+      "correct": "A",
+      "explanation": "Dane są aktualne przez API, więc import jest zbędny. Trzy segmenty = trzy aktywności Filter i trzy Send.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-023",
+      "n": 23,
+      "section": "digital-marketing-proficiency",
+      "topic": "final-exam",
+      "question": "A governance team requires that users can view data in Marketing Cloud but cannot export it without approval. Which feature meets this requirement?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Audit Trail"
+        },
+        {
+          "id": "B",
+          "text": "Identity Verification"
+        },
+        {
+          "id": "C",
+          "text": "IP Allowlist"
+        },
+        {
+          "id": "D",
+          "text": "Export Email Allowlist"
+        }
+      ],
+      "type": "single",
+      "correct": "D",
+      "explanation": "Export Email Allowlist ogranicza eksporty do zatwierdzonych adresów i domen.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-024",
+      "n": 24,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "A company uses MobilePush and Email in the same account and wants to avoid duplicate contact records. How should the unique identifier be set up?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use a third-party system to identify and delete duplicate Contact Keys"
+        },
+        {
+          "id": "B",
+          "text": "Control Contact Key values in Email and let Marketing Cloud tie MobilePush records automatically"
+        },
+        {
+          "id": "C",
+          "text": "Use the keys auto-generated by Marketing Cloud for each channel"
+        },
+        {
+          "id": "D",
+          "text": "Strategically control Contact Key values and tie records together across channels with this key"
+        }
+      ],
+      "type": "single",
+      "correct": "D",
+      "explanation": "Jeden, świadomie kontrolowany Contact Key łączy tę samą osobę w Email i MobilePush.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-025",
+      "n": 25,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "A File Drop automation fails on its Import activity. The import expects a fixed filename pattern, but the dropped files include seconds and milliseconds in the name. What should the admin do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Make sure the files are placed in the correct SFTP subfolder"
+        },
+        {
+          "id": "B",
+          "text": "Make sure the team adds a date stamp to avoid duplication"
+        },
+        {
+          "id": "C",
+          "text": "Use %%FILENAME_FROM_TRIGGER%% in the Import File activity"
+        },
+        {
+          "id": "D",
+          "text": "Enter the exact filename used by the trigger in the Import File activity"
+        }
+      ],
+      "type": "scenario",
+      "correct": "C",
+      "explanation": "%%FILENAME_FROM_TRIGGER%% używa dokładnej nazwy pliku, który uruchomił automatyzację File Drop.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-026",
+      "n": 26,
+      "section": "channel-management",
+      "topic": "final-exam",
+      "question": "Which functionality exists in Journey Builder but not in Automation Studio?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Sending an email to a Salesforce audience"
+        },
+        {
+          "id": "B",
+          "text": "Running Server-Side JavaScript natively"
+        },
+        {
+          "id": "C",
+          "text": "Waiting for a duration or until a specific time"
+        },
+        {
+          "id": "D",
+          "text": "Converting a qualified Lead to a Contact"
+        }
+      ],
+      "type": "single",
+      "correct": "D",
+      "explanation": "Journey Builder ma aktywności Sales i Service Cloud, m.in. konwersję Leada. Automation Studio tego nie potrafi.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-027",
+      "n": 27,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "Where in Setup can an admin update the Marketing Cloud SFTP password?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Data Management"
+        },
+        {
+          "id": "B",
+          "text": "Security"
+        },
+        {
+          "id": "C",
+          "text": "Company Settings"
+        },
+        {
+          "id": "D",
+          "text": "Feature Settings"
+        }
+      ],
+      "type": "single",
+      "correct": "A",
+      "explanation": "Konta SFTP są w Setup → Data Management → FTP Accounts (Reset Password).",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-028",
+      "n": 28,
+      "section": "digital-marketing-proficiency",
+      "topic": "final-exam",
+      "question": "A business unit uses the SAP domain de.company.com. The team wants CloudPages on a different domain, de-special.company.com. How can the admin meet this requirement?",
+      "options": [
+        {
+          "id": "A",
+          "text": "CloudPages must use the default pages domain"
+        },
+        {
+          "id": "B",
+          "text": "CloudPages must use the SAP domain"
+        },
+        {
+          "id": "C",
+          "text": "Purchase a new private domain for CloudPages"
+        },
+        {
+          "id": "D",
+          "text": "Purchase a new SAP for the new domain"
+        }
+      ],
+      "type": "single",
+      "correct": "C",
+      "explanation": "BU może używać wielu private domains dla CloudPages. Nowy SAP nie jest potrzebny – wystarczy dokupić private domain.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-029",
+      "n": 29,
+      "section": "channel-management",
+      "topic": "final-exam",
+      "question": "A subscriber with a Bounced status clicks a link in an email. What happens to the subscriber's status?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The status stays Bounced until the next successful send"
+        },
+        {
+          "id": "B",
+          "text": "The status changes to Active and the bounce count is reset to zero"
+        },
+        {
+          "id": "C",
+          "text": "The status changes to Held"
+        },
+        {
+          "id": "D",
+          "text": "The status changes to Unsubscribed"
+        }
+      ],
+      "type": "single",
+      "correct": "B",
+      "explanation": "Kliknięcie dowodzi, że adres działa: status zmienia się na Active, a bounce count spada do zera.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-030",
+      "n": 30,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "While configuring Marketing Cloud Connect, an admin opens the Marketing Cloud tab in Sales Cloud and sees: \"You have not been designated as an Integrated Marketing Cloud user.\" What should be done?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Add the admin to the Login IP Allowlist"
+        },
+        {
+          "id": "B",
+          "text": "Assign the Marketing Cloud for AppExchange User permission to the admin's Salesforce user"
+        },
+        {
+          "id": "C",
+          "text": "Create a Custom Profile Center"
+        },
+        {
+          "id": "D",
+          "text": "Enable Username and Password for Web Services"
+        }
+      ],
+      "type": "scenario",
+      "correct": "B",
+      "explanation": "Uprawnienie Marketing Cloud for AppExchange User na userze Salesforce daje dostęp do zakładki Marketing Cloud.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-031",
+      "n": 31,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "A company is setting up a Send Log data extension. What should be considered for its long-term success?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Make it sendable so it can be used for resends"
+        },
+        {
+          "id": "B",
+          "text": "Configure a data retention policy to limit how many records it keeps"
+        },
+        {
+          "id": "C",
+          "text": "Share it with all business units"
+        },
+        {
+          "id": "D",
+          "text": "Store every send attribute without limits for future reporting"
+        }
+      ],
+      "type": "single",
+      "correct": "B",
+      "explanation": "Polityka retencji utrzymuje Send Log mały i szybki (K2U zaleca 10 dni).",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-032",
+      "n": 32,
+      "section": "channel-management",
+      "topic": "final-exam",
+      "question": "Where can an admin view all verified email addresses used for sending?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Setup > From Address Management"
+        },
+        {
+          "id": "B",
+          "text": "Email Studio > Subscribers > All Subscribers"
+        },
+        {
+          "id": "C",
+          "text": "Setup > Export Email Allowlist"
+        },
+        {
+          "id": "D",
+          "text": "Contact Builder > All Contacts"
+        }
+      ],
+      "type": "single",
+      "correct": "A",
+      "explanation": "Setup → From Address Management to lista i weryfikacja adresów używanych do wysyłki.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-033",
+      "n": 33,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "A Contact Delete request was processed for some previously sent-to subscribers, but not for all contacts. Which TWO types of data still exist in the account? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Contact-specific data at the job level"
+        },
+        {
+          "id": "B",
+          "text": "Contact data in non-sendable data extensions"
+        },
+        {
+          "id": "C",
+          "text": "General tracking data at the job level"
+        },
+        {
+          "id": "D",
+          "text": "Contact data in sendable data extensions"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "B",
+        "C"
+      ],
+      "explanation": "Po Contact Delete zostają zagregowane dane trackingowe na poziomie joba oraz dane w non-sendable DE.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-034",
+      "n": 34,
+      "section": "maintenance",
+      "topic": "final-exam",
+      "question": "A scheduled daily query sometimes fails. How can the admin receive a notification when it fails?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Add an email address in the automation's Runtime Error or Skipped Run notification settings"
+        },
+        {
+          "id": "B",
+          "text": "Install the Marketing Cloud mobile app to receive push messages"
+        },
+        {
+          "id": "C",
+          "text": "Add an email address in the Query Activity notifications field"
+        },
+        {
+          "id": "D",
+          "text": "Configure the Event Notification Service in Setup"
+        }
+      ],
+      "type": "single",
+      "correct": "A",
+      "explanation": "Powiadomienia o Runtime Error i Skipped Run ustawiasz w samej automatyzacji.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-035",
+      "n": 35,
+      "section": "digital-marketing-proficiency",
+      "topic": "final-exam",
+      "question": "A company purchased an SAP. The admin wants to make sure the private domain used as the From address is verified. What should the admin do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Nothing; the SAP private domain does not need to be verified"
+        },
+        {
+          "id": "B",
+          "text": "Verify each From address on the domain individually with a verification email"
+        },
+        {
+          "id": "C",
+          "text": "Import the addresses into a data extension and send a verification email to each"
+        },
+        {
+          "id": "D",
+          "text": "Register the private domain using domain registration"
+        }
+      ],
+      "type": "single",
+      "correct": "A",
+      "explanation": "Domenę z SAP konfiguruje i uwierzytelnia Salesforce, więc nie trzeba jej osobno weryfikować.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-036",
+      "n": 36,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "Which Salesforce account type merges an account and a contact into a single view?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Person Account"
+        },
+        {
+          "id": "B",
+          "text": "Commercial Account"
+        },
+        {
+          "id": "C",
+          "text": "User Account"
+        },
+        {
+          "id": "D",
+          "text": "Consumer Account"
+        }
+      ],
+      "type": "single",
+      "correct": "A",
+      "explanation": "Person Account łączy Account i Contact w jeden rekord dla klientów indywidualnych (B2C).",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-037",
+      "n": 37,
+      "section": "digital-marketing-proficiency",
+      "topic": "final-exam",
+      "question": "Which statement about business units is true?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A business unit can have multiple SAPs"
+        },
+        {
+          "id": "B",
+          "text": "A business unit can have only one private domain"
+        },
+        {
+          "id": "C",
+          "text": "A business unit cannot inherit an SAP from a parent business unit"
+        },
+        {
+          "id": "D",
+          "text": "A business unit can have multiple private domains"
+        }
+      ],
+      "type": "single",
+      "correct": "D",
+      "explanation": "Na BU przypada jeden SAP do brandingu, ale BU może mieć wiele private domains do adresów From.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-038",
+      "n": 38,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "Which TWO statements about All Contacts in Contact Builder are true? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "All Contacts automatically links records across studios and channels"
+        },
+        {
+          "id": "B",
+          "text": "All contacts are subscribers"
+        },
+        {
+          "id": "C",
+          "text": "All Contacts functions at the parent level"
+        },
+        {
+          "id": "D",
+          "text": "All Contacts functions across all channels in Marketing Cloud"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "C",
+        "D"
+      ],
+      "explanation": "All Contacts działa na poziomie całego konta (parent) i obejmuje wszystkie kanały. Łączenie rekordów nie dzieje się samo – wymaga wspólnego Contact Key. Nie każdy kontakt jest subskrybentem.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-039",
+      "n": 39,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "What does Salesforce use on the back end to uniquely identify a contact throughout Marketing Cloud?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Contact Key"
+        },
+        {
+          "id": "B",
+          "text": "Subscriber Key"
+        },
+        {
+          "id": "C",
+          "text": "Subscriber ID"
+        },
+        {
+          "id": "D",
+          "text": "Contact ID"
+        }
+      ],
+      "type": "single",
+      "correct": "D",
+      "explanation": "Salesforce na backendzie identyfikuje kontakt po Contact ID. Contact Key nadajesz Ty, żeby łączyć kanały.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-040",
+      "n": 40,
+      "section": "maintenance",
+      "topic": "final-exam",
+      "question": "An admin wants the team to be notified when an automation errors. How should this be done?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Configure a Notification activity in the Summary tab"
+        },
+        {
+          "id": "B",
+          "text": "Configure a notification setting under Setup"
+        },
+        {
+          "id": "C",
+          "text": "Configure it in the Workflow tab of the automation"
+        },
+        {
+          "id": "D",
+          "text": "Add email addresses in the automation's notification settings"
+        }
+      ],
+      "type": "single",
+      "correct": "D",
+      "explanation": "Adresy do powiadomień o błędach wpisujesz w ustawieniach powiadomień automatyzacji.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-041",
+      "n": 41,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "Which is considered a best practice for the contact deletion process?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Move unengaged subscribers to a synchronized data extension"
+        },
+        {
+          "id": "B",
+          "text": "Unsubscribe unengaged contacts from individual channels instead of deleting them"
+        },
+        {
+          "id": "C",
+          "text": "Move unengaged subscribers to a separate data extension"
+        },
+        {
+          "id": "D",
+          "text": "Delete unengaged subscribers to reduce cost"
+        }
+      ],
+      "type": "single",
+      "correct": "B",
+      "explanation": "Contact Delete jest nieodwracalny i usuwa tracking. Wypisanie z kanału zachowuje historię.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-042",
+      "n": 42,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "An admin must grant full administrator permissions to a new user. Which TWO standard roles should be assigned? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Administrator"
+        },
+        {
+          "id": "B",
+          "text": "Marketing Cloud Security Administrator"
+        },
+        {
+          "id": "C",
+          "text": "Marketing Cloud Administrator"
+        },
+        {
+          "id": "D",
+          "text": "Data Manager"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "A",
+        "C"
+      ],
+      "explanation": "Rola Administrator obejmuje Email Studio, a Marketing Cloud Administrator resztę platformy – razem dają pełne uprawnienia.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-043",
+      "n": 43,
+      "section": "channel-management",
+      "topic": "final-exam",
+      "question": "An email specialist wants to run quality checks with the Validate function before sending. Which THREE items does Validate check? (Choose 3)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Grammar and spelling in the email text"
+        },
+        {
+          "id": "B",
+          "text": "Words or phrases that may trigger spam filters"
+        },
+        {
+          "id": "C",
+          "text": "Correct syntax of AMPscript in the email code"
+        },
+        {
+          "id": "D",
+          "text": "That each content area specified in a dynamic content rule exists"
+        },
+        {
+          "id": "E",
+          "text": "That personalization strings map to attributes or data extension fields"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "C",
+        "D",
+        "E"
+      ],
+      "explanation": "Validate sprawdza poprawność techniczną: składnię AMPscript, istnienie content areas z reguł dynamic content i mapowanie personalization strings. Nie sprawdza ortografii ani spam words.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-044",
+      "n": 44,
+      "section": "digital-marketing-proficiency",
+      "topic": "final-exam",
+      "question": "A company is warming a new dedicated IP address and monitoring deliverability across major ISPs. Which bounce type indicates the ISPs' view of the company's sending reputation?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Block"
+        },
+        {
+          "id": "B",
+          "text": "Hard"
+        },
+        {
+          "id": "C",
+          "text": "Technical"
+        },
+        {
+          "id": "D",
+          "text": "Soft"
+        }
+      ],
+      "type": "scenario",
+      "correct": "A",
+      "explanation": "Block bounce = ISP odrzuca pocztę przez reputację nadawcy. Hard bounce mówi raczej o jakości listy.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-045",
+      "n": 45,
+      "section": "digital-marketing-proficiency",
+      "topic": "final-exam",
+      "question": "How does Einstein Content Selection use weather to customize content?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It prioritizes emails to areas with bad weather"
+        },
+        {
+          "id": "B",
+          "text": "It selects matching values for contacts based on forecasts"
+        },
+        {
+          "id": "C",
+          "text": "It selects one primary weather event and one hero image for all contacts"
+        },
+        {
+          "id": "D",
+          "text": "It stores weather data for each subscriber location"
+        }
+      ],
+      "type": "single",
+      "correct": "B",
+      "explanation": "Einstein Content Selection dobiera treść indywidualnie dla kontaktu; prognoza pogody jest jedną z reguł.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-046",
+      "n": 46,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "A user cannot send emails. The user has three roles: Content Creator, Data Manager, and Marketing Cloud Viewer. What should the admin do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Remove the Marketing Cloud Viewer role"
+        },
+        {
+          "id": "B",
+          "text": "Edit permissions and deselect Deny for email sending"
+        },
+        {
+          "id": "C",
+          "text": "Add the Marketing Cloud Channel Manager role"
+        },
+        {
+          "id": "D",
+          "text": "Edit permissions and grant permission to send"
+        }
+      ],
+      "type": "single",
+      "correct": "A",
+      "explanation": "Marketing Cloud Viewer ma uprawnienia Deny, a Deny wygrywa z każdym Allow. Trzeba usunąć tę rolę.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-047",
+      "n": 47,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "An admin is creating new business units and needs to assign several users to them. How should the admin do this?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Search for the user, select the name, and click Manage Business Units"
+        },
+        {
+          "id": "B",
+          "text": "Search for the user, select the name, and click Edit Business Units"
+        },
+        {
+          "id": "C",
+          "text": "Re-import the users to update their business units"
+        },
+        {
+          "id": "D",
+          "text": "Give users permission at the top level to assign their own business units"
+        }
+      ],
+      "type": "single",
+      "correct": "A",
+      "explanation": "Setup → Users → wybierz usera → Manage Business Units.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-048",
+      "n": 48,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "The Contacts Count report shows 500,000 contacts. The account has 300,000 email subscribers, 200,000 synchronized contacts, and 75,000 mobile subscribers. Why is the total lower than the sum of all sources?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Synchronized contacts are counted only after a send"
+        },
+        {
+          "id": "B",
+          "text": "Only active email subscribers are counted"
+        },
+        {
+          "id": "C",
+          "text": "Contacts overlap between channels and each unique contact is counted once"
+        },
+        {
+          "id": "D",
+          "text": "Mobile subscribers are not counted as contacts"
+        }
+      ],
+      "type": "scenario",
+      "correct": "C",
+      "explanation": "Raport Contacts Count liczy unikalne kontakty – osoba obecna w kilku kanałach jest liczona raz.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-049",
+      "n": 49,
+      "section": "channel-management",
+      "topic": "final-exam",
+      "question": "Three months after launching a global SMS program, a company has already used 75% of its annual Super Messages. What is the most likely reason?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A multiplier is applied to each SMS message based on the destination country"
+        },
+        {
+          "id": "B",
+          "text": "MobilePush was enabled by mistake and consumes Super Messages when unused"
+        },
+        {
+          "id": "C",
+          "text": "Each email consumes five Super Messages below a certain threshold"
+        },
+        {
+          "id": "D",
+          "text": "Most of the subscriber base is in the United States"
+        }
+      ],
+      "type": "single",
+      "correct": "A",
+      "explanation": "SMS i MMS mają mnożnik Super Messages zależny od kraju odbiorcy.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-050",
+      "n": 50,
+      "section": "digital-marketing-proficiency",
+      "topic": "final-exam",
+      "question": "A company sees reduced deliverability on large sends. Which part of deliverability is tied to hitting spam traps?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Sender authentication"
+        },
+        {
+          "id": "B",
+          "text": "List hygiene"
+        },
+        {
+          "id": "C",
+          "text": "Content quality"
+        },
+        {
+          "id": "D",
+          "text": "Send time optimization"
+        }
+      ],
+      "type": "single",
+      "correct": "B",
+      "explanation": "Trafienia w spam traps świadczą o słabej higienie listy (kupione listy, stare adresy).",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-051",
+      "n": 51,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "A company placed an encrypted file on the Marketing Cloud SFTP and uses a File Transfer activity to decrypt it. Where is the decrypted file stored after the activity completes?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The original SFTP folder"
+        },
+        {
+          "id": "B",
+          "text": "The target data extension"
+        },
+        {
+          "id": "C",
+          "text": "The Safehouse"
+        },
+        {
+          "id": "D",
+          "text": "A selected SFTP folder"
+        }
+      ],
+      "type": "scenario",
+      "correct": "C",
+      "explanation": "File Transfer odszyfrowuje albo rozpakowuje plik do Safehouse, skąd bierze go import.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-052",
+      "n": 52,
+      "section": "maintenance",
+      "topic": "final-exam",
+      "question": "An administrator needs to identify which Marketing Cloud data stack (instance) their account is hosted on. Which identifier should they use?",
+      "options": [
+        {
+          "id": "A",
+          "text": "MID (Member ID)"
+        },
+        {
+          "id": "B",
+          "text": "Node ID"
+        },
+        {
+          "id": "C",
+          "text": "Org ID"
+        },
+        {
+          "id": "D",
+          "text": "Database ID"
+        }
+      ],
+      "type": "single",
+      "correct": "A",
+      "explanation": "MID identyfikuje konto Marketing Cloud. Wyszukanie MID na status.salesforce.com pokazuje instancję (stack). Org ID dotyczy Sales/Service Cloud.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-053",
+      "n": 53,
+      "section": "maintenance",
+      "topic": "final-exam",
+      "question": "How can an administrator find information about the current status of their Marketing Cloud instance?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Hover over the account name and click the Instance # link"
+        },
+        {
+          "id": "B",
+          "text": "Setup > Account Settings"
+        },
+        {
+          "id": "C",
+          "text": "Go to status.salesforce.com and search by MID"
+        },
+        {
+          "id": "D",
+          "text": "Click Status in the top Marketing Cloud menu"
+        }
+      ],
+      "type": "single",
+      "correct": "C",
+      "explanation": "Salesforce Trust (status.salesforce.com): szukasz po MID i widzisz instancję oraz Current Status By Service.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-054",
+      "n": 54,
+      "section": "maintenance",
+      "topic": "final-exam",
+      "question": "A manager wants to receive an email every week with the number of emails sent from the account. What should the administrator set up?",
+      "options": [
+        {
+          "id": "A",
+          "text": "An Automation Studio Report activity scheduled every 7 days"
+        },
+        {
+          "id": "B",
+          "text": "Email Studio > Tracking > Reports: Account Send Summary with a schedule"
+        },
+        {
+          "id": "C",
+          "text": "Analytics Builder > Reports: Account Send Summary with a weekly schedule"
+        },
+        {
+          "id": "D",
+          "text": "A query on the _Sent data view followed by a send activity"
+        }
+      ],
+      "type": "single",
+      "correct": "C",
+      "explanation": "Raporty w Analytics Builder można zaplanować (None/Hourly/Daily/Weekdays/Weekly/Monthly). Raporty Email Studio nie są już aktualizowane.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-055",
+      "n": 55,
+      "section": "maintenance",
+      "topic": "final-exam",
+      "question": "Which report shows sends, deliveries, bounces, block bounces, opens, clicks, complaints and unsubscribes for each business unit?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Campaign Email Tracking"
+        },
+        {
+          "id": "B",
+          "text": "Email Send Report"
+        },
+        {
+          "id": "C",
+          "text": "Email Performance Over Time"
+        },
+        {
+          "id": "D",
+          "text": "Account Send Summary"
+        }
+      ],
+      "type": "single",
+      "correct": "D",
+      "explanation": "Account Send Summary agreguje metryki wysyłek (także block bounces i complaints) per konto i BU.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-056",
+      "n": 56,
+      "section": "channel-management",
+      "topic": "final-exam",
+      "question": "An administrator configures a Send Blockout window in MobileConnect. Which TWO actions does the blockout prevent? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Scheduling sends that fall within the blockout window"
+        },
+        {
+          "id": "B",
+          "text": "Manual (outbound) sends during the blockout window"
+        },
+        {
+          "id": "C",
+          "text": "Sends triggered through the MobileConnect API"
+        },
+        {
+          "id": "D",
+          "text": "Large sends that started before the blockout window"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "A",
+        "B"
+      ],
+      "uncertain": true,
+      "explanation": "Blockout zatrzymuje zaplanowane i ręczne wysyłki z UI w zakazanych godzinach; wysyłki przez API nie są nim objęte. (Odpowiedź niepotwierdzona w 100%.)",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-057",
+      "n": 57,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "An administrator configures URL expiration according to best practices. What should they review?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Redirect URL"
+        },
+        {
+          "id": "B",
+          "text": "Setting source"
+        },
+        {
+          "id": "C",
+          "text": "Expiration threshold"
+        },
+        {
+          "id": "D",
+          "text": "A and C"
+        },
+        {
+          "id": "E",
+          "text": "A, B and C"
+        }
+      ],
+      "type": "single",
+      "correct": "D",
+      "shuffle": false,
+      "uncertain": true,
+      "explanation": "Przy URL expiration ustawiasz, kiedy linki wygasają (threshold) i dokąd przekierowują wygasłe linki (redirect URL). (Odpowiedź niepotwierdzona w 100%.)",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-058",
+      "n": 58,
+      "section": "digital-marketing-proficiency",
+      "topic": "final-exam",
+      "question": "Which TWO requirements apply when setting up Social Studio? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "A Facebook ad manager account"
+        },
+        {
+          "id": "B",
+          "text": "A Bitly URL shortener account"
+        },
+        {
+          "id": "C",
+          "text": "A Google URL shortener account"
+        },
+        {
+          "id": "D",
+          "text": "Login credentials for each social media account"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "B",
+        "D"
+      ],
+      "uncertain": true,
+      "explanation": "Social Studio używał Bitly do skracania linków i wymagał danych logowania do każdego konta social. Produkt jest już wycofany. (Odpowiedź niepotwierdzona w 100%.)",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-059",
+      "n": 59,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "Marketing Cloud Connect is configured as Non-Scope by User. Which THREE statements are true? (Choose 3)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Users can never send to report or campaign members they cannot see in the CRM"
+        },
+        {
+          "id": "B",
+          "text": "Subscribers returned in Marketing Cloud are not limited to what the user can see"
+        },
+        {
+          "id": "C",
+          "text": "Password policies do not apply and passwords do not expire"
+        },
+        {
+          "id": "D",
+          "text": "Report and campaign lists are limited to what the user can see"
+        },
+        {
+          "id": "E",
+          "text": "An administrator can create a user without a password"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "B",
+        "C",
+        "E"
+      ],
+      "uncertain": true,
+      "explanation": "Non-scope by user: widoczność rekordów w CRM nie ogranicza list ani wysyłek w Marketing Cloud. (Odpowiedź niepotwierdzona w 100%.)",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-060",
+      "n": 60,
+      "section": "digital-marketing-proficiency",
+      "topic": "final-exam",
+      "question": "A company's firewall allows only approved Marketing Cloud domains. Which THREE domains should be added to the allowlist? (Choose 3)",
+      "options": [
+        {
+          "id": "A",
+          "text": "*.marketingcloudapps.com"
+        },
+        {
+          "id": "B",
+          "text": "code.marketingcloud.com"
+        },
+        {
+          "id": "C",
+          "text": "exacttarget.com"
+        },
+        {
+          "id": "D",
+          "text": "bounce.exacttarget.com"
+        },
+        {
+          "id": "E",
+          "text": "help.marketingcloud.com"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "A",
+        "C",
+        "D"
+      ],
+      "uncertain": true,
+      "explanation": "CloudPages i aplikacje działają na *.marketingcloudapps.com, a exacttarget.com (w tym bounce) to stara domena platformy. (Odpowiedź niepotwierdzona w 100%.)",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-061",
+      "n": 61,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "An administrator wants to populate the Einstein Engagement Scoring dashboard. What should they do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Select the channels and click Activate"
+        },
+        {
+          "id": "B",
+          "text": "Click Activate and wait for the confirmation email"
+        },
+        {
+          "id": "C",
+          "text": "Select one of the predictive algorithms and click Deploy"
+        },
+        {
+          "id": "D",
+          "text": "Click Deploy; results appear immediately"
+        }
+      ],
+      "type": "single",
+      "correct": "B",
+      "uncertain": true,
+      "explanation": "Einstein Engagement Scoring włączasz przyciskiem Activate, a model potrzebuje czasu (przychodzi mail z potwierdzeniem). Algorytmy + Deploy to Einstein Recommendations. (Odpowiedź niepotwierdzona w 100%.)",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-062",
+      "n": 62,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "Five business units need to use the same SFTP directory. How should the administrator set this up?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use the SFTP user from the parent account in each child business unit"
+        },
+        {
+          "id": "B",
+          "text": "Create a separate SFTP user in each child business unit"
+        },
+        {
+          "id": "C",
+          "text": "Create multiple SFTP users in each business unit"
+        },
+        {
+          "id": "D",
+          "text": "Create the SFTP user in one child business unit"
+        }
+      ],
+      "type": "single",
+      "correct": "A",
+      "explanation": "Osobny SFTP user w każdym BU = osobny katalog per MID. Jeden wspólny user z parent = jeden wspólny katalog.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-063",
+      "n": 63,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "What should an administrator keep in mind when creating custom roles?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only the creator of a role can edit it"
+        },
+        {
+          "id": "B",
+          "text": "Custom roles are available across the entire Marketing Cloud account"
+        },
+        {
+          "id": "C",
+          "text": "Custom roles override permissions set directly on a user"
+        },
+        {
+          "id": "D",
+          "text": "Custom roles work only in the business unit where they were created"
+        }
+      ],
+      "type": "single",
+      "correct": "B",
+      "uncertain": true,
+      "explanation": "Role tworzone w Setup są dostępne w całym koncie. Uprawnienia ustawione bezpośrednio na userze mają pierwszeństwo przed rolami. (Odpowiedź niepotwierdzona w 100%.)",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-064",
+      "n": 64,
+      "section": "channel-management",
+      "topic": "final-exam",
+      "question": "A subscriber replied \"remove me\" several times but still receives emails. Which THREE settings should the administrator check? (Choose 3)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Reply Mail Management is configured"
+        },
+        {
+          "id": "B",
+          "text": "RMM \"Delete auto-replies and out-of-office replies\" is set to No"
+        },
+        {
+          "id": "C",
+          "text": "An address is entered in Routing Address for Remaining Replies"
+        },
+        {
+          "id": "D",
+          "text": "RMM \"Unsubscribe Manual Requests\" is set to Yes"
+        },
+        {
+          "id": "E",
+          "text": "The reply contained a standard word that qualifies for automatic unsubscribe"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "A",
+        "D",
+        "E"
+      ],
+      "uncertain": true,
+      "explanation": "Automatyczne wypisanie z odpowiedzi wymaga RMM, Unsubscribe Manual Requests = Yes i rozpoznanego słowa kluczowego. Routing address tylko przekazuje pozostałe odpowiedzi. (Odpowiedź niepotwierdzona w 100%.)",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-065",
+      "n": 65,
+      "section": "digital-marketing-proficiency",
+      "topic": "final-exam",
+      "question": "Which encryption mechanism is used to mask data from users?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Field-Level Encryption"
+        },
+        {
+          "id": "B",
+          "text": "Tokenized Sending"
+        },
+        {
+          "id": "C",
+          "text": "Transparent Data Encryption"
+        },
+        {
+          "id": "D",
+          "text": "All of the above"
+        }
+      ],
+      "type": "single",
+      "correct": "A",
+      "shuffle": false,
+      "uncertain": true,
+      "explanation": "Tokenized Sending zastępuje dane tokenami, a TDE pokazuje dane userom jawnie. Maskowaniu przed userami najlepiej odpowiada Field-Level Encryption. (Odpowiedź niepotwierdzona w 100%.)",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-066",
+      "n": 66,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "NTO has an Enterprise business unit and a child business unit for promotional email. It runs several brands that need separate branding. How should the remaining business units be organized?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Folders with a naming convention in the current account"
+        },
+        {
+          "id": "B",
+          "text": "New Enterprise accounts for each brand with child business units for regions"
+        },
+        {
+          "id": "C",
+          "text": "A child business unit for each brand with nested child business units for regions"
+        },
+        {
+          "id": "D",
+          "text": "One child business unit for all brands, organized with folders"
+        }
+      ],
+      "type": "scenario",
+      "correct": "C",
+      "explanation": "Osobny branding wymaga osobnych BU (jeden SAP na BU). Foldery nie rozdzielą domen.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-067",
+      "n": 67,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "An administrator creates an SFTP user for the first time. Which TWO things should they consider? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "The minimum password length is 12 characters"
+        },
+        {
+          "id": "B",
+          "text": "By default, the password matches the logged-in user's password"
+        },
+        {
+          "id": "C",
+          "text": "By default, the username is the account MID"
+        },
+        {
+          "id": "D",
+          "text": "The user requires activation after creation"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "A",
+        "C"
+      ],
+      "uncertain": true,
+      "explanation": "Domyślny username SFTP to MID konta, a hasło ustawiasz osobno (min. 12 znaków). (Odpowiedź niepotwierdzona w 100%.)",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-068",
+      "n": 68,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "Which field cannot be edited in Company Information (Setup > Account Settings)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Company Name"
+        },
+        {
+          "id": "B",
+          "text": "Company Address"
+        },
+        {
+          "id": "C",
+          "text": "Account Name"
+        },
+        {
+          "id": "D",
+          "text": "Country"
+        }
+      ],
+      "type": "single",
+      "correct": "C",
+      "explanation": "W Account Settings pola Account Name i Account ID są tylko do odczytu; nazwę firmy, adres i kraj można edytować.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-069",
+      "n": 69,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "A customer wants subscribers to receive only the categories of emails they choose. The built-in subscription center will be part of the solution. Which feature should be used?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Publication Lists"
+        },
+        {
+          "id": "B",
+          "text": "Subscriber Keys"
+        },
+        {
+          "id": "C",
+          "text": "Profile Center"
+        },
+        {
+          "id": "D",
+          "text": "Send Logging"
+        }
+      ],
+      "type": "scenario",
+      "correct": "A",
+      "explanation": "Każda publication list to kategoria maili, a subscription center pozwala zapisać się lub wypisać per lista. Profile Center zarządza atrybutami, nie kategoriami.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-070",
+      "n": 70,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "Northern Trail Outfitters requires all subscriber files placed on the SFTP for import to be encrypted. Which Automation Studio activity can decrypt the file to prepare it for import?",
+      "options": [
+        {
+          "id": "A",
+          "text": "File Transfer Activity"
+        },
+        {
+          "id": "B",
+          "text": "Data Extract Activity"
+        },
+        {
+          "id": "C",
+          "text": "Decryption Activity"
+        },
+        {
+          "id": "D",
+          "text": "Import Activity"
+        }
+      ],
+      "type": "scenario",
+      "correct": "A",
+      "explanation": "File Transfer (Manage File) odszyfrowuje PGP/GPG albo rozpakowuje plik do Safehouse. Osobnej aktywności Decryption nie ma.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-071",
+      "n": 71,
+      "section": "channel-management",
+      "topic": "final-exam",
+      "question": "An admin wants to automatically unsubscribe customers who reply to marketing emails asking to be removed from the mailing list. Which TWO steps should the admin take? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Ensure a custom response is enabled for Automated Response in Reply Mail Management"
+        },
+        {
+          "id": "B",
+          "text": "Verify Reply Mail Management has been enabled in the account"
+        },
+        {
+          "id": "C",
+          "text": "Select Unsubscribe Manual Requests in Reply Mail Management"
+        },
+        {
+          "id": "D",
+          "text": "Select Delete Auto-Replies and Out-of-Office mail in Reply Mail Management"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "B",
+        "C"
+      ],
+      "explanation": "Automatyczne wypisanie z odpowiedzi wymaga włączonego RMM i opcji Unsubscribe Manual Requests.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-072",
+      "n": 72,
+      "section": "digital-marketing-proficiency",
+      "topic": "final-exam",
+      "question": "Northern Trail Outfitters wants to use Einstein to recommend similar items to customers during checkout on its website. Which TWO pieces of code should they add to the website? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Collect Code"
+        },
+        {
+          "id": "B",
+          "text": "Recommendation Code"
+        },
+        {
+          "id": "C",
+          "text": "Conversion/Cart Code"
+        },
+        {
+          "id": "D",
+          "text": "Email Conversion Code"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "A",
+        "B"
+      ],
+      "explanation": "Collect Code śledzi zachowanie na stronie i zasila Einstein, a kod rekomendacji wyświetla polecane produkty.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-073",
+      "n": 73,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "Northern Trail Outfitters wants a business analyst to import contact lists. The analyst has the Marketing Cloud Channel Manager and Marketing Cloud Viewer roles, but cannot import contact lists. How should the user be updated?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Remove Marketing Cloud Viewer"
+        },
+        {
+          "id": "B",
+          "text": "Add Marketing Cloud Security Administrator"
+        },
+        {
+          "id": "C",
+          "text": "Remove Marketing Cloud Channel Manager"
+        },
+        {
+          "id": "D",
+          "text": "Add Distributed Sending user"
+        }
+      ],
+      "type": "scenario",
+      "correct": "A",
+      "explanation": "Marketing Cloud Viewer ma Deny, a Deny wygrywa z Allow z innych ról. Dodanie kolejnej roli nic nie da – trzeba usunąć Viewer.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-074",
+      "n": 74,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "Northern Trail Outfitters uses Parameter Manager to tag links automatically. They want to add a campaign identifier to the links in one specific campaign message. At which level should the utm_campaign value be configured?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Subscriber"
+        },
+        {
+          "id": "B",
+          "text": "Link"
+        },
+        {
+          "id": "C",
+          "text": "Email"
+        },
+        {
+          "id": "D",
+          "text": "Account"
+        }
+      ],
+      "type": "scenario",
+      "correct": "C",
+      "explanation": "Poziom Email = wartość dla wszystkich linków w jednym mailu. Account = każdy mail, Subscriber = per odbiorca, Link = jeden link.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-075",
+      "n": 75,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "Northern Trail Outfitters wants specific permission restrictions applied to all users in a business unit. How should they accomplish this?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Assign a role to the business unit"
+        },
+        {
+          "id": "B",
+          "text": "Set default permissions with the restrictions on the business unit"
+        },
+        {
+          "id": "C",
+          "text": "Apply a permission set to the business unit"
+        },
+        {
+          "id": "D",
+          "text": "Disable the permissions directly within the business unit"
+        }
+      ],
+      "type": "single",
+      "correct": "A",
+      "explanation": "Rola przypisana do BU działa na wszystkich userów w tym BU. Marketing Cloud Engagement nie ma permission sets (to Salesforce core).",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-076",
+      "n": 76,
+      "section": "digital-marketing-proficiency",
+      "topic": "final-exam",
+      "question": "Northern Trail Outfitters is concerned about unauthorized API access to its Marketing Cloud account. Which feature should NTO enable to help reduce threats from malicious API attacks?",
+      "options": [
+        {
+          "id": "A",
+          "text": "IP Allowlist"
+        },
+        {
+          "id": "B",
+          "text": "Field-Level Encryption"
+        },
+        {
+          "id": "C",
+          "text": "Advanced Audit Trail"
+        },
+        {
+          "id": "D",
+          "text": "Single Sign-On Authentication"
+        }
+      ],
+      "type": "scenario",
+      "correct": "A",
+      "explanation": "IP Allowlist blokuje logowania i wywołania API spoza zatwierdzonych zakresów IP. Audit Trail tylko rejestruje, FLE chroni dane, SSO dotyczy logowania do UI.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-077",
+      "n": 77,
+      "section": "channel-management",
+      "topic": "final-exam",
+      "question": "NTO had a 24-hour website outage starting on a peak shopping day, which disrupted the shopping sessions of a number of logged-in customers. When the site is back online, NTO wants to encourage those shoppers to return and continue shopping. What action should NTO take?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Import a file of logged-in customers into NTO's existing Abandoned Cart journey in Journey Builder"
+        },
+        {
+          "id": "B",
+          "text": "Create a user-initiated message to logged-in customers to send once the website is restored"
+        },
+        {
+          "id": "C",
+          "text": "Do not send an email, as the outage may have increased negative sentiment, resulting in unsubscribes"
+        },
+        {
+          "id": "D",
+          "text": "Create and send an apology email that includes a discount for a future purchase to all customers"
+        }
+      ],
+      "type": "scenario",
+      "correct": "B",
+      "uncertain": true,
+      "explanation": "Celujesz tylko w poszkodowanych, zalogowanych klientów jednorazową wysyłką po przywróceniu strony. Journey porzuconego koszyka i mail do wszystkich mijają się z odbiorcami. (Odpowiedź niepotwierdzona w 100%.)",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-078",
+      "n": 78,
+      "section": "digital-marketing-proficiency",
+      "topic": "final-exam",
+      "question": "NTO has a franchise model in which locally owned stores operate under the corporate umbrella. Corporate policy requires emailing each franchisee a monthly statement, but the statement cannot be publicly accessible. Which Marketing Cloud product should NTO purchase?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Email Attachments"
+        },
+        {
+          "id": "B",
+          "text": "Distributed Sending"
+        },
+        {
+          "id": "C",
+          "text": "Content Syndication"
+        },
+        {
+          "id": "D",
+          "text": "Analytics Builder"
+        }
+      ],
+      "type": "scenario",
+      "correct": "A",
+      "explanation": "Email Attachments wysyła wyciąg jako plik w mailu, więc dokument nigdy nie leży pod publicznym URL.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-079",
+      "n": 79,
+      "section": "channel-management",
+      "topic": "final-exam",
+      "question": "NTO wants to distinguish marketing and transactional emails by From Name and IP address for reputation purposes. Which TWO actions should NTO take to create Send Classifications? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Define a Sender Profile"
+        },
+        {
+          "id": "B",
+          "text": "Define a subscriber-specific From Name"
+        },
+        {
+          "id": "C",
+          "text": "Define custom Reply Mail Management"
+        },
+        {
+          "id": "D",
+          "text": "Define a Delivery Profile"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "A",
+        "D"
+      ],
+      "explanation": "Send Classification = Sender Profile (From Name i adres) + Delivery Profile (IP, header i footer) + typ commercial/transactional.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-080",
+      "n": 80,
+      "section": "channel-management",
+      "topic": "final-exam",
+      "question": "NTO wants to send a follow-up email after an online purchase and collect website feedback without the customer leaving the email. Which feature should be used?",
+      "options": [
+        {
+          "id": "A",
+          "text": "CloudPages Forms content block"
+        },
+        {
+          "id": "B",
+          "text": "Email Form content block"
+        },
+        {
+          "id": "C",
+          "text": "Dynamic Content block"
+        },
+        {
+          "id": "D",
+          "text": "Reference Content block"
+        }
+      ],
+      "type": "single",
+      "correct": "B",
+      "explanation": "Interactive Email Form pozwala wypełnić formularz w samym mailu. Formularz CloudPages wymaga wyjścia z maila.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-081",
+      "n": 81,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "Northern Trail Outfitters installed Query Studio for Marketing Cloud, but users report they do NOT have access. How should the admin give users access?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Choose Public App Integration during the installation"
+        },
+        {
+          "id": "B",
+          "text": "Install the app in the appropriate business units for expanded access"
+        },
+        {
+          "id": "C",
+          "text": "License all appropriate users within the installed package"
+        },
+        {
+          "id": "D",
+          "text": "Configure the API Integration to allow all users access"
+        }
+      ],
+      "type": "single",
+      "correct": "C",
+      "explanation": "Aplikacje z AppExchange, np. Query Studio, wymagają przypisania licencji userom: Setup → Installed Packages → Licenses.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-082",
+      "n": 82,
+      "section": "maintenance",
+      "topic": "final-exam",
+      "question": "An email manager expected a test email to arrive in their inbox. Where in Email Studio should the admin look to determine whether the test was deployed?",
+      "options": [
+        {
+          "id": "A",
+          "text": "My Tracking > Test Send Emails"
+        },
+        {
+          "id": "B",
+          "text": "My Reports > Administrator Reports > Email Send Report"
+        },
+        {
+          "id": "C",
+          "text": "My Reports > Administrator Reports > Email Sends By User"
+        },
+        {
+          "id": "D",
+          "text": "My Tracking > A/B Testing"
+        }
+      ],
+      "type": "single",
+      "correct": "A",
+      "explanation": "Wysyłki testowe są w folderze Test Send Emails w My Tracking; zwykłe raporty wysyłek ich nie obejmują.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-083",
+      "n": 83,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "Northern Trail Outfitters wants to use the REST API for an external application they plan to build. Where should the Marketing Cloud admin set up permissions to allow REST authentication?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Installed Packages"
+        },
+        {
+          "id": "B",
+          "text": "Data Management"
+        },
+        {
+          "id": "C",
+          "text": "Security Settings"
+        },
+        {
+          "id": "D",
+          "text": "Salesforce Integration"
+        }
+      ],
+      "type": "scenario",
+      "correct": "A",
+      "explanation": "Installed Package z komponentem API Integration daje Client ID, Client Secret i scopes do uwierzytelnienia OAuth 2.0 w REST.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-084",
+      "n": 84,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "A Marketing Cloud admin uses the Import Wizard to import data into a non-sendable data extension, but gets an error saying the selected import type requires a primary key. Which import type could the admin use instead?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Add Only"
+        },
+        {
+          "id": "B",
+          "text": "Overwrite"
+        },
+        {
+          "id": "C",
+          "text": "Add and Update"
+        },
+        {
+          "id": "D",
+          "text": "Update Only"
+        }
+      ],
+      "type": "scenario",
+      "correct": "B",
+      "uncertain": true,
+      "explanation": "Add and Update i Update Only potrzebują primary key do dopasowania wierszy. Overwrite (i Add Only) działają bez niego. (Odpowiedź niepotwierdzona w 100%.)",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-085",
+      "n": 85,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "A customer is building a new eCommerce section of their website and plans to use transactional data in customer journeys. Which TWO Marketing Cloud features support this effort? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Data Designer"
+        },
+        {
+          "id": "B",
+          "text": "CloudPages"
+        },
+        {
+          "id": "C",
+          "text": "Web Analytics Connector"
+        },
+        {
+          "id": "D",
+          "text": "Content Builder"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "A",
+        "D"
+      ],
+      "uncertain": true,
+      "explanation": "Data Designer łączy dane transakcyjne z kontaktem, żeby journeys mogły ich używać, a Content Builder personalizuje nimi wiadomości. (Odpowiedź niepotwierdzona w 100%.)",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-086",
+      "n": 86,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "Which THREE considerations apply when setting up Distributed Marketing? (Choose 3)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Business users can select any email at the time of sending"
+        },
+        {
+          "id": "B",
+          "text": "Default options can be set up for the greeting in the email"
+        },
+        {
+          "id": "C",
+          "text": "A journey can be connected to one or more Campaigns"
+        },
+        {
+          "id": "D",
+          "text": "The DM Administrator profile is required to access Distributed Marketing"
+        },
+        {
+          "id": "E",
+          "text": "Messages can be sent to Contacts, Leads and Person Accounts"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "B",
+        "C",
+        "E"
+      ],
+      "explanation": "Admin ustawia domyślne powitanie, łączy journeys DM z Salesforce Campaigns i wysyła do Contacts, Leads i Person Accounts. Userzy wybierają tylko wiadomości skonfigurowane przez admina.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-087",
+      "n": 87,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "A Marketing Cloud admin wants to append a UTM (Urchin Tracking Module) variable string to links in all emails. What functionality allows this?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Web and Mobile Analytics"
+        },
+        {
+          "id": "B",
+          "text": "Configure Parameter Manager"
+        },
+        {
+          "id": "C",
+          "text": "Link a Google Analytics account"
+        }
+      ],
+      "type": "single",
+      "correct": "B",
+      "explanation": "Parameter Manager automatycznie dokleja parametry UTM do wszystkich linków na poziomie konta.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-088",
+      "n": 88,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "A financial services customer says families often share one email address across multiple checking, savings, loan and credit accounts. Each account must be able to use the same email address in Marketing Cloud while keeping separate subscriber attributes. Which component should be discussed with the customer?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Subscriber Key"
+        },
+        {
+          "id": "B",
+          "text": "Contact ID"
+        },
+        {
+          "id": "C",
+          "text": "Member Record"
+        },
+        {
+          "id": "D",
+          "text": "Data Extensions"
+        }
+      ],
+      "type": "scenario",
+      "correct": "A",
+      "explanation": "Subscriber Key identyfikuje subskrybenta niezależnie od adresu email, więc kilku subskrybentów może dzielić jeden adres i mieć osobne atrybuty.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-089",
+      "n": 89,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "Northern Trail Outfitters has Marketing Cloud users who need data extension View and Update permissions for B2C campaigns, but no permissions for B2B campaigns. How should they accomplish this?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Create separate folders and add permissions"
+        },
+        {
+          "id": "B",
+          "text": "Create a shared data extension"
+        },
+        {
+          "id": "C",
+          "text": "Update data extension object-level permissions"
+        },
+        {
+          "id": "D",
+          "text": "Create a new business unit"
+        }
+      ],
+      "type": "scenario",
+      "correct": "A",
+      "uncertain": true,
+      "explanation": "Uprawnienia na folderach dają view/update DE w folderze B2C bez dostępu do folderu B2B. Nowy BU byłby przesadą. (Odpowiedź niepotwierdzona w 100%.)",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-090",
+      "n": 90,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "A publishing company needs to send renewal reminders to customers whose subscriptions expire in 15 days and in 7 days. The campaign will be created and managed by a non-technical marketing user without administrative rights. The expiration date is included in the data file. Which THREE components should the solution include? (Choose 3)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Suppression list"
+        },
+        {
+          "id": "B",
+          "text": "Data filter"
+        },
+        {
+          "id": "C",
+          "text": "Triggered send"
+        },
+        {
+          "id": "D",
+          "text": "Template-based emails"
+        },
+        {
+          "id": "E",
+          "text": "Automation Studio"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "B",
+        "D",
+        "E"
+      ],
+      "explanation": "Data filter segmentuje po dacie wygaśnięcia bez kodu, maile z szablonu są proste dla nietechnicznego usera, a Automation Studio planuje codzienne wysyłki.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-091",
+      "n": 91,
+      "section": "digital-marketing-proficiency",
+      "topic": "final-exam",
+      "question": "NTO wants to format links for Google Analytics 360 and make sure no personally identifiable information (PII) appears in them. Which THREE values could be used as personalization strings in query string parameters? (Choose 3)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Product Code"
+        },
+        {
+          "id": "B",
+          "text": "Application ID"
+        },
+        {
+          "id": "C",
+          "text": "Subscriber ID"
+        },
+        {
+          "id": "D",
+          "text": "Email Address"
+        },
+        {
+          "id": "E",
+          "text": "Name"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "Kod produktu, ID aplikacji i Subscriber ID nie identyfikują osoby. Email i imię to PII i nie mogą trafiać do URL.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-092",
+      "n": 92,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "A Marketing Cloud admin notices that Individual Email Results are NOT being pushed back into Sales Cloud for a particular send. Marketing Cloud Connect is otherwise working properly. What should the admin confirm about the data extension used for the send?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The send relationship links Subscriber Key to Subscribers on Email Address"
+        },
+        {
+          "id": "B",
+          "text": "The data extension is located in the Synchronized Data Extensions folder"
+        },
+        {
+          "id": "C",
+          "text": "The data extension is located in the Salesforce Data Extensions folder"
+        },
+        {
+          "id": "D",
+          "text": "The TriggeredSendDataExtension template was used"
+        }
+      ],
+      "type": "scenario",
+      "correct": "C",
+      "explanation": "Individual Email Results wracają do Sales Cloud tylko przy wysyłkach do DE w folderze Salesforce Data Extensions (klucz = Salesforce ID).",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-093",
+      "n": 93,
+      "section": "digital-marketing-proficiency",
+      "topic": "final-exam",
+      "question": "Northern Trail Outfitters wants to limit who can receive Marketing Cloud tracking data by email from their account to addresses in their own domain (ntoretail.com). Which TWO steps should be taken? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Edit the Identity Verification settings"
+        },
+        {
+          "id": "B",
+          "text": "Enable IP allowlisting"
+        },
+        {
+          "id": "C",
+          "text": "Add the domain to the Export Email Allowlist"
+        },
+        {
+          "id": "D",
+          "text": "Enforce the Export Email Allowlist"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "C",
+        "D"
+      ],
+      "explanation": "Dodaj domenę do Export Email Allowlist, a potem włącz wymuszanie (enforce) w Security Settings.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-094",
+      "n": 94,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "A data extension contains all current product information. The customer wants to refresh it each morning by importing a CSV with today's product catalog. The catalog changes daily, and products can be added and removed. Which import type should be used?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Overwrite"
+        },
+        {
+          "id": "B",
+          "text": "Add Only"
+        },
+        {
+          "id": "C",
+          "text": "Add and Update"
+        },
+        {
+          "id": "D",
+          "text": "Update Only"
+        }
+      ],
+      "type": "scenario",
+      "correct": "A",
+      "explanation": "Tylko Overwrite usuwa produkty, których nie ma już w pliku. Add and Update zostawiłby wycofane produkty.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-095",
+      "n": 95,
+      "section": "digital-marketing-proficiency",
+      "topic": "final-exam",
+      "question": "A large retailer wants to be fully migrated to Marketing Cloud from its existing platform in three weeks. It has 3 million customers, emails them twice a week with no known deliverability issues, and its contract includes one Sender Authentication Package (SAP). Which TWO responses correctly describe proper IP warming? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "IP ramp-up takes four to six weeks before the company can fully send to all 3 million customers"
+        },
+        {
+          "id": "B",
+          "text": "IP ramp-up can be accelerated by migrating to pre-warmed IP addresses"
+        },
+        {
+          "id": "C",
+          "text": "IP ramp-up can be bypassed, given their historical lack of deliverability issues"
+        },
+        {
+          "id": "D",
+          "text": "IP ramp-up is important to establish a positive sender reputation"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "A",
+        "D"
+      ],
+      "explanation": "Nowy dedicated IP nie ma reputacji i trzeba go rozgrzewać tygodniami. Dobra historia z innej platformy się nie przenosi.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-096",
+      "n": 96,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "A customer with an eCommerce site imports data daily into three data extensions: Orders (OrderId, CustomerID, OrderNumber, OrderDate, OrderTotal, GrandTotal), Order_Details (ProductId, OrderID, Qty, UnitPrice, ExtendedPrice, Discount) and Products (ProductId, SKU, Name, Description, Cost, Price). Which TWO actions should be taken in Data Designer? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Create a one-to-one relationship between the contact record and Order_Details"
+        },
+        {
+          "id": "B",
+          "text": "Create a one-to-many relationship between Orders and Order_Details"
+        },
+        {
+          "id": "C",
+          "text": "Create a one-to-one relationship between Orders and Order_Details"
+        },
+        {
+          "id": "D",
+          "text": "Create a one-to-one relationship between Order_Details and Products"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "B",
+        "D"
+      ],
+      "explanation": "Jedno zamówienie ma wiele linii (one-to-many po OrderID), a każda linia wskazuje dokładnie jeden produkt (po ProductId). Kontakt łączysz z Orders, nie z Order_Details.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-097",
+      "n": 97,
+      "section": "channel-management",
+      "topic": "final-exam",
+      "question": "Northern Trail Outfitters is migrating from a small in-house email solution to Marketing Cloud. What should the admin consider when sending from the new IP address?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The IP address is on reserve, already in use, and has a sending history"
+        },
+        {
+          "id": "B",
+          "text": "Building a desirable sending history will vary based on list size and engagement"
+        },
+        {
+          "id": "C",
+          "text": "Sending in large volumes will alert ISPs that the new IP address is in use"
+        },
+        {
+          "id": "D",
+          "text": "Larger marketing campaigns must be migrated before smaller triggered campaigns"
+        }
+      ],
+      "type": "single",
+      "correct": "B",
+      "explanation": "Nowy IP nie ma historii. Tempo budowania reputacji zależy od wolumenu i zaangażowania, więc warming zaczyna się od małych wysyłek do najbardziej zaangażowanych.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-098",
+      "n": 98,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "Northern Trail Outfitters imported a file into All Subscribers. The results file states that admin@example.com could NOT be imported. Which error would the file show for this record?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Restricted Values"
+        },
+        {
+          "id": "B",
+          "text": "List Detective"
+        },
+        {
+          "id": "C",
+          "text": "Invalid Email Address"
+        },
+        {
+          "id": "D",
+          "text": "Skipped Records"
+        }
+      ],
+      "type": "scenario",
+      "correct": "B",
+      "explanation": "List Detective blokuje przy imporcie adresy rolowe i znane problematyczne, np. admin@.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-099",
+      "n": 99,
+      "section": "maintenance",
+      "topic": "final-exam",
+      "question": "A Marketing Cloud admin needs the last 30 days of bounce data from the account. What should the admin use to get granular bounce data in bulk in a predefined format?",
+      "options": [
+        {
+          "id": "A",
+          "text": "CSV download of bounce data in My Tracking"
+        },
+        {
+          "id": "B",
+          "text": "Automation Studio Tracking Extract"
+        },
+        {
+          "id": "C",
+          "text": "Automation Studio Query Activity"
+        },
+        {
+          "id": "D",
+          "text": "Discover Deliverability Complaint Rate report"
+        }
+      ],
+      "type": "single",
+      "correct": "B",
+      "explanation": "Tracking Extract eksportuje surowe dane trackingowe (np. Extract Bounces, ostatnie 30 dni) w predefiniowanym formacie.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-100",
+      "n": 100,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "Security and legal teams decide that subscriber data available to EMEA teams must NOT be available to AMER teams. How can the Marketing Cloud admin keep the regions' data separate?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deploy Multi-Org with a single Marketing Cloud account"
+        },
+        {
+          "id": "B",
+          "text": "Deploy separate publication lists for each region within one account"
+        },
+        {
+          "id": "C",
+          "text": "Filter data view permissions at the subscriber level"
+        },
+        {
+          "id": "D",
+          "text": "Separate regions into business units and apply Subscriber Filters"
+        }
+      ],
+      "type": "scenario",
+      "correct": "D",
+      "explanation": "Business Units z Subscriber Filters ograniczają, których subskrybentów widzi dany region w jednym koncie Enterprise 2.0.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-101",
+      "n": 101,
+      "section": "channel-management",
+      "topic": "final-exam",
+      "question": "Northern Trail Outfitters uses a custom brand font in all print materials and wants to use it in email as well. What is the recommended best practice for fonts in email?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use a web-safe font that closely matches the brand's custom font"
+        },
+        {
+          "id": "B",
+          "text": "Build the email as one image, with all text in the brand font"
+        },
+        {
+          "id": "C",
+          "text": "Edit the email's HTML to list the custom font in the style tag's font-family property"
+        },
+        {
+          "id": "D",
+          "text": "Build the email from multiple images, with all text in the brand font"
+        }
+      ],
+      "type": "single",
+      "correct": "A",
+      "explanation": "Wiele klientów pocztowych nie ładuje własnych fontów. Bierzesz zbliżony font web-safe; maile z samych obrazków szkodzą dostarczalności i dostępności.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-102",
+      "n": 102,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "Northern Trail Outfitters wants to bring subscriber data from its data warehouse into Marketing Cloud. Which TWO field types need minimal consideration for size and scalability when creating the data extension? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Text"
+        },
+        {
+          "id": "B",
+          "text": "Decimal"
+        },
+        {
+          "id": "C",
+          "text": "Number"
+        },
+        {
+          "id": "D",
+          "text": "Boolean"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "C",
+        "D"
+      ],
+      "explanation": "Number i Boolean mają stały rozmiar. Text wymaga zaplanowania długości, a Decimal długości i skali.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-103",
+      "n": 103,
+      "section": "channel-management",
+      "topic": "final-exam",
+      "question": "A customer with limited technical resources needs a small email deployment that they will maintain long term. The email will show men's shoes to men and women's shoes to women in the audience. What should a consultant recommend to make sure the right content is displayed?",
+      "options": [
+        {
+          "id": "A",
+          "text": "An AMPscript conditional against the Gender field"
+        },
+        {
+          "id": "B",
+          "text": "AMPscript LookupRows functions"
+        },
+        {
+          "id": "C",
+          "text": "A/B Test content type"
+        },
+        {
+          "id": "D",
+          "text": "Dynamic Content Wizard"
+        }
+      ],
+      "type": "scenario",
+      "correct": "D",
+      "explanation": "Reguły Dynamic Content ustawiasz w interfejsie bez kodu, więc nietechniczny zespół da radę je utrzymać. AMPscript wymaga programowania.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-104",
+      "n": 104,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "During discovery, a customer describes their data: customer data fully refreshed every night by an Import activity from the data warehouse; contact records augmented with relational data tables in Contact Builder; a file of 5 million records with 40+ attributes; one attribute holding up to 1,000 characters of HTML for Account Access content areas; and a customer ID as the unique identifier. Which statement differentiates data extensions from lists?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Data extensions allow an Add/Update import activity"
+        },
+        {
+          "id": "B",
+          "text": "Data extensions can store HTML code as an attribute"
+        },
+        {
+          "id": "C",
+          "text": "Data extensions support using the customer ID as Subscriber Key"
+        },
+        {
+          "id": "D",
+          "text": "Data extensions are necessary for Contact Builder"
+        }
+      ],
+      "type": "scenario",
+      "correct": "D",
+      "uncertain": true,
+      "explanation": "Tylko Data Extensions można powiązać z kontaktami w Contact Builder. Listy też obsługują import Add and Update i Subscriber Key. (Odpowiedź niepotwierdzona w 100%; inne źródło podaje A.)",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-105",
+      "n": 105,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "To avoid keeping stagnant data, Northern Trail Outfitters wants inactive data in data extensions to be cleared after 12 months. What should NTO do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Configure the business unit data retention setting to 12 months"
+        },
+        {
+          "id": "B",
+          "text": "Configure the Enterprise-wide default retention to one year"
+        },
+        {
+          "id": "C",
+          "text": "Set inactive data to be cleared automatically after one year, but recoverable"
+        },
+        {
+          "id": "D",
+          "text": "Apply row-based retention to each data extension as it is created, set to 12 months"
+        }
+      ],
+      "type": "single",
+      "correct": "D",
+      "explanation": "Retencję ustawiasz per DE (Individual Records po określonym czasie). Nie ma ustawienia retencji na poziomie BU ani całego konta.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-106",
+      "n": 106,
+      "section": "maintenance",
+      "topic": "final-exam",
+      "question": "An admin configured a Tracking Extract that includes all subscriber attributes for global regions, but accented characters in customer names appear garbled in the file. Which TWO settings could fix this? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Change the column delimiter"
+        },
+        {
+          "id": "B",
+          "text": "Change Character Encoding to UTF-8"
+        },
+        {
+          "id": "C",
+          "text": "Select Unicode Output"
+        },
+        {
+          "id": "D",
+          "text": "Change the format to XML"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "B",
+        "C"
+      ],
+      "explanation": "Kodowanie UTF-8 i Unicode output zachowują znaki akcentowane i nielatynowskie. Separator kolumn i format pliku nie wpływają na kodowanie.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-107",
+      "n": 107,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "A Marketing Cloud admin wants to check the status of a Salesforce contact in All Subscribers. The account is connected to the Salesforce org with Marketing Cloud Connect. Which subscriber key should be used to search for the contact?",
+      "options": [
+        {
+          "id": "A",
+          "text": "15-digit Contact ID"
+        },
+        {
+          "id": "B",
+          "text": "Numeric Subscriber ID"
+        },
+        {
+          "id": "C",
+          "text": "18-digit Contact ID"
+        },
+        {
+          "id": "D",
+          "text": "Email address"
+        }
+      ],
+      "type": "scenario",
+      "correct": "C",
+      "explanation": "Z Marketing Cloud Connect Subscriber Key to 18-znakowe ID rekordu Contact albo Lead z Salesforce.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-108",
+      "n": 108,
+      "section": "digital-marketing-proficiency",
+      "topic": "final-exam",
+      "question": "Northern Trail Outfitters uses DoubleClick Bid Manager, Facebook Ads and Google Analytics to manage ad spend. They want to combine these sources with Marketing Cloud data to identify their most effective campaigns. What should be recommended?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Marketing Cloud Intelligence"
+        },
+        {
+          "id": "B",
+          "text": "Marketing Cloud Personalization"
+        },
+        {
+          "id": "C",
+          "text": "Einstein AI"
+        }
+      ],
+      "type": "scenario",
+      "correct": "A",
+      "explanation": "Marketing Cloud Intelligence (dawniej Datorama) łączy dane z wielu platform reklamowych i analitycznych, żeby mierzyć skuteczność kampanii i ROI.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-109",
+      "n": 109,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "A customer will place a single daily file on the Marketing Cloud SFTP at 3 AM and needs an alert if the file is not there on time. The file must be imported into a staging data extension and then split into two data extensions. Which workflow meets these requirements?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Scheduled automation: File Transfer > Import File > SQL Query 1 > SQL Query 2"
+        },
+        {
+          "id": "B",
+          "text": "Scheduled automation: Import File > SQL Query 1 > SQL Query 2"
+        },
+        {
+          "id": "C",
+          "text": "File Drop automation: Import File > SQL Query 1 > SQL Query 2"
+        },
+        {
+          "id": "D",
+          "text": "File Drop automation: File Transfer > Import File > Filter > SQL Query 1"
+        }
+      ],
+      "type": "scenario",
+      "correct": "B",
+      "explanation": "Tylko automatyzacja z harmonogramem ruszy o 3:00 niezależnie od pliku – brak pliku wywali import i wyśle powiadomienie o błędzie. File Drop bez pliku w ogóle nie startuje.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-110",
+      "n": 110,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "Which TWO data structures can be configured to appear in the out-of-the-box Subscription Center? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Data extensions"
+        },
+        {
+          "id": "B",
+          "text": "Publication lists"
+        },
+        {
+          "id": "C",
+          "text": "Lists"
+        },
+        {
+          "id": "D",
+          "text": "Groups"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "B",
+        "C"
+      ],
+      "explanation": "W standardowym Subscription Center można pokazać publication lists i listy publiczne. DE i grupy nie.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-111",
+      "n": 111,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "NTO's security team wants its password policies enforced in Marketing Cloud. Which policies can the admin configure in Setup?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Minimum password length, password complexity, password history, expiration period"
+        },
+        {
+          "id": "B",
+          "text": "Minimum password length, strong passphrases, password history, number of security questions"
+        },
+        {
+          "id": "C",
+          "text": "Minimum password length, strong passphrases, unique password, number of security questions"
+        },
+        {
+          "id": "D",
+          "text": "Maximum password length, password complexity, unique password, expiration period"
+        }
+      ],
+      "type": "single",
+      "correct": "A",
+      "explanation": "Security Settings: minimalna długość, złożoność, historia haseł i okres wygaśnięcia. Nie ma maksymalnej długości ani liczby pytań bezpieczeństwa.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-112",
+      "n": 112,
+      "section": "channel-management",
+      "topic": "final-exam",
+      "question": "An admin notices that Send Log data is missing for a recent send. How can the admin make sure send data is recorded?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Send logging is enabled for the send"
+        },
+        {
+          "id": "B",
+          "text": "The correct Send Log template is selected"
+        },
+        {
+          "id": "C",
+          "text": "Send logging is available for A/B tests"
+        },
+        {
+          "id": "D",
+          "text": "Data retention settings are specified"
+        }
+      ],
+      "type": "single",
+      "correct": "A",
+      "explanation": "Send logging musi być włączony dla samej wysyłki – inaczej do Send Log DE nie trafi żaden wiersz.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-113",
+      "n": 113,
+      "section": "channel-management",
+      "topic": "final-exam",
+      "question": "Which activity should be used for multivariate content testing within Journey Builder?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Engagement Split"
+        },
+        {
+          "id": "B",
+          "text": "Random Split"
+        },
+        {
+          "id": "C",
+          "text": "Content Split"
+        },
+        {
+          "id": "D",
+          "text": "Decision Split"
+        }
+      ],
+      "type": "single",
+      "correct": "B",
+      "uncertain": true,
+      "explanation": "Random Split kieruje kontakty na ścieżki z różną treścią i pozwala porównać wyniki (dziś także Path Optimizer). Content Split nie jest aktywnością Journey Buildera. (Odpowiedź niepotwierdzona w 100%; inne źródło podaje C.)",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-114",
+      "n": 114,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "Northern Trail Outfitters wants to add new data extensions with customer purchases. Which value should link them to existing contact records in Data Designer?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Unique contact identifier (Contact Key)"
+        },
+        {
+          "id": "B",
+          "text": "Primary key"
+        },
+        {
+          "id": "C",
+          "text": "Unique contact email address"
+        },
+        {
+          "id": "D",
+          "text": "Subscriber ID"
+        }
+      ],
+      "type": "single",
+      "correct": "A",
+      "explanation": "W Data Designer łączysz DE z kontaktem po Contact Key – unikalnym identyfikatorze kontaktu.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-115",
+      "n": 115,
+      "section": "channel-management",
+      "topic": "final-exam",
+      "question": "Which THREE statements should be considered before using Goals in Journey Builder? (Choose 3)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Goal target statistics are stored in a data extension"
+        },
+        {
+          "id": "B",
+          "text": "Goals are created to evaluate journey performance"
+        },
+        {
+          "id": "C",
+          "text": "Goals can act as exit criteria"
+        },
+        {
+          "id": "D",
+          "text": "Contacts are evaluated against the goal after a Wait activity"
+        },
+        {
+          "id": "E",
+          "text": "Each contact is assigned an individual goal"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "Goals mierzą skuteczność journey, mogą usuwać kontakty, które je osiągnęły (exit), i są oceniane po aktywnościach Wait. Jeden goal dotyczy całej journey.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-116",
+      "n": 116,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "A university plans to use Journey Builder for 1:1 marketing to prospective students, current students and alumni. Student data is in Sales Cloud; course catalog, demographics and alumni data are in external systems. Which TWO actions should the consultant recommend? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Data Designer to link student and alumni data to the contact record"
+        },
+        {
+          "id": "B",
+          "text": "Create an Import activity to import alumni data into a Salesforce report"
+        },
+        {
+          "id": "C",
+          "text": "Create list attributes to store student data from Sales Cloud"
+        },
+        {
+          "id": "D",
+          "text": "Use Synchronized Data Sources to bring in data from Sales Cloud"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "A",
+        "D"
+      ],
+      "explanation": "Synchronized Data Sources sprowadzają dane z Sales Cloud, a Data Designer łączy je i dane zewnętrzne z rekordem kontaktu.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-117",
+      "n": 117,
+      "section": "channel-management",
+      "topic": "final-exam",
+      "question": "A customer wants to retarget subscribers who click links to key items promoted across email campaigns. Emails use a custom dynamic template; links vary over time and across campaigns; click activity is cross-referenced with subscribers' regional markets on a master subscriber data extension; retargeting messages populate content dynamically by regional market. Which skill set does the customer team need?",
+      "options": [
+        {
+          "id": "A",
+          "text": "AMPscript"
+        },
+        {
+          "id": "B",
+          "text": "SSJS"
+        },
+        {
+          "id": "C",
+          "text": "SQL"
+        },
+        {
+          "id": "D",
+          "text": "HTML"
+        }
+      ],
+      "type": "scenario",
+      "correct": "A",
+      "uncertain": true,
+      "explanation": "Własny dynamiczny szablon, który wypełnia treść per region, wymaga AMPscript. (Odpowiedź niepotwierdzona w 100%.)",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-118",
+      "n": 118,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "Northern Trail Outfitters wants to segment audiences based on Sales Cloud data. Where does the admin configure which Sales Cloud objects are synchronized into Marketing Cloud?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Setup > Data Management > Synchronized Data Extensions"
+        },
+        {
+          "id": "B",
+          "text": "Contact Builder > Data Extensions > Synchronized Data Extensions"
+        },
+        {
+          "id": "C",
+          "text": "Contact Builder > Data Sources"
+        },
+        {
+          "id": "D",
+          "text": "Setup > Apps > Salesforce Integration"
+        }
+      ],
+      "type": "scenario",
+      "correct": "C",
+      "explanation": "Obiekty do synchronizacji wybierasz w Contact Builder → Data Sources → Synchronized → Set Up Object. W Setup nie ma takiej strony.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-119",
+      "n": 119,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "When customers unsubscribe through the default Marketing Cloud Profile Center link, they stop receiving emails from every other business unit as well. What explains this behavior?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The subscriber is added to a blocklist that causes an Enterprise-level unsubscribe"
+        },
+        {
+          "id": "B",
+          "text": "The subscriber is deleted from All Subscribers"
+        },
+        {
+          "id": "C",
+          "text": "Data in the customer's data extensions"
+        },
+        {
+          "id": "D",
+          "text": "The business unit unsubscribe setting causes an Enterprise-level unsubscribe"
+        }
+      ],
+      "type": "scenario",
+      "correct": "D",
+      "explanation": "Ustawienie Subscriber Unsubscribe Behavior w BU może wypisywać ze wszystkich BU – działa wtedy na poziomie Enterprise.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-120",
+      "n": 120,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "Northern Trail Outfitters is setting up new hires in Marketing Cloud (Email Studio, MobileConnect, Social Studio). One hire must manage the operations of all North American business units. Which TWO roles, custom or standard, could be assigned to this user? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Marketing Cloud Channel Manager"
+        },
+        {
+          "id": "B",
+          "text": "Marketing Cloud Email Marketing Manager"
+        },
+        {
+          "id": "C",
+          "text": "Marketing Cloud Regional or Local Administrator"
+        },
+        {
+          "id": "D",
+          "text": "Marketing Cloud Administrator"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "C",
+        "D"
+      ],
+      "uncertain": true,
+      "explanation": "Zarządzanie operacjami wymaga praw administratora: standardowej roli Marketing Cloud Administrator albo własnej roli regional/local administrator dla tych BU. (Odpowiedź niepotwierdzona w 100%.)",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-121",
+      "n": 121,
+      "section": "digital-marketing-proficiency",
+      "topic": "final-exam",
+      "question": "NTO wants to copy journeys across business units. What could be used to replicate the journey structure so it can be easily recreated in another account?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Journey Templates"
+        },
+        {
+          "id": "B",
+          "text": "Deployment Manager"
+        },
+        {
+          "id": "C",
+          "text": "Journey Extracts"
+        },
+        {
+          "id": "D",
+          "text": "Copy activities"
+        }
+      ],
+      "type": "single",
+      "correct": "B",
+      "uncertain": true,
+      "explanation": "Deployment Manager (dziś zastąpiony przez Package Manager) kopiuje journeys z komponentami do innych BU i kont. Journey templates zostają w jednym BU. (Odpowiedź niepotwierdzona w 100%; inne źródło podaje A.)",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-122",
+      "n": 122,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "Northern Trail Outfitters wants to run a drip campaign with a deep product discount for its highest-value outdoor sports customers, limited to the best customers who are also most likely to respond. Which THREE criteria should be used to build the audience? (Choose 3)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Proximity to store"
+        },
+        {
+          "id": "B",
+          "text": "Ages in household"
+        },
+        {
+          "id": "C",
+          "text": "Lifetime purchase value"
+        },
+        {
+          "id": "D",
+          "text": "Conversion rate"
+        },
+        {
+          "id": "E",
+          "text": "Last purchase date"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "C",
+        "D",
+        "E"
+      ],
+      "explanation": "Lifetime purchase value wskazuje najlepszych klientów, a conversion rate i data ostatniego zakupu – tych, którzy najpewniej zareagują.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-123",
+      "n": 123,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "A customer wants Sales Cloud users to create and send Marketing Cloud emails. Which TWO recommendations should the consultant make? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Each user should have a one-to-one relationship between their Marketing Cloud user and Sales Cloud user"
+        },
+        {
+          "id": "B",
+          "text": "Enable deep linking in the Marketing Cloud Connect configuration"
+        },
+        {
+          "id": "C",
+          "text": "Enable the Create Email feature on the user profile in Sales Cloud"
+        },
+        {
+          "id": "D",
+          "text": "Give each Sales Cloud user the System Administrator profile and a role at the top of the role hierarchy"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "A",
+        "B"
+      ],
+      "explanation": "Każdy user Sales Cloud musi być zmapowany 1:1 na usera Marketing Cloud, a deep linking pozwala z Sales Cloud otwierać Marketing Cloud i budować maile.",
+      "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    }
+  ]
+}

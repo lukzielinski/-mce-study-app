@@ -27,12 +27,13 @@ async function loadJSON(path) {
 async function init() {
   store.load();
   try {
-    const [sections, lessons, questions] = await Promise.all([
+    const [sections, lessons, questions, exam] = await Promise.all([
       loadJSON('data/sections.json'),
       loadJSON('data/lessons.json'),
       loadJSON('data/questions.json'),
+      loadJSON('data/exam.json'),
     ]);
-    buildIndex(sections, lessons, questions);
+    buildIndex(sections, lessons, questions, exam);
   } catch (e) {
     console.error(e);
     view.innerHTML = `<div class="empty"><div class="empty-emoji">⚠️</div>
@@ -51,7 +52,7 @@ async function init() {
   route();
 }
 
-function buildIndex(sections, lessons, questions) {
+function buildIndex(sections, lessons, questions, exam) {
   D.config = sections;
   D.sections = sections.sections;
   D.sectionById = Object.fromEntries(D.sections.map((s) => [s.id, s]));
@@ -59,8 +60,12 @@ function buildIndex(sections, lessons, questions) {
   D.lessons = lessons.lessons || [];
   D.lessonById = Object.fromEntries(D.lessons.map((l) => [l.id, l]));
   D.questions = questions.questions || [];
-  D.qById = Object.fromEntries(D.questions.map((q) => [q.id, q]));
-  D.allIds = new Set(D.questions.map((q) => q.id));
+  // Final Exam: osobna pula (data/exam.json). Pytania trafiają do SRS i „Moich błędów”,
+  // ale nie do quizów działowych ani próbnego egzaminu.
+  D.exam = exam.questions || [];
+  D.examBySection = groupBy(D.exam, 'section');
+  D.qById = Object.fromEntries([...D.questions, ...D.exam].map((q) => [q.id, q]));
+  D.allIds = new Set([...D.questions, ...D.exam].map((q) => q.id));
   D.qBySection = groupBy(D.questions, 'section');
   D.qByTopic = groupBy(D.questions, 'topic');
   D.lessonsBySection = groupBy(D.lessons, 'section');
@@ -76,14 +81,14 @@ function groupBy(arr, key) {
 
 function route() {
   const tab = (location.hash.replace(/^#\/?/, '') || 'lessons').split('/')[0];
-  currentTab = ['lessons', 'quiz', 'review', 'profile'].includes(tab) ? tab : 'lessons';
+  currentTab = Object.prototype.hasOwnProperty.call(RENDER, tab) ? tab : 'lessons';
   nav.querySelectorAll('[data-tab]').forEach((b) => b.classList.toggle('active', b.dataset.tab === currentTab));
-  ({ lessons: renderLessons, quiz: renderQuiz, review: renderReview, profile: renderProfile })[currentTab]();
+  RENDER[currentTab]();
   view.scrollTop = 0;
 }
 
 function rerender() {
-  ({ lessons: renderLessons, quiz: renderQuiz, review: renderReview, profile: renderProfile })[currentTab]();
+  RENDER[currentTab]();
 }
 
 function openOverlay() {
@@ -359,25 +364,53 @@ function quizScopes() {
   return scopes;
 }
 
-function examPlan() {
-  const cfg = D.config.mockExam;
-  const secs = D.sections.filter((s) => (D.qBySection[s.id] || []).length);
-  const available = secs.reduce((a, s) => a + D.qBySection[s.id].length, 0);
-  const n = Math.min(cfg.questions, available);
+// Rozdział n pytań między działy według wag (największe reszty, z limitem dostępnych pytań).
+function allocate(bySection, wanted) {
+  const secs = D.sections.filter((s) => (bySection[s.id] || []).length);
+  const available = secs.reduce((a, s) => a + bySection[s.id].length, 0);
+  const n = Math.min(wanted, available);
   const wsum = secs.reduce((a, s) => a + s.weight, 0);
-  // największe reszty, z limitem dostępnych pytań
   const alloc = secs.map((s) => {
     const exact = (s.weight / wsum) * n;
-    return { s, take: Math.min(Math.floor(exact), D.qBySection[s.id].length), rem: exact - Math.floor(exact) };
+    return { s, take: Math.min(Math.floor(exact), bySection[s.id].length), rem: exact - Math.floor(exact) };
   });
   let left = n - alloc.reduce((a, x) => a + x.take, 0);
   while (left > 0) {
-    const cand = alloc.filter((x) => x.take < D.qBySection[x.s.id].length).sort((a, b) => b.rem - a.rem || b.s.weight - a.s.weight);
+    const cand = alloc.filter((x) => x.take < bySection[x.s.id].length).sort((a, b) => b.rem - a.rem || b.s.weight - a.s.weight);
     if (!cand.length) break;
     cand[0].take += 1; cand[0].rem = -1; left -= 1;
     if (cand.every((x) => x.rem === -1)) alloc.forEach((x) => { if (x.rem === -1) x.rem = 0; });
   }
-  return { n, alloc, seconds: n * cfg.secondsPerQuestion, wsum };
+  return { n, alloc, wsum };
+}
+
+function pickByPlan(bySection, plan) {
+  const ids = [];
+  for (const x of plan.alloc) ids.push(...shuffle(bySection[x.s.id].map((q) => q.id)).slice(0, x.take));
+  return shuffle(ids);
+}
+
+function examPlan() {
+  const plan = allocate(D.qBySection, D.config.mockExam.questions);
+  return { ...plan, seconds: plan.n * D.config.mockExam.secondsPerQuestion };
+}
+
+function sectionBreakdown(answers, passPercent) {
+  const per = {};
+  for (const a of answers) {
+    const p = (per[a.q.section] ||= { ok: 0, n: 0 });
+    p.n += 1; if (a.ok) p.ok += 1;
+  }
+  const order = D.sections.map((s) => s.id).filter((id) => per[id]);
+  const html = `<div class="breakdown"><h3>Wynik per dział</h3>
+    ${order.map((sid) => {
+      const p = per[sid];
+      const pct = Math.round((p.ok / p.n) * 100);
+      return `<div class="bd-row"><div class="bd-label"><span>${esc(D.sectionById[sid]?.name || sid)}</span><span>${p.ok}/${p.n} · ${pct}%</span></div>
+        <div class="bd-bar"><div class="${pct >= passPercent ? 'ok' : 'bad'}" style="width:${pct}%"></div><div class="mark" style="left:${passPercent}%"></div></div></div>`;
+    }).join('')}
+    </div>`;
+  return { per, html };
 }
 
 function renderQuiz() {
@@ -465,32 +498,20 @@ function startSimple(mode, ids, again, label) {
 
 function startExam() {
   const plan = examPlan();
-  const ids = [];
-  for (const x of plan.alloc) ids.push(...shuffle(D.qBySection[x.s.id].map((q) => q.id)).slice(0, x.take));
+  const ids = pickByPlan(D.qBySection, plan);
   const root = overlay;
   session({
     mode: 'exam',
-    questions: questionsFor(shuffle(ids)),
+    questions: questionsFor(ids),
     seconds: plan.seconds,
     onExit: () => closeOverlay(),
     onFinish: (r) => {
       const { xpTotal, streakUp } = finishCommon(r);
       r.xpTotal = xpTotal;
-      const per = {};
-      for (const a of r.answers) {
-        const p = (per[a.q.section] ||= { ok: 0, n: 0 });
-        p.n += 1; if (a.ok) p.ok += 1;
-      }
+      const { per, html: breakdown } = sectionBreakdown(r.answers, 65);
       const s = store.get();
       s.history[0].perSection = per;
       store.save();
-      const breakdown = `<div class="breakdown"><h3>Wynik per dział</h3>
-        ${Object.entries(per).map(([sid, p]) => {
-          const pct = Math.round((p.ok / p.n) * 100);
-          return `<div class="bd-row"><div class="bd-label"><span>${esc(D.sectionById[sid]?.name || sid)}</span><span>${p.ok}/${p.n} · ${pct}%</span></div>
-            <div class="bd-bar"><div class="${pct >= 65 ? 'ok' : 'bad'}" style="width:${pct}%"></div></div></div>`;
-        }).join('')}
-        </div>`;
       renderSummary(root, r, {
         emoji: r.percent >= 80 ? '🏆' : r.percent >= 65 ? '👍' : '📚',
         title: `Wynik: ${r.percent}%`,
@@ -498,6 +519,112 @@ function startExam() {
         extraHTML: breakdown + streakNote(streakUp),
         actions: [
           { label: 'Nowy egzamin', onClick: () => startExam() },
+          { label: 'Gotowe', onClick: () => closeOverlay() },
+        ],
+      });
+    },
+  });
+}
+
+// ---------- FINAL EXAM ----------
+
+function finalCfg() {
+  return { questions: 60, minutes: 105, passPercent: 67, ...(D.config.finalExam || {}) };
+}
+
+function examMistakeIds() {
+  return mistakeIds(D.allIds).filter((id) => id.startsWith('fe-'));
+}
+
+function renderFinal() {
+  const cfg = finalCfg();
+  let html = statusBar() + '<h1 class="page-title">Final Exam</h1>';
+  if (!D.exam.length) {
+    view.innerHTML = html + '<div class="empty"><div class="empty-emoji">📭</div><p>Brak pytań w data/exam.json.</p></div>';
+    return;
+  }
+  const plan = allocate(D.examBySection, cfg.questions);
+  const attempts = store.get().history.filter((x) => x.mode === 'final');
+  const full = attempts.filter((x) => x.full);
+  const best = full.length ? Math.max(...full.map((x) => x.percent)) : null;
+  const passed = (e) => e.passed ?? e.percent >= cfg.passPercent;
+  const passes = full.filter(passed).length;
+  const errs = examMistakeIds();
+  const allMin = Math.round((D.exam.length * cfg.minutes) / cfg.questions);
+
+  html += `<section class="final-hero">
+      <div class="summary-emoji">🎓</div>
+      <h2>Egzamin jak prawdziwy</h2>
+      <p class="muted-text">${esc(D.config.exam)}</p>
+      <div class="final-facts">
+        <div><b>${plan.n}</b><span>pytań</span></div>
+        <div><b>${cfg.minutes}</b><span>minut</span></div>
+        <div><b>${cfg.passPercent}%</b><span>do zdania</span></div>
+      </div>
+      <button class="btn btn-primary btn-block" data-start="final">Rozpocznij egzamin</button>
+      <p class="muted-text">Losowanie z ${D.exam.length} pytań egzaminacyjnych według wag działów. Bez podpowiedzi w trakcie. Na końcu wynik, werdykt ZALICZONY / NIEZALICZONY i omówienie błędów. Nie zużywa serduszek.</p>
+    </section>`;
+
+  html += `<section class="mode-card">
+      <div class="mode-head"><span class="mode-emoji">📊</span><div><h2>Twoje wyniki</h2>
+      <p>${full.length ? `Podejścia: ${full.length} · zdane: ${passes} · najlepszy wynik: <strong>${best}%</strong>` : 'Nie było jeszcze żadnego podejścia.'}</p></div></div>
+      ${attempts.length ? `<ul class="plan">${attempts.slice(0, 8).map((e) => `<li><span>${new Date(e.at).toLocaleString('pl-PL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}${e.full ? '' : ' · maraton'}</span>
+        <span><strong>${e.percent}%</strong> · ${e.correct}/${e.total} · <span class="${passed(e) ? 'tag-pass' : 'tag-fail'}">${passed(e) ? 'ZDANY' : 'NIEZDANY'}</span></span></li>`).join('')}</ul>` : ''}
+    </section>`;
+
+  html += `<section class="mode-card">
+      <div class="mode-head"><span class="mode-emoji">🏃</span><div><h2>Maraton: wszystkie ${D.exam.length}</h2>
+      <p>Cała pula w losowej kolejności · ${allMin} min. Dobre na koniec nauki.</p></div></div>
+      <button class="btn btn-ghost btn-block" data-start="final-all">Start maratonu</button>
+    </section>`;
+
+  html += `<section class="mode-card">
+      <div class="mode-head"><span class="mode-emoji">🩹</span><div><h2>Błędy z egzaminu</h2>
+      <p>${errs.length ? `${errs.length} pytań egzaminacyjnych z ostatnią złą odpowiedzią. Tu od razu widzisz wyjaśnienie.` : 'Brak błędów z egzaminu do poprawy.'}</p></div></div>
+      <button class="btn btn-ghost btn-block" data-start="final-mistakes" ${errs.length ? '' : 'disabled'}>Popraw błędy${errs.length ? ` (${Math.min(errs.length, MISTAKES_SESSION_MAX)})` : ''}</button>
+    </section>`;
+
+  html += `<section class="mode-card"><h2>Pula pytań</h2>
+      <ul class="plan">${plan.alloc.map((x) => `<li><span>${esc(x.s.name)}</span><span>${x.take} z ${D.examBySection[x.s.id].length} · waga ${x.s.weight}%</span></li>`).join('')}</ul>
+      <p class="muted-text">Źródło: ${esc(D.exam[0].source)}. Pytania, które PDF oznacza jako „not fully confirmed”, mają adnotację w wyjaśnieniu.</p>
+    </section>`;
+
+  view.innerHTML = html;
+  view.querySelector('[data-start="final"]').addEventListener('click', () => startFinal(false));
+  view.querySelector('[data-start="final-all"]').addEventListener('click', () => startFinal(true));
+  view.querySelector('[data-start="final-mistakes"]').addEventListener('click', () => {
+    startSimple('mistakes', shuffle(examMistakeIds().slice(0, MISTAKES_SESSION_MAX)));
+  });
+}
+
+function startFinal(all) {
+  const cfg = finalCfg();
+  const ids = all ? shuffle(D.exam.map((q) => q.id)) : pickByPlan(D.examBySection, allocate(D.examBySection, cfg.questions));
+  const seconds = Math.round((ids.length * cfg.minutes * 60) / cfg.questions);
+  const root = overlay;
+  session({
+    mode: 'final',
+    questions: questionsFor(ids),
+    seconds,
+    onExit: () => closeOverlay(),
+    onFinish: (r) => {
+      const { xpTotal, streakUp } = finishCommon(r);
+      r.xpTotal = xpTotal;
+      const pass = r.total > 0 && (r.correct / r.total) * 100 >= cfg.passPercent;
+      const { per, html: breakdown } = sectionBreakdown(r.answers, cfg.passPercent);
+      const s = store.get();
+      Object.assign(s.history[0], { perSection: per, full: !all, passed: pass });
+      store.save();
+      const unanswered = r.answers.filter((a) => a.given == null).length;
+      const verdict = `<div class="verdict ${pass ? 'pass' : 'fail'}">${pass ? '✅ ZALICZONY' : '❌ NIEZALICZONY'}
+        <small>Próg ${cfg.passPercent}% · potrzeba ${Math.ceil((cfg.passPercent / 100) * r.total)} z ${r.total}${unanswered ? ` · bez odpowiedzi: ${unanswered}` : ''}</small></div>`;
+      renderSummary(root, r, {
+        emoji: pass ? '🏆' : r.percent >= cfg.passPercent - 10 ? '💪' : '📚',
+        title: `Wynik: ${r.percent}%`,
+        subtitle: `${r.correct} z ${r.total} poprawnych${r.timedOut ? ' · skończył się czas' : ''}`,
+        extraHTML: verdict + breakdown + streakNote(streakUp),
+        actions: [
+          { label: all ? 'Nowy maraton' : 'Nowy egzamin', onClick: () => startFinal(all) },
           { label: 'Gotowe', onClick: () => closeOverlay() },
         ],
       });
@@ -525,7 +652,7 @@ function renderReview() {
       <div class="boxes">${boxes.map((c, i) => `<div class="box"><div class="box-bar"><div style="height:${(c / max) * 100}%"></div></div>
         <div class="box-count">${c}</div><div class="box-label">${i + 1}</div>
         <div class="box-int">${BOX_INTERVAL_DAYS[i] === 0 ? 'od razu' : `${BOX_INTERVAL_DAYS[i]} d`}</div></div>`).join('')}</div>
-      <p class="muted-text">Dobra odpowiedź przesuwa pytanie do następnego pudełka, więc wraca rzadziej. Błąd cofa je do pudełka 1, więc wraca od razu. Poznane pytania: ${seen}/${D.questions.length}.</p>
+      <p class="muted-text">Dobra odpowiedź przesuwa pytanie do następnego pudełka, więc wraca rzadziej. Błąd cofa je do pudełka 1, więc wraca od razu. Poznane pytania: ${seen}/${D.allIds.size}.</p>
     </section>`;
   view.innerHTML = html;
   view.querySelector('[data-start="review"]')?.addEventListener('click', () => startSimple('review', dueIds(D.allIds).slice(0, REVIEW_SESSION_MAX)));
@@ -606,5 +733,7 @@ function renderProfile() {
     }
   });
 }
+
+const RENDER = { lessons: renderLessons, quiz: renderQuiz, exam: renderFinal, review: renderReview, profile: renderProfile };
 
 init();

@@ -7586,6 +7586,2125 @@
       "correct": "A",
       "explanation": "Zakładka Licenses w pakiecie Query Studio.",
       "source": "fiszki-k2u-setup.md"
+    },
+    {
+      "id": "q-cvs-01",
+      "section": "data-management",
+      "topic": "contact-vs-subscriber",
+      "type": "truefalse",
+      "question": "Every subscriber is a contact, but not every contact is a subscriber.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "T",
+      "explanation": "Kontakt to każda osoba w dowolnym kanale, a subscriber to kontakt zapisany do konkretnego kanału.",
+      "source": "contact-model-cz1-2.md"
+    },
+    {
+      "id": "q-cvs-02",
+      "section": "data-management",
+      "topic": "contact-vs-subscriber",
+      "type": "scenario",
+      "question": "A contact synchronized from Sales Cloud appears in All Contacts but not in All Subscribers in Email Studio. What is the most likely reason?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The contact has not been sent an email yet"
+        },
+        {
+          "id": "B",
+          "text": "The contact was deleted with Contact Delete"
+        },
+        {
+          "id": "C",
+          "text": "The contact has an invalid Contact Key"
+        },
+        {
+          "id": "D",
+          "text": "Synchronized contacts never appear in Email Studio"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Do All Subscribers kontakt trafia po pierwszej wysyłce maila. Wcześniej jest tylko w All Contacts.",
+      "source": "contact-model-cz1-2.md"
+    },
+    {
+      "id": "q-cvs-03",
+      "section": "data-management",
+      "topic": "contact-vs-subscriber",
+      "type": "single",
+      "question": "Where is the contact model configured in Marketing Cloud Engagement?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Contact Builder"
+        },
+        {
+          "id": "B",
+          "text": "Email Studio"
+        },
+        {
+          "id": "C",
+          "text": "Automation Studio"
+        },
+        {
+          "id": "D",
+          "text": "Setup > Data Management"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Contact model (DE, klucze, relacje) konfigurujesz w Contact Builder.",
+      "source": "contact-model-cz1-2.md"
+    },
+    {
+      "id": "q-cvs-04",
+      "section": "data-management",
+      "topic": "contact-vs-subscriber",
+      "type": "multi",
+      "question": "Which TWO items are part of a contact record? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Journeys the contact is in"
+        },
+        {
+          "id": "B",
+          "text": "Channel subscriptions of the contact"
+        },
+        {
+          "id": "C",
+          "text": "The contact's Marketing Cloud user role"
+        },
+        {
+          "id": "D",
+          "text": "The account's SAP domain"
+        }
+      ],
+      "correct": [
+        "A",
+        "B"
+      ],
+      "explanation": "Contact record to single view: dane, interakcje, journeys, relacje i kanały subskrypcji. Role userów i SAP nie należą do kontaktu.",
+      "source": "contact-model-cz1-2.md"
+    },
+    {
+      "id": "q-ckey-01",
+      "section": "data-management",
+      "topic": "contact-key-id",
+      "type": "scenario",
+      "question": "A company sends email and SMS to the same customers and wants each person to appear as one contact across both channels. What should the administrator use?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The same Contact Key in both channels"
+        },
+        {
+          "id": "B",
+          "text": "The email address as the mobile identifier"
+        },
+        {
+          "id": "C",
+          "text": "A separate Contact ID per channel"
+        },
+        {
+          "id": "D",
+          "text": "A Publication List per channel"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Contact Key nadajesz Ty i to on łączy kontakt w wielu kanałach.",
+      "source": "contact-model-cz1-2.md"
+    },
+    {
+      "id": "q-ckey-02",
+      "section": "data-management",
+      "topic": "contact-key-id",
+      "type": "single",
+      "question": "Which identifier is assigned by the system and used on the back end to identify a contact?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Contact ID"
+        },
+        {
+          "id": "B",
+          "text": "Contact Key"
+        },
+        {
+          "id": "C",
+          "text": "Subscriber Key"
+        },
+        {
+          "id": "D",
+          "text": "Email address"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Contact ID nadaje system i używa go wewnętrznie. Contact Key nadaje firma.",
+      "source": "contact-model-cz1-2.md"
+    },
+    {
+      "id": "q-ckey-03",
+      "section": "data-management",
+      "topic": "contact-key-id",
+      "type": "truefalse",
+      "question": "The Contact Key is defined by the company, while the Contact ID is assigned by Marketing Cloud.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "T",
+      "explanation": "Contact Key = Ty, Contact ID = system.",
+      "source": "contact-model-cz1-2.md"
+    },
+    {
+      "id": "q-ckey-04",
+      "section": "data-management",
+      "topic": "contact-key-id",
+      "type": "single",
+      "question": "In Email Studio, which value is the same as the Contact Key?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Subscriber Key"
+        },
+        {
+          "id": "B",
+          "text": "Subscriber ID"
+        },
+        {
+          "id": "C",
+          "text": "Job ID"
+        },
+        {
+          "id": "D",
+          "text": "MID"
+        }
+      ],
+      "correct": "A",
+      "explanation": "W Email Studio Contact Key i Subscriber Key to ta sama wartość.",
+      "source": "contact-model-cz1-2.md"
+    },
+    {
+      "id": "q-skey-01",
+      "section": "data-management",
+      "topic": "subscriber-key",
+      "type": "scenario",
+      "question": "A customer updated their email address. The sendable data extension shows the new address, but emails still go to the old one. What should the administrator do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Update the email address in All Subscribers"
+        },
+        {
+          "id": "B",
+          "text": "Recreate the sendable data extension"
+        },
+        {
+          "id": "C",
+          "text": "Change the send relationship to Email Address"
+        },
+        {
+          "id": "D",
+          "text": "Run Contact Delete for the old address"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Przy wysyłce do DE adres jest brany z All Subscribers – tam trzeba go zaktualizować.",
+      "source": "contact-model-cz1-2.md"
+    },
+    {
+      "id": "q-skey-02",
+      "section": "data-management",
+      "topic": "subscriber-key",
+      "type": "single",
+      "question": "What is the maximum length of a Subscriber Key?",
+      "options": [
+        {
+          "id": "A",
+          "text": "254 characters"
+        },
+        {
+          "id": "B",
+          "text": "18 characters"
+        },
+        {
+          "id": "C",
+          "text": "100 characters"
+        },
+        {
+          "id": "D",
+          "text": "50 characters"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Subscriber Key to pole tekstowe do 254 znaków.",
+      "source": "contact-model-cz1-2.md"
+    },
+    {
+      "id": "q-skey-03",
+      "section": "data-management",
+      "topic": "subscriber-key",
+      "type": "multi",
+      "question": "Which TWO statements about Subscriber Key are best practices? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Do not use the email address as the Subscriber Key"
+        },
+        {
+          "id": "B",
+          "text": "Include the Subscriber Key in every sendable data extension"
+        },
+        {
+          "id": "C",
+          "text": "Let each channel generate its own random key"
+        },
+        {
+          "id": "D",
+          "text": "Use the Subscriber Key only for lists, not data extensions"
+        }
+      ],
+      "correct": [
+        "A",
+        "B"
+      ],
+      "explanation": "Nie używaj emaila jako klucza i miej Subscriber Key w każdej sendable DE.",
+      "source": "contact-model-cz1-2.md"
+    },
+    {
+      "id": "q-skey-04",
+      "section": "data-management",
+      "topic": "subscriber-key",
+      "type": "truefalse",
+      "question": "With Subscriber Key, family members who share one email address can have separate subscriber records with their own attributes.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "T",
+      "explanation": "Osobne Subscriber Keys = osobne rekordy i atrybuty mimo wspólnego adresu.",
+      "source": "contact-model-cz1-2.md"
+    },
+    {
+      "id": "q-skey-05",
+      "section": "data-management",
+      "topic": "subscriber-key",
+      "type": "truefalse",
+      "question": "A subscriber may be created without an email address, because the Subscriber Key is enough for email sends.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "F",
+      "explanation": "Każdy subscriber musi mieć adres email – skargi na spam są przypisane do adresu.",
+      "source": "contact-model-cz1-2.md"
+    },
+    {
+      "id": "q-cb-01",
+      "section": "data-management",
+      "topic": "contact-builder-de",
+      "type": "scenario",
+      "question": "An administrator cannot select a data extension as the audience of an email send. What is the most likely cause?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The data extension is not marked Sendable or has no send relationship"
+        },
+        {
+          "id": "B",
+          "text": "The data extension has more than 40 fields"
+        },
+        {
+          "id": "C",
+          "text": "The data extension has a data retention policy"
+        },
+        {
+          "id": "D",
+          "text": "The data extension is in a shared folder"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Do wysyłki DE musi być Sendable i mieć Send Relationship.",
+      "source": "contact-model-cz1-2.md"
+    },
+    {
+      "id": "q-cb-02",
+      "section": "data-management",
+      "topic": "contact-builder-de",
+      "type": "match",
+      "question": "Match each Data Designer element with its description.",
+      "options": {
+        "left": [
+          {
+            "id": "1",
+            "text": "Attributes"
+          },
+          {
+            "id": "2",
+            "text": "Attribute Groups"
+          },
+          {
+            "id": "3",
+            "text": "Populations"
+          }
+        ],
+        "right": [
+          {
+            "id": "a",
+            "text": "Single pieces of information about a contact"
+          },
+          {
+            "id": "b",
+            "text": "Groups of related data extensions"
+          },
+          {
+            "id": "c",
+            "text": "Subgroups of contacts such as customers or employees"
+          }
+        ]
+      },
+      "correct": {
+        "1": "a",
+        "2": "b",
+        "3": "c"
+      },
+      "explanation": "Attributes = pojedyncze informacje, Attribute Groups = DE z relacjami, Populations = podgrupy kontaktów.",
+      "source": "contact-model-cz1-2.md"
+    },
+    {
+      "id": "q-cb-03",
+      "section": "data-management",
+      "topic": "contact-builder-de",
+      "type": "single",
+      "question": "A subscriber clicked a link in a newsletter. Which type of attribute describes this?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Behavioral attribute"
+        },
+        {
+          "id": "B",
+          "text": "Profile attribute"
+        },
+        {
+          "id": "C",
+          "text": "System attribute"
+        },
+        {
+          "id": "D",
+          "text": "Population attribute"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Behavioral = co kontakt robi (np. kliknięcie). Profile = kim jest.",
+      "source": "contact-model-cz1-2.md"
+    },
+    {
+      "id": "q-cb-04",
+      "section": "data-management",
+      "topic": "contact-builder-de",
+      "type": "single",
+      "question": "Which report shows the number of unique contacts across all channels?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Contacts Count in Analytics Builder"
+        },
+        {
+          "id": "B",
+          "text": "Account Send Summary"
+        },
+        {
+          "id": "C",
+          "text": "Email Send Report"
+        },
+        {
+          "id": "D",
+          "text": "Subscribers by Status in Email Studio"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Contacts Count liczy unikalne kontakty we wszystkich kanałach.",
+      "source": "contact-model-cz1-2.md"
+    },
+    {
+      "id": "q-cb-05",
+      "section": "data-management",
+      "topic": "contact-builder-de",
+      "type": "single",
+      "question": "A data extension holds airport codes used only for personalization. How should it be configured?",
+      "options": [
+        {
+          "id": "A",
+          "text": "As a non-sendable data extension"
+        },
+        {
+          "id": "B",
+          "text": "As a sendable data extension with a send relationship"
+        },
+        {
+          "id": "C",
+          "text": "As a publication list"
+        },
+        {
+          "id": "D",
+          "text": "As a synchronized data extension"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Dane referencyjne do personalizacji trzymasz w non-sendable DE.",
+      "source": "contact-model-cz1-2.md"
+    },
+    {
+      "id": "q-dq-01",
+      "section": "data-management",
+      "topic": "data-quality",
+      "type": "scenario",
+      "question": "A company wants one source of truth for subscriber opt-in status across its systems. What should it establish?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A Database of Record (DBOR)"
+        },
+        {
+          "id": "B",
+          "text": "A Publication List"
+        },
+        {
+          "id": "C",
+          "text": "A Suppression List"
+        },
+        {
+          "id": "D",
+          "text": "A Shared Data Extension"
+        }
+      ],
+      "correct": "A",
+      "explanation": "DBOR to jedno źródło prawdy o statusie zgody i danych subskrybenta.",
+      "source": "data-quality-import.md"
+    },
+    {
+      "id": "q-dq-02",
+      "section": "data-management",
+      "topic": "data-quality",
+      "type": "single",
+      "question": "The company uses Marketing Cloud Connect. Which value should be used as the Contact Key so data syncs with Sales Cloud?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The CRM Contact ID or Lead ID"
+        },
+        {
+          "id": "B",
+          "text": "The email address"
+        },
+        {
+          "id": "C",
+          "text": "An auto-generated number"
+        },
+        {
+          "id": "D",
+          "text": "The phone number"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Przy MC Connect Contact Key = Contact ID albo Lead ID z CRM.",
+      "source": "data-quality-import.md"
+    },
+    {
+      "id": "q-dq-03",
+      "section": "data-management",
+      "topic": "data-quality",
+      "type": "multi",
+      "question": "Which TWO actions are data import considerations before loading data? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deduplicate the data"
+        },
+        {
+          "id": "B",
+          "text": "Run email address verification and validation"
+        },
+        {
+          "id": "C",
+          "text": "Convert all fields to Text"
+        },
+        {
+          "id": "D",
+          "text": "Remove the primary key"
+        }
+      ],
+      "correct": [
+        "A",
+        "B"
+      ],
+      "explanation": "Przed importem deduplikujesz dane i weryfikujesz adresy email.",
+      "source": "data-quality-import.md"
+    },
+    {
+      "id": "q-dq-04",
+      "section": "data-management",
+      "topic": "data-quality",
+      "type": "truefalse",
+      "question": "Sensitive data such as a birth date should be imported only if it is needed for segmentation or transactional messages.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "T",
+      "explanation": "Data Selection: bierzesz tylko dane potrzebne; wrażliwe tylko gdy niezbędne.",
+      "source": "data-quality-import.md"
+    },
+    {
+      "id": "q-imp-01",
+      "section": "data-management",
+      "topic": "sftp-import-methods",
+      "type": "single",
+      "question": "What is the default username of a new Marketing Cloud SFTP user?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The account MID"
+        },
+        {
+          "id": "B",
+          "text": "The administrator's login name"
+        },
+        {
+          "id": "C",
+          "text": "The company domain"
+        },
+        {
+          "id": "D",
+          "text": "The Org ID"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Username SFTP domyślnie = MID konta.",
+      "source": "data-quality-import.md"
+    },
+    {
+      "id": "q-imp-02",
+      "section": "data-management",
+      "topic": "sftp-import-methods",
+      "type": "match",
+      "question": "Match each import method with where it is created.",
+      "options": {
+        "left": [
+          {
+            "id": "1",
+            "text": "Manual Import"
+          },
+          {
+            "id": "2",
+            "text": "Import Definition"
+          },
+          {
+            "id": "3",
+            "text": "Import Activity"
+          }
+        ],
+        "right": [
+          {
+            "id": "a",
+            "text": "Email Studio data extension Records tab"
+          },
+          {
+            "id": "b",
+            "text": "Contact Builder"
+          },
+          {
+            "id": "c",
+            "text": "Automation Studio"
+          }
+        ]
+      },
+      "correct": {
+        "1": "a",
+        "2": "b",
+        "3": "c"
+      },
+      "explanation": "Manual Import – Email Studio, Import Definition – Contact Builder, Import Activity – Automation Studio.",
+      "source": "data-quality-import.md"
+    },
+    {
+      "id": "q-imp-03",
+      "section": "data-management",
+      "topic": "sftp-import-methods",
+      "type": "single",
+      "question": "Which automation starting source runs when a file appears in a selected FTP folder?",
+      "options": [
+        {
+          "id": "A",
+          "text": "File Drop"
+        },
+        {
+          "id": "B",
+          "text": "Schedule"
+        },
+        {
+          "id": "C",
+          "text": "Journey Entry"
+        },
+        {
+          "id": "D",
+          "text": "API Event"
+        }
+      ],
+      "correct": "A",
+      "explanation": "File Drop startuje, gdy plik pojawi się w wybranym folderze FTP.",
+      "source": "data-quality-import.md"
+    },
+    {
+      "id": "q-imp-04",
+      "section": "data-management",
+      "topic": "sftp-import-methods",
+      "type": "truefalse",
+      "question": "An Enterprise account can use one SFTP for the whole account or a separate SFTP for each child business unit (MID).",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "T",
+      "explanation": "Możliwy jest jeden SFTP na Enterprise albo osobne SFTP per child / MID.",
+      "source": "data-quality-import.md"
+    },
+    {
+      "id": "q-idef-01",
+      "section": "data-management",
+      "topic": "import-definition",
+      "type": "scenario",
+      "question": "An import into a non-sendable data extension without a primary key fails for the selected import type. Which import type works without a primary key?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Overwrite"
+        },
+        {
+          "id": "B",
+          "text": "Add and Update"
+        },
+        {
+          "id": "C",
+          "text": "Update"
+        },
+        {
+          "id": "D",
+          "text": "Upsert by Subscriber Key"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Overwrite nie wymaga primary key. Update i Add and Update muszą wiedzieć, który wiersz zaktualizować.",
+      "source": "data-quality-import.md"
+    },
+    {
+      "id": "q-idef-02",
+      "section": "data-management",
+      "topic": "import-definition",
+      "type": "single",
+      "question": "Records with addresses such as admin@example.com are missing after an import. What removed them?",
+      "options": [
+        {
+          "id": "A",
+          "text": "List Detective"
+        },
+        {
+          "id": "B",
+          "text": "Data retention policy"
+        },
+        {
+          "id": "C",
+          "text": "Subscriber Filter"
+        },
+        {
+          "id": "D",
+          "text": "Suppression List"
+        }
+      ],
+      "correct": "A",
+      "explanation": "List Detective odsiewa znane złe i rolowe adresy przy każdym imporcie.",
+      "source": "data-quality-import.md"
+    },
+    {
+      "id": "q-idef-03",
+      "section": "data-management",
+      "topic": "import-definition",
+      "type": "scenario",
+      "question": "Files dropped on the SFTP have a timestamp in the name that changes every time. How can the Import activity pick up the right file?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use %%FILENAME_FROM_TRIGGER%% in the file naming pattern"
+        },
+        {
+          "id": "B",
+          "text": "Rename the file manually before each run"
+        },
+        {
+          "id": "C",
+          "text": "Switch the automation to a Schedule start"
+        },
+        {
+          "id": "D",
+          "text": "Use a Data Extract activity first"
+        }
+      ],
+      "correct": "A",
+      "explanation": "%%FILENAME_FROM_TRIGGER%% używa nazwy pliku, który uruchomił automatyzację File Drop.",
+      "source": "data-quality-import.md"
+    },
+    {
+      "id": "q-idef-04",
+      "section": "data-management",
+      "topic": "import-definition",
+      "type": "scenario",
+      "question": "A daily import sends emails to far fewer people than expected. The admin wants to be notified about the success or failure of each import run in the automation. Where should the email address be added?",
+      "options": [
+        {
+          "id": "A",
+          "text": "In the Data Copy or Import activity"
+        },
+        {
+          "id": "B",
+          "text": "In Setup > Security Settings"
+        },
+        {
+          "id": "C",
+          "text": "In the sender profile"
+        },
+        {
+          "id": "D",
+          "text": "In the Contact Builder population"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Monitoring sukcesu/porażki: email w aktywności Data Copy or Import. Szczegóły złych wierszy: email w Import Definition.",
+      "source": "data-quality-import.md"
+    },
+    {
+      "id": "q-idef-05",
+      "section": "data-management",
+      "topic": "import-definition",
+      "type": "match",
+      "question": "Match each import type with what it does.",
+      "options": {
+        "left": [
+          {
+            "id": "1",
+            "text": "Add Only"
+          },
+          {
+            "id": "2",
+            "text": "Update"
+          },
+          {
+            "id": "3",
+            "text": "Add and Update"
+          },
+          {
+            "id": "4",
+            "text": "Overwrite"
+          }
+        ],
+        "right": [
+          {
+            "id": "a",
+            "text": "Adds new records only"
+          },
+          {
+            "id": "b",
+            "text": "Updates existing records only"
+          },
+          {
+            "id": "c",
+            "text": "Adds new records and updates existing ones"
+          },
+          {
+            "id": "d",
+            "text": "Replaces all data in the data extension"
+          }
+        ]
+      },
+      "correct": {
+        "1": "a",
+        "2": "b",
+        "3": "c",
+        "4": "d"
+      },
+      "explanation": "Add Only = nowe, Update = istniejące, Add and Update = upsert, Overwrite = zastępuje całość.",
+      "source": "data-quality-import.md"
+    },
+    {
+      "id": "q-ms-01",
+      "section": "channel-management",
+      "topic": "mobile-studio-tools",
+      "type": "match",
+      "question": "Match each Mobile Studio product with its channel.",
+      "options": {
+        "left": [
+          {
+            "id": "1",
+            "text": "MobileConnect"
+          },
+          {
+            "id": "2",
+            "text": "MobilePush"
+          },
+          {
+            "id": "3",
+            "text": "GroupConnect"
+          }
+        ],
+        "right": [
+          {
+            "id": "a",
+            "text": "SMS and MMS"
+          },
+          {
+            "id": "b",
+            "text": "Push notifications in a mobile app"
+          },
+          {
+            "id": "c",
+            "text": "LINE and Facebook Messenger"
+          }
+        ]
+      },
+      "correct": {
+        "1": "a",
+        "2": "b",
+        "3": "c"
+      },
+      "explanation": "MobileConnect = SMS/MMS, MobilePush = push, GroupConnect = LINE i Messenger.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-ms-02",
+      "section": "channel-management",
+      "topic": "mobile-studio-tools",
+      "type": "single",
+      "question": "How can Facebook Messenger be used with GroupConnect?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only through the GroupConnect API"
+        },
+        {
+          "id": "B",
+          "text": "Through Setup > Chat Messaging > Messenger"
+        },
+        {
+          "id": "C",
+          "text": "Through a MobileConnect keyword"
+        },
+        {
+          "id": "D",
+          "text": "Through Journey Builder only"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Messenger działa w GroupConnect wyłącznie przez API.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-ms-03",
+      "section": "channel-management",
+      "topic": "mobile-studio-tools",
+      "type": "single",
+      "question": "When are MobilePush contacts created automatically?",
+      "options": [
+        {
+          "id": "A",
+          "text": "When a user downloads and opens the app with the MobilePush SDK"
+        },
+        {
+          "id": "B",
+          "text": "When the user replies to an SMS keyword"
+        },
+        {
+          "id": "C",
+          "text": "When the user is imported into All Subscribers"
+        },
+        {
+          "id": "D",
+          "text": "When the app is published in an app store"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Kontakt MobilePush powstaje po pobraniu i otwarciu aplikacji z SDK.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-ms-04",
+      "section": "channel-management",
+      "topic": "mobile-studio-tools",
+      "type": "single",
+      "question": "Which message is sent when a device enters or exits a circular area around a point on the map?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Geofence message"
+        },
+        {
+          "id": "B",
+          "text": "Beacon message"
+        },
+        {
+          "id": "C",
+          "text": "Inbox message"
+        },
+        {
+          "id": "D",
+          "text": "Outbound SMS"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Geofence = wejście lub wyjście z okrągłego obszaru. Beacon = nadajnik w konkretnym miejscu.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-ms-05",
+      "section": "channel-management",
+      "topic": "mobile-studio-tools",
+      "type": "single",
+      "question": "Where is a LINE channel registered for GroupConnect?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Setup > Chat Messaging > LINE"
+        },
+        {
+          "id": "B",
+          "text": "MobilePush > Administration"
+        },
+        {
+          "id": "C",
+          "text": "Contact Builder > Data Sources"
+        },
+        {
+          "id": "D",
+          "text": "Email Studio > Admin"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Kanał LINE rejestrujesz w Setup → Chat Messaging → LINE.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-sms-01",
+      "section": "channel-management",
+      "topic": "mobileconnect-sms",
+      "type": "scenario",
+      "question": "While setting up an SMS campaign, the keyword JOIN2025 is unavailable. What is the most likely reason?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It is already used in another business unit"
+        },
+        {
+          "id": "B",
+          "text": "Keywords cannot contain numbers"
+        },
+        {
+          "id": "C",
+          "text": "The account has no short code"
+        },
+        {
+          "id": "D",
+          "text": "Keywords must be created in Email Studio"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Keyword z poziomu BU jest dostępny tylko w tym BU, więc jest zajęty gdzie indziej.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-sms-02",
+      "section": "channel-management",
+      "topic": "mobileconnect-sms",
+      "type": "single",
+      "question": "What influences how many Super Messages an SMS consumes?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A multiplier based on the recipient's destination country"
+        },
+        {
+          "id": "B",
+          "text": "The number of characters in the From name"
+        },
+        {
+          "id": "C",
+          "text": "The number of links in the message"
+        },
+        {
+          "id": "D",
+          "text": "The time of day of the send"
+        }
+      ],
+      "correct": "A",
+      "explanation": "SMS/MMS mają mnożnik zależny od kraju odbiorcy.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-sms-03",
+      "section": "channel-management",
+      "topic": "mobileconnect-sms",
+      "type": "multi",
+      "question": "Which TWO items are configured in MobileConnect Administration? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Send blockout"
+        },
+        {
+          "id": "B",
+          "text": "Keywords and codes"
+        },
+        {
+          "id": "C",
+          "text": "Sender Authentication Package"
+        },
+        {
+          "id": "D",
+          "text": "Data retention policy"
+        }
+      ],
+      "correct": [
+        "A",
+        "B"
+      ],
+      "explanation": "W Administration MobileConnect ustawiasz m.in. send blockout, keywords, short i long codes.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-sms-04",
+      "section": "channel-management",
+      "topic": "mobileconnect-sms",
+      "type": "truefalse",
+      "question": "MobileConnect messages can be sent from Journey Builder and Automation Studio, not only from the MobileConnect interface.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "T",
+      "explanation": "Wysyłka: od razu, zaplanowana, API, Automation Studio albo Journey Builder.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-es-01",
+      "section": "channel-management",
+      "topic": "email-studio-tabs",
+      "type": "multi",
+      "question": "Which TWO metrics can determine the winner of an A/B test in Email Studio? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Highest unique open rate"
+        },
+        {
+          "id": "B",
+          "text": "Highest click-through rate"
+        },
+        {
+          "id": "C",
+          "text": "Lowest unsubscribe count"
+        },
+        {
+          "id": "D",
+          "text": "Highest bounce rate"
+        }
+      ],
+      "correct": [
+        "A",
+        "B"
+      ],
+      "explanation": "Zwycięzcę wybierasz według unique open rate albo CTR.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-es-02",
+      "section": "channel-management",
+      "topic": "email-studio-tabs",
+      "type": "single",
+      "question": "Reports in Email Studio Tracking are no longer updated. Which tool should be used for reporting instead?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Analytics Builder"
+        },
+        {
+          "id": "B",
+          "text": "Contact Builder"
+        },
+        {
+          "id": "C",
+          "text": "Content Builder"
+        },
+        {
+          "id": "D",
+          "text": "Journey Builder"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Raporty bierzesz z Analytics Builder.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-es-03",
+      "section": "channel-management",
+      "topic": "email-studio-tabs",
+      "type": "single",
+      "question": "Which Email Studio tab contains sender profiles, delivery profiles and the default header and footer?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Admin"
+        },
+        {
+          "id": "B",
+          "text": "Interactions"
+        },
+        {
+          "id": "C",
+          "text": "Content"
+        },
+        {
+          "id": "D",
+          "text": "Overview"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Zakładka Admin: header/footer, sender i delivery profiles, file locations, keys.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-es-04",
+      "section": "channel-management",
+      "topic": "email-studio-tabs",
+      "type": "truefalse",
+      "question": "In Email Studio, an A/B test can compare subject lines, preheaders, from names and send times.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "T",
+      "explanation": "A/B testing obejmuje m.in. subject, preheader, from name, datę i godzinę wysyłki.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-ecfg-01",
+      "section": "channel-management",
+      "topic": "email-config",
+      "type": "single",
+      "question": "Where can an administrator see all verified email addresses that can be used for sending?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Setup > From Address Management"
+        },
+        {
+          "id": "B",
+          "text": "Email Studio > Subscribers"
+        },
+        {
+          "id": "C",
+          "text": "Contact Builder > All Contacts"
+        },
+        {
+          "id": "D",
+          "text": "Setup > Security Settings"
+        }
+      ],
+      "correct": "A",
+      "explanation": "From Address Management w Setup listuje i weryfikuje adresy do wysyłek.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-ecfg-02",
+      "section": "channel-management",
+      "topic": "email-config",
+      "type": "scenario",
+      "question": "A retailer needs to send a flash-sale email to a large audience as fast as possible. Which feature should be used?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Prebuild Burst Sending"
+        },
+        {
+          "id": "B",
+          "text": "Send Throttling"
+        },
+        {
+          "id": "C",
+          "text": "Triggered Sends"
+        },
+        {
+          "id": "D",
+          "text": "Reply Mail Management"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Prebuild Burst Sending buduje maile wcześniej i wysyła bardzo szybko.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-ecfg-03",
+      "section": "channel-management",
+      "topic": "email-config",
+      "type": "single",
+      "question": "An email went out with the subject line \"TEST – do not send\". Which feature would have warned the sender?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Subject/Preheader Validation"
+        },
+        {
+          "id": "B",
+          "text": "Validate"
+        },
+        {
+          "id": "C",
+          "text": "Content Detective"
+        },
+        {
+          "id": "D",
+          "text": "Send Preview"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Subject/Preheader Validation ostrzega o testowych słowach w temacie i preheaderze.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-ecfg-04",
+      "section": "channel-management",
+      "topic": "email-config",
+      "type": "scenario",
+      "question": "An A/B test send did not write any rows to the Send Log data extension. What should the administrator do next time?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Enable send logging to a data extension before the A/B test send"
+        },
+        {
+          "id": "B",
+          "text": "Create a new Send Log template after the send"
+        },
+        {
+          "id": "C",
+          "text": "Add a retention policy to the Send Log"
+        },
+        {
+          "id": "D",
+          "text": "Send the A/B test from Journey Builder"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Send logging trzeba włączyć przed każdą wysyłką, także A/B.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-ecfg-05",
+      "section": "channel-management",
+      "topic": "email-config",
+      "type": "truefalse",
+      "question": "A subscriber with a Bounced status who clicks a link becomes Active and the bounce count resets to zero.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "T",
+      "explanation": "Kliknięcie dowodzi, że adres działa: Active i bounce count = 0.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-ipw-01",
+      "section": "channel-management",
+      "topic": "ip-warming-email",
+      "type": "scenario",
+      "question": "A company is migrating to Marketing Cloud with a new dedicated IP. Which factors determine how long IP warming takes?",
+      "options": [
+        {
+          "id": "A",
+          "text": "List size, list quality and engagement"
+        },
+        {
+          "id": "B",
+          "text": "The number of business units"
+        },
+        {
+          "id": "C",
+          "text": "The number of email templates"
+        },
+        {
+          "id": "D",
+          "text": "The SAP domain length"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Czas warmingu zależy od wielkości i jakości listy oraz zaangażowania.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-ipw-02",
+      "section": "channel-management",
+      "topic": "ip-warming-email",
+      "type": "single",
+      "question": "A dedicated IP has not been used for more than three weeks. What should the administrator do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Restart IP warming from the beginning"
+        },
+        {
+          "id": "B",
+          "text": "Send the full volume immediately"
+        },
+        {
+          "id": "C",
+          "text": "Request a new SAP"
+        },
+        {
+          "id": "D",
+          "text": "Switch to a shared IP permanently"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Przerwa ≥ 3 tygodnie = warming od nowa.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-ipw-03",
+      "section": "channel-management",
+      "topic": "ip-warming-email",
+      "type": "single",
+      "question": "What is the goal of IP warming?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Build about 30 days of positive sending history"
+        },
+        {
+          "id": "B",
+          "text": "Encrypt all outgoing email"
+        },
+        {
+          "id": "C",
+          "text": "Verify every From address"
+        },
+        {
+          "id": "D",
+          "text": "Increase the Super Messages limit"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Celem jest ok. 30 dni dobrej historii wysyłek.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-ipw-04",
+      "section": "channel-management",
+      "topic": "ip-warming-email",
+      "type": "truefalse",
+      "question": "During IP warming, hard bounces should be monitored because they strongly damage reputation at the start.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "T",
+      "explanation": "Hard bounces mocno szkodzą reputacji nowego IP.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-adv-01",
+      "section": "channel-management",
+      "topic": "mc-advertising",
+      "type": "single",
+      "question": "What was Marketing Cloud Advertising formerly called?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Advertising Studio"
+        },
+        {
+          "id": "B",
+          "text": "Social Studio"
+        },
+        {
+          "id": "C",
+          "text": "Audience Builder"
+        },
+        {
+          "id": "D",
+          "text": "Datorama"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Marketing Cloud Advertising to dawne Advertising Studio.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-adv-02",
+      "section": "channel-management",
+      "topic": "mc-advertising",
+      "type": "single",
+      "question": "For which platform can lookalike audiences be created directly in Marketing Cloud Advertising?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Facebook"
+        },
+        {
+          "id": "B",
+          "text": "Google"
+        },
+        {
+          "id": "C",
+          "text": "X (Twitter)"
+        },
+        {
+          "id": "D",
+          "text": "LinkedIn"
+        }
+      ],
+      "correct": "A",
+      "explanation": "W MC Advertising lookalike tylko dla Facebooka; dla Google i X w tych platformach.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-adv-03",
+      "section": "channel-management",
+      "topic": "mc-advertising",
+      "type": "match",
+      "question": "Match each advertising audience type with its use.",
+      "options": {
+        "left": [
+          {
+            "id": "1",
+            "text": "Suppression"
+          },
+          {
+            "id": "2",
+            "text": "Targeted"
+          },
+          {
+            "id": "3",
+            "text": "Lookalike"
+          }
+        ],
+        "right": [
+          {
+            "id": "a",
+            "text": "Exclude people from a campaign"
+          },
+          {
+            "id": "b",
+            "text": "Reach selected customers by traits or behavior"
+          },
+          {
+            "id": "c",
+            "text": "Find new customers similar to a seed audience"
+          }
+        ]
+      },
+      "correct": {
+        "1": "a",
+        "2": "b",
+        "3": "c"
+      },
+      "explanation": "Suppression wyklucza, Targeted celuje, Lookalike szuka podobnych do seed audience.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-adv-04",
+      "section": "channel-management",
+      "topic": "mc-advertising",
+      "type": "single",
+      "question": "Where are advertising accounts added, reauthorized and removed in Advertising Audiences?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The Administration tab"
+        },
+        {
+          "id": "B",
+          "text": "The Overview tab"
+        },
+        {
+          "id": "C",
+          "text": "Setup > Installed Packages"
+        },
+        {
+          "id": "D",
+          "text": "Contact Builder > Data Sources"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Konta reklamowe zarządzasz w zakładce Administration.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-adv-05",
+      "section": "channel-management",
+      "topic": "mc-advertising",
+      "type": "scenario",
+      "question": "A company wants to stop showing acquisition ads to people who are already customers. Which audience type should be used?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Suppression audience"
+        },
+        {
+          "id": "B",
+          "text": "Lookalike audience"
+        },
+        {
+          "id": "C",
+          "text": "Targeted audience"
+        },
+        {
+          "id": "D",
+          "text": "Seed audience"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Wykluczenie obecnych klientów z kampanii akwizycyjnych = suppression audience.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-adj-01",
+      "section": "channel-management",
+      "topic": "advertising-journey-leads",
+      "type": "single",
+      "question": "Which Journey Builder activity adds contacts to an advertising audience?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Ad Audience"
+        },
+        {
+          "id": "B",
+          "text": "Ad Campaign"
+        },
+        {
+          "id": "C",
+          "text": "Lead Capture"
+        },
+        {
+          "id": "D",
+          "text": "Update Contact"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Ad Audience dodaje osoby do grupy reklamowej, Ad Campaign tworzy kampanię.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-adj-02",
+      "section": "channel-management",
+      "topic": "advertising-journey-leads",
+      "type": "single",
+      "question": "Where can leads from Facebook or Google lead ad forms be imported?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Into Marketing Cloud or the Lead object in Sales Cloud"
+        },
+        {
+          "id": "B",
+          "text": "Only into All Subscribers"
+        },
+        {
+          "id": "C",
+          "text": "Only into a Google Sheet"
+        },
+        {
+          "id": "D",
+          "text": "Into Social Studio"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Lead Capture importuje leady do MC albo do Lead w Sales Cloud.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-adj-03",
+      "section": "channel-management",
+      "topic": "advertising-journey-leads",
+      "type": "truefalse",
+      "question": "On Facebook and Instagram, the match rate increases when more matching data attributes are provided.",
+      "options": [
+        {
+          "id": "T",
+          "text": "True"
+        },
+        {
+          "id": "F",
+          "text": "False"
+        }
+      ],
+      "correct": "T",
+      "explanation": "Match rate rośnie wraz z liczbą pasujących atrybutów.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-adj-04",
+      "section": "channel-management",
+      "topic": "advertising-journey-leads",
+      "type": "single",
+      "question": "Which Journey Builder activity creates an advertising campaign?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Ad Campaign"
+        },
+        {
+          "id": "B",
+          "text": "Ad Audience"
+        },
+        {
+          "id": "C",
+          "text": "Random Split"
+        },
+        {
+          "id": "D",
+          "text": "Path Optimizer"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Kampanię reklamową tworzy aktywność Ad Campaign.",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "q-jb-01",
+      "section": "channel-management",
+      "topic": "journey-builder-basics",
+      "type": "single",
+      "question": "Which Journey Builder activity divides contacts into random groups for testing?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Random Split"
+        },
+        {
+          "id": "B",
+          "text": "Decision Split"
+        },
+        {
+          "id": "C",
+          "text": "Engagement Split"
+        },
+        {
+          "id": "D",
+          "text": "Einstein Scoring Split"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Random Split dzieli losowo, do 10 ścieżek.",
+      "source": "fiszki-k2u-channel-journey.md"
+    },
+    {
+      "id": "q-jb-02",
+      "section": "channel-management",
+      "topic": "journey-builder-basics",
+      "type": "single",
+      "question": "Which entry schedule type is required to define a Holdback percentage in a Path Optimizer activity?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Run Once"
+        },
+        {
+          "id": "B",
+          "text": "Recurring"
+        },
+        {
+          "id": "C",
+          "text": "Automation"
+        },
+        {
+          "id": "D",
+          "text": "API Event"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Holdback w Path Optimizer działa tylko przy Run Once.",
+      "source": "fiszki-k2u-channel-journey.md"
+    },
+    {
+      "id": "q-jb-03",
+      "section": "channel-management",
+      "topic": "journey-builder-basics",
+      "type": "single",
+      "question": "Which data in Journey Builder reflects the current state of customer data at the moment it is evaluated?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Contact Data"
+        },
+        {
+          "id": "B",
+          "text": "Journey Data"
+        },
+        {
+          "id": "C",
+          "text": "Entry Event Data"
+        },
+        {
+          "id": "D",
+          "text": "Send Log Data"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Contact Data jest oceniane w chwili sprawdzenia, Journey Data to wartości z wejścia.",
+      "source": "fiszki-k2u-channel-journey.md"
+    },
+    {
+      "id": "q-jb-04",
+      "section": "channel-management",
+      "topic": "journey-builder-basics",
+      "type": "single",
+      "question": "A goal has the Exit option selected. When are contacts evaluated against the goal?",
+      "options": [
+        {
+          "id": "A",
+          "text": "At the end of each Wait activity"
+        },
+        {
+          "id": "B",
+          "text": "Only when they enter the journey"
+        },
+        {
+          "id": "C",
+          "text": "Once a week"
+        },
+        {
+          "id": "D",
+          "text": "Only at the end of the journey"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Z Exit Option ocena następuje na końcu każdej aktywności Wait.",
+      "source": "fiszki-k2u-channel-journey.md"
+    },
+    {
+      "id": "q-rep-01",
+      "section": "maintenance",
+      "topic": "standard-reports",
+      "type": "single",
+      "question": "Which standard report shows the total number of emails sent across the organization?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Email Send Report"
+        },
+        {
+          "id": "B",
+          "text": "Contacts Count"
+        },
+        {
+          "id": "C",
+          "text": "Subscribers by Status"
+        },
+        {
+          "id": "D",
+          "text": "Journey Performance"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Email Send Report pokazuje łączną liczbę wysłanych maili.",
+      "source": "fiszki-k2u-maintenance.md"
+    },
+    {
+      "id": "q-rep-02",
+      "section": "maintenance",
+      "topic": "standard-reports",
+      "type": "single",
+      "question": "Which Automation Studio extract type exports detailed clicks, bounces and opens?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Tracking Extract"
+        },
+        {
+          "id": "B",
+          "text": "Data Extension Extract"
+        },
+        {
+          "id": "C",
+          "text": "Subscriber Extract"
+        },
+        {
+          "id": "D",
+          "text": "Contact Extract"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Tracking Extract wyciąga szczegółowe dane trackingowe.",
+      "source": "fiszki-k2u-maintenance.md"
+    },
+    {
+      "id": "q-rep-03",
+      "section": "maintenance",
+      "topic": "standard-reports",
+      "type": "single",
+      "question": "Which standard report shows high-level email send metrics such as sends, open rate and click rate?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Account Send Summary"
+        },
+        {
+          "id": "B",
+          "text": "Email Send Report"
+        },
+        {
+          "id": "C",
+          "text": "Tracking Extract"
+        },
+        {
+          "id": "D",
+          "text": "Audit Trail"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Account Send Summary to ogólne metryki wysyłek.",
+      "source": "fiszki-k2u-maintenance.md"
+    },
+    {
+      "id": "q-rep-04",
+      "section": "maintenance",
+      "topic": "standard-reports",
+      "type": "multi",
+      "question": "Which TWO are valid repeat options when scheduling a standard report in Analytics Builder? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Weekdays"
+        },
+        {
+          "id": "B",
+          "text": "Monthly"
+        },
+        {
+          "id": "C",
+          "text": "Every 5 minutes"
+        },
+        {
+          "id": "D",
+          "text": "Every leap year"
+        }
+      ],
+      "correct": [
+        "A",
+        "B"
+      ],
+      "explanation": "Opcje: None, Hourly, Daily, Weekdays, Weekly, Monthly.",
+      "source": "fiszki-k2u-maintenance.md"
+    },
+    {
+      "id": "q-trust-01",
+      "section": "maintenance",
+      "topic": "trust-status",
+      "type": "single",
+      "question": "Which site shows the status of a Marketing Cloud Engagement instance?",
+      "options": [
+        {
+          "id": "A",
+          "text": "status.salesforce.com (Salesforce Trust)"
+        },
+        {
+          "id": "B",
+          "text": "help.salesforce.com"
+        },
+        {
+          "id": "C",
+          "text": "appexchange.salesforce.com"
+        },
+        {
+          "id": "D",
+          "text": "trailhead.salesforce.com"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Status instancji jest na Salesforce Trust: status.salesforce.com.",
+      "source": "fiszki-k2u-maintenance.md"
+    },
+    {
+      "id": "q-trust-02",
+      "section": "maintenance",
+      "topic": "trust-status",
+      "type": "single",
+      "question": "Which tab on the Salesforce Trust site shows whether an instance had issues in the past few days?",
+      "options": [
+        {
+          "id": "A",
+          "text": "History"
+        },
+        {
+          "id": "B",
+          "text": "Maintenance"
+        },
+        {
+          "id": "C",
+          "text": "Current Status"
+        },
+        {
+          "id": "D",
+          "text": "Overview"
+        }
+      ],
+      "correct": "A",
+      "explanation": "History = problemy z ostatnich dni; Maintenance = prace serwisowe; Current Status = stan bieżący.",
+      "source": "fiszki-k2u-maintenance.md"
+    },
+    {
+      "id": "q-trust-03",
+      "section": "maintenance",
+      "topic": "trust-status",
+      "type": "single",
+      "question": "Which identifier can be used to look up a Marketing Cloud Engagement instance on the Trust site?",
+      "options": [
+        {
+          "id": "A",
+          "text": "MID"
+        },
+        {
+          "id": "B",
+          "text": "Org ID"
+        },
+        {
+          "id": "C",
+          "text": "Subscriber Key"
+        },
+        {
+          "id": "D",
+          "text": "Job ID"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Na Trust wyszukujesz po MID.",
+      "source": "fiszki-k2u-maintenance.md"
+    },
+    {
+      "id": "q-trust-04",
+      "section": "maintenance",
+      "topic": "trust-status",
+      "type": "single",
+      "question": "Which product provides real-time, one-to-one personalization using behavioral data and machine learning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Marketing Cloud Personalization"
+        },
+        {
+          "id": "B",
+          "text": "Data Studio"
+        },
+        {
+          "id": "C",
+          "text": "Analytics Builder"
+        },
+        {
+          "id": "D",
+          "text": "Distributed Marketing"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Marketing Cloud Personalization (dawniej Interaction Studio).",
+      "source": "fiszki-k2u-maintenance.md"
+    },
+    {
+      "id": "q-trust-05",
+      "section": "maintenance",
+      "topic": "trust-status",
+      "type": "single",
+      "question": "Which platform allows creating audiences through audience discovery, data acquisition and data provisioning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Data Studio"
+        },
+        {
+          "id": "B",
+          "text": "Marketing Cloud Intelligence"
+        },
+        {
+          "id": "C",
+          "text": "Audience Builder"
+        },
+        {
+          "id": "D",
+          "text": "Contact Builder"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Data Studio to platforma wymiany danych do budowania audiences.",
+      "source": "fiszki-k2u-maintenance.md"
     }
   ]
 }

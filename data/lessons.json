@@ -26,6 +26,12 @@
       "source": "product-inventory-sap.md"
     },
     {
+      "id": "dm-contact-basics",
+      "section": "data-management",
+      "name": "Contact Model: contacts, subscribers and keys",
+      "source": "contact-model-cz1-2.md"
+    },
+    {
       "id": "dm-contact-model",
       "section": "data-management",
       "name": "Contact Model: Data Extensions, relationships, retention and Contact Delete",
@@ -62,6 +68,12 @@
       "source": "profile-preference-centers.md"
     },
     {
+      "id": "dm-data-quality",
+      "section": "data-management",
+      "name": "Data quality and data import",
+      "source": "data-quality-import.md"
+    },
+    {
       "id": "dm-import",
       "section": "data-management",
       "name": "Data import: File Transfer and Safehouse",
@@ -78,6 +90,42 @@
       "section": "setup",
       "name": "Setup Home and extension products",
       "source": "setup-integrations-home-extensions.md"
+    },
+    {
+      "id": "cm-mobile",
+      "section": "channel-management",
+      "name": "Mobile Studio: MobileConnect, MobilePush, GroupConnect",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "cm-email",
+      "section": "channel-management",
+      "name": "Email Studio: configuration, sending and IP warming",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "cm-advertising",
+      "section": "channel-management",
+      "name": "Marketing Cloud Advertising",
+      "source": "channel-management.md"
+    },
+    {
+      "id": "cm-journey",
+      "section": "channel-management",
+      "name": "Journey Builder",
+      "source": "fiszki-k2u-channel-journey.md"
+    },
+    {
+      "id": "mt-reports",
+      "section": "maintenance",
+      "name": "Data extraction and reports",
+      "source": "fiszki-k2u-maintenance.md"
+    },
+    {
+      "id": "mt-monitoring",
+      "section": "maintenance",
+      "name": "Account monitoring and additional products",
+      "source": "fiszki-k2u-maintenance.md"
     }
   ],
   "lessons": [
@@ -1640,6 +1688,280 @@
       ]
     },
     {
+      "id": "contact-vs-subscriber",
+      "section": "data-management",
+      "subtopic": "dm-contact-basics",
+      "title": "Contact vs Subscriber i All Contacts",
+      "icon": "👥",
+      "source": "contact-model-cz1-2.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Contact model",
+          "body": "Contact model to sposób, w jaki Marketing Cloud organizuje dane o klientach: kto jest kontaktem, jakie ma atrybuty i jak tabele są połączone. Konfigurujesz go w **Contact Builder**.\n\nDla programisty: to schemat bazy (ERD) całego konta – tabele (DE), klucze i relacje.",
+          "source": "contact-model-cz1-2.md"
+        },
+        {
+          "type": "table",
+          "title": "Contact vs Subscriber",
+          "headers": [
+            "",
+            "Contact",
+            "Subscriber"
+          ],
+          "rows": [
+            [
+              "Kto to",
+              "Każda osoba, która dostaje wiadomości w **dowolnym** kanale",
+              "Kontakt zapisany do **konkretnego** kanału"
+            ],
+            [
+              "Gdzie żyje",
+              "All Contacts w Contact Builder",
+              "W konkretnym studio, np. All Subscribers w Email Studio"
+            ],
+            [
+              "Przykład",
+              "Zaimportowany albo zsynchronizowany z CRM, bez wysyłki",
+              "Dostał maila, więc jest w All Subscribers"
+            ]
+          ],
+          "source": "contact-model-cz1-2.md"
+        },
+        {
+          "type": "mnemonic",
+          "body": "Każdy subscriber jest kontaktem ✅, ale nie każdy kontakt jest subscriberem ❌.\n\nImport / sync z CRM → **All Contacts** → pierwsza wysyłka maila → **All Subscribers**.",
+          "source": "contact-model-cz1-2.md"
+        },
+        {
+          "type": "explain",
+          "title": "Contact record i All Contacts",
+          "body": "**Contact record** to single view klienta: dane (email, telefon), historia interakcji, journeys, relacje i kanały subskrypcji.\n\nEkran **All Contacts** ma filtry (Populations, Last Modified, Source, Channel), kolumny (Contact Key, Mobile Number, Email Address, Device ID…) i kartę kontaktu z zakładkami Engagement / Memberships / Attributes.",
+          "source": "contact-model-cz1-2.md"
+        },
+        {
+          "type": "trap",
+          "body": "Kontakt jest w All Contacts, ale nie w All Subscribers → **nie dostał jeszcze żadnego maila**.",
+          "source": "contact-model-cz1-2.md"
+        }
+      ],
+      "checks": [
+        "q-cvs-01",
+        "q-cvs-02",
+        "q-cvs-03",
+        "q-cvs-04"
+      ]
+    },
+    {
+      "id": "contact-key-id",
+      "section": "data-management",
+      "subtopic": "dm-contact-basics",
+      "title": "Contact Key vs Contact ID",
+      "icon": "🔑",
+      "source": "contact-model-cz1-2.md",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Dwa identyfikatory",
+          "headers": [
+            "",
+            "Contact Key",
+            "Contact ID"
+          ],
+          "rows": [
+            [
+              "Kto nadaje",
+              "**Ty** (firma)",
+              "**System** (backend Salesforce)"
+            ],
+            [
+              "Po co",
+              "Łączy kontakt w wielu kanałach",
+              "Wewnętrzna identyfikacja kontaktu"
+            ],
+            [
+              "Przykład",
+              "CUST-000123 albo ID z CRM",
+              "Numer nadany przez platformę"
+            ]
+          ],
+          "source": "contact-model-cz1-2.md"
+        },
+        {
+          "type": "explain",
+          "title": "Jedna osoba, wiele kanałów",
+          "body": "Ta sama osoba ma w Email Studio adres email, a w Mobile Studio numer telefonu. **Wspólny Contact Key** łączy oba kanały w jeden kontakt.\n\nW Email Studio Contact Key = Subscriber Key (ta sama wartość).",
+          "source": "contact-model-cz1-2.md"
+        },
+        {
+          "type": "warning",
+          "body": "K2U pisze, że Contact ID ma 18 znaków, ale na screenie jest krótszy ⚠️. 18 znaków mają ID rekordów Sales Cloud (Contact, Lead, User), które MC Connect zamienia na Subscriber Key.",
+          "source": "contact-model-cz1-2.md"
+        },
+        {
+          "type": "trap",
+          "body": "„Czego Salesforce używa na backendzie do identyfikacji kontaktu?” → **Contact ID**.\n\n„Jak połączyć email i SMS tej samej osoby?” → **wspólny Contact Key**.",
+          "source": "contact-model-cz1-2.md"
+        }
+      ],
+      "checks": [
+        "q-ckey-01",
+        "q-ckey-02",
+        "q-ckey-03",
+        "q-ckey-04"
+      ]
+    },
+    {
+      "id": "subscriber-key",
+      "section": "data-management",
+      "subtopic": "dm-contact-basics",
+      "title": "Subscriber Key i pierwszeństwo All Subscribers",
+      "icon": "🗝️",
+      "source": "contact-model-cz1-2.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Czym jest Subscriber Key",
+          "body": "Pole **tekstowe** (do **254 znaków**), które unikalnie identyfikuje subskrybenta. Marketing Cloud używa go, żeby ustalić:\n\n- czy tworzony lub importowany subskrybent już istnieje,\n- czy ktoś występuje kilka razy na liście, w grupie albo DE,\n- który rekord zaktualizować w Profile / Subscription Center,\n- który rekord wypisać (unsubscribe).",
+          "source": "contact-model-cz1-2.md"
+        },
+        {
+          "type": "table",
+          "title": "Co umożliwia",
+          "headers": [
+            "Sytuacja",
+            "Przykład"
+          ],
+          "rows": [
+            [
+              "Kilka zestawów atrybutów dla jednego emaila",
+              "Rodzina z jednym mailem: każdy ma osobny Subscriber Key i osobne dane"
+            ],
+            [
+              "Ten sam email kilka razy na liście",
+              "Klient z 3 samochodami dostaje 3 maile, po jednym na auto"
+            ]
+          ],
+          "source": "contact-model-cz1-2.md"
+        },
+        {
+          "type": "explain",
+          "title": "Zasady",
+          "body": "- **Nie** używaj emaila jako Subscriber Key – zmiana maila tworzy duplikat.\n- Każdy subscriber **musi mieć** adres email, bo skargi na spam są przypisane do adresu.\n- Każda **sendable DE** musi zawierać Subscriber Key.",
+          "source": "contact-model-cz1-2.md"
+        },
+        {
+          "type": "trap",
+          "body": "Przy wysyłce do DE Marketing Cloud bierze adres email z **All Subscribers**, a nie z DE.\n\nKlient zmienił maila, DE jest zaktualizowana, a maile idą na stary adres → zaktualizuj adres w **All Subscribers**.",
+          "source": "contact-model-cz1-2.md",
+          "title": "All Subscribers wygrywa z DE"
+        },
+        {
+          "type": "scenario",
+          "title": "MC Connect i stare klucze",
+          "problem": "Firma wdraża MC Connect, a dotąd Subscriber Key = email.",
+          "cause": "MC Connect używa 18-znakowych ID Contact / Lead / User jako Subscriber Key.",
+          "solution": "Zaplanuj **migrację Subscriber Key**, inaczej ta sama osoba będzie dwa razy (pod emailem i pod ID z CRM).",
+          "source": "contact-model-cz1-2.md"
+        }
+      ],
+      "checks": [
+        "q-skey-01",
+        "q-skey-02",
+        "q-skey-03",
+        "q-skey-04",
+        "q-skey-05"
+      ]
+    },
+    {
+      "id": "contact-builder-de",
+      "section": "data-management",
+      "subtopic": "dm-contact-basics",
+      "title": "Contact Builder, Data Designer i DE",
+      "icon": "🧱",
+      "source": "contact-model-cz1-2.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Contact Builder: 5 narzędzi",
+          "body": "**Contacts Configuration, Data Designer, Data Extensions, Imports, Data Sources.**\n\n**Data Designer** definiuje i łączy dane kontaktu:\n- **Attributes** – pojedyncze informacje,\n- **Attribute Groups** – grupy DE z relacjami,\n- **Populations** – podgrupy kontaktów (klienci, pracownicy, partnerzy).",
+          "source": "contact-model-cz1-2.md"
+        },
+        {
+          "type": "table",
+          "title": "Profile vs behavioral attributes",
+          "headers": [
+            "",
+            "Profile",
+            "Behavioral"
+          ],
+          "rows": [
+            [
+              "Opisują",
+              "Kim jest kontakt",
+              "Co robi kontakt"
+            ],
+            [
+              "Źródło",
+              "Często sam subskrybent",
+              "Jego działania"
+            ],
+            [
+              "Przykład",
+              "Email, płeć, zainteresowania",
+              "Kliknięcie linku w newsletterze"
+            ]
+          ],
+          "source": "contact-model-cz1-2.md"
+        },
+        {
+          "type": "table",
+          "title": "Sendable vs non-sendable DE",
+          "headers": [
+            "",
+            "Sendable",
+            "Non-sendable"
+          ],
+          "rows": [
+            [
+              "Zawiera",
+              "Odbiorców wiadomości",
+              "Dane referencyjne do personalizacji"
+            ],
+            [
+              "Konfiguracja",
+              "Checkbox **Sendable** + **Send Relationship**",
+              "Bez send relationship"
+            ],
+            [
+              "Przykład",
+              "Uczestnicy kampanii",
+              "Pogoda, kody lotnisk, katalog produktów"
+            ]
+          ],
+          "source": "contact-model-cz1-2.md"
+        },
+        {
+          "type": "explain",
+          "title": "Contacts Count",
+          "body": "Raport w **Analytics Builder**: liczba **unikalnych** kontaktów we wszystkich kanałach. Osoba obecna w kilku kanałach jest liczona raz.",
+          "source": "contact-model-cz1-2.md"
+        },
+        {
+          "type": "trap",
+          "body": "DE nie da się wybrać jako audience wysyłki → brak **Sendable** albo **Send Relationship**.",
+          "source": "contact-model-cz1-2.md"
+        }
+      ],
+      "checks": [
+        "q-cb-01",
+        "q-cb-02",
+        "q-cb-03",
+        "q-cb-04",
+        "q-cb-05"
+      ]
+    },
+    {
       "id": "de-types",
       "section": "data-management",
       "subtopic": "dm-contact-model",
@@ -2401,6 +2723,570 @@
       ]
     },
     {
+      "id": "lists-all-subscribers",
+      "section": "data-management",
+      "subtopic": "dm-pref-centers",
+      "title": "Listy i All Subscribers",
+      "icon": "📋",
+      "source": "profile-preference-centers.md",
+      "cards": [
+        {
+          "type": "warning",
+          "body": "⚠️ Przypisanie Profile & Preference Centers do działu egzaminu jest do sprawdzenia z Exam Guide (Setup albo Channel Management). W apce temat jest w Data Management, razem z resztą modułu K2U o Contact Model.",
+          "source": "profile-preference-centers.md"
+        },
+        {
+          "type": "explain",
+          "title": "Lista",
+          "body": "Zbiór subskrybentów. Zależnie od typu: **audience wysyłki** albo mechanizm do **przechwytywania wypisów** przy wysyłce do Data Extension.\n\n- Subscriber lists do segmentacji (newsletter, kupony, ogłoszenia).\n- Subskrybentów dodajesz pojedynczo albo importem.",
+          "source": "profile-preference-centers.md"
+        },
+        {
+          "type": "table",
+          "title": "All Subscribers",
+          "headers": [
+            "Zasada",
+            "Szczegół"
+          ],
+          "rows": [
+            [
+              "Czym jest",
+              "Master list wszystkich subskrybentów w Email Studio"
+            ],
+            [
+              "Dodanie do listy",
+              "= od razu dodanie do All Subscribers"
+            ],
+            [
+              "Subskrybent z DE",
+              "Trafia do All Subscribers przy **pierwszej wysyłce** do niego"
+            ],
+            [
+              "Wypis z All Subscribers",
+              "= wypis ze **wszystkich** list i grup"
+            ],
+            [
+              "Przywrócenie Active",
+              "**Nie** zapisuje z powrotem na listy: potrzebny osobny opt-in"
+            ]
+          ],
+          "source": "profile-preference-centers.md"
+        },
+        {
+          "type": "trap",
+          "body": "„Przywrócono Active w All Subscribers, a subskrybent dalej nie dostaje newslettera” → trzeba osobnego **opt-in na listę** newslettera.",
+          "source": "profile-preference-centers.md"
+        }
+      ],
+      "checks": [
+        "q-list-01",
+        "q-list-02",
+        "q-list-03",
+        "q-list-04"
+      ]
+    },
+    {
+      "id": "publication-suppression-lists",
+      "section": "data-management",
+      "subtopic": "dm-pref-centers",
+      "title": "Publication, Suppression, Exclusion",
+      "icon": "🗂️",
+      "source": "profile-preference-centers.md",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Trzy typy list",
+          "headers": [
+            "Lista",
+            "Po ludzku",
+            "Przykład"
+          ],
+          "rows": [
+            [
+              "Publication",
+              "Kategorie maili/SMS, obsługuje opt-out z danej kategorii",
+              "Wypis z newslettera = tylko z newslettera"
+            ],
+            [
+              "Suppression",
+              "Osoby, które nie chcą komunikacji z danej kategorii",
+              "Hard bounce’y z zapytania do Bounce Data View"
+            ],
+            [
+              "Exclusion",
+              "Lista/grupa/DE wybrana przy wysyłce, żeby kogoś pominąć",
+              "Osoby, które już dostały ten mail"
+            ]
+          ],
+          "source": "profile-preference-centers.md"
+        },
+        {
+          "type": "mnemonic",
+          "body": "Publication = „na co jestem zapisany”. Suppression = „do kogo nigdy nie wysyłać”. Exclusion = „tym razem pomiń”.",
+          "source": "profile-preference-centers.md"
+        },
+        {
+          "type": "trap",
+          "body": "Dobra praktyka: do zarządzania preferencjami używaj **albo** publication, **albo** suppression lists, nie obu naraz.",
+          "source": "profile-preference-centers.md"
+        }
+      ],
+      "checks": [
+        "q-pub-01",
+        "q-pub-02",
+        "q-pub-03",
+        "q-pub-04"
+      ]
+    },
+    {
+      "id": "profile-preference-attributes",
+      "section": "data-management",
+      "subtopic": "dm-pref-centers",
+      "title": "Profile i Preference Attributes",
+      "icon": "🏷️",
+      "source": "profile-preference-centers.md",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Dwa typy atrybutów",
+          "headers": [
+            "",
+            "Profile",
+            "Preference"
+          ],
+          "rows": [
+            [
+              "Co przechowuje",
+              "Cechy subskrybenta (data urodzenia, email)",
+              "Jak woli dostawać maile"
+            ],
+            [
+              "Postać",
+              "Text / Numeric / Date",
+              "Tak / nie"
+            ],
+            [
+              "Domyślne",
+              "Full Name, Email, UserDefined",
+              "HTML Email = Yes"
+            ],
+            [
+              "Data Type, Min/Max Length",
+              "✅",
+              "❌"
+            ]
+          ],
+          "source": "profile-preference-centers.md"
+        },
+        {
+          "type": "explain",
+          "title": "Ustawienia profile attributes",
+          "body": "Tworzenie: Email Studio → Subscribers → **Profile Management** / **Preference Management**.\n\n- **Hidden**: niewidoczny i nieedytowalny w Profile Center.\n- **Read-Only**: widoczny, ale nieedytowalny.\n- **Required**: wymagany przy tworzeniu/imporcie subskrybentów.",
+          "source": "profile-preference-centers.md"
+        },
+        {
+          "type": "explain",
+          "title": "Skąd dane?",
+          "body": "Wartości uzupełniają się przy tworzeniu w UI, imporcie albo przez API. Subskrybent sam poda je przez landing pages ze **Smart Capture** albo HTML z AMPscriptem/SSJS.",
+          "source": "profile-preference-centers.md"
+        },
+        {
+          "type": "trap",
+          "body": "Hidden vs Read-Only: Hidden = **niewidoczny**, Read-Only = **widoczny**, ale bez edycji.",
+          "source": "profile-preference-centers.md"
+        }
+      ],
+      "checks": [
+        "q-attr-01",
+        "q-attr-02",
+        "q-attr-03",
+        "q-attr-04"
+      ]
+    },
+    {
+      "id": "profile-subscription-center",
+      "section": "data-management",
+      "subtopic": "dm-pref-centers",
+      "title": "Profile Center i Subscription Center",
+      "icon": "🪪",
+      "source": "profile-preference-centers.md",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Dwa centra",
+          "headers": [
+            "",
+            "Profile Center",
+            "Subscription Center"
+          ],
+          "rows": [
+            [
+              "Do czego",
+              "Dane osobowe subskrybenta",
+              "Subskrypcje list ustawionych jako **public**"
+            ],
+            [
+              "Pokazuje",
+              "Tylko atrybuty nie-Hidden, edycja tylko nie Read-Only",
+              "Available Publications + Unsubscribe from All"
+            ],
+            [
+              "Kod linku",
+              "%%profile_center_url%%",
+              "%%subscription_center_url%%"
+            ],
+            [
+              "Wg materiału",
+              "Link wymagany w commercial sends",
+              "Link zalecany"
+            ]
+          ],
+          "source": "profile-preference-centers.md"
+        },
+        {
+          "type": "explain",
+          "title": "Gdzie lądują zmiany?",
+          "body": "Zmiany z Profile Center zapisują się w **All Subscribers**. Zapisywanie ich w DE **nie jest wspierane**. Jeden zestaw wartości na Subscriber Key.",
+          "source": "profile-preference-centers.md"
+        },
+        {
+          "type": "warning",
+          "body": "⚠️ SFMC przy commercial send akceptuje kilka linków (profile, subscription albo unsub center). Na egzaminie trzymaj się materiału: Profile Center link = required.",
+          "source": "profile-preference-centers.md"
+        },
+        {
+          "type": "trap",
+          "body": "„Subskrybent zmienił dane w Profile Center, a DE ich nie pokazuje” → tak ma być: zmiany idą do **All Subscribers**.",
+          "source": "profile-preference-centers.md"
+        }
+      ],
+      "checks": [
+        "q-pc-01",
+        "q-pc-02",
+        "q-pc-03",
+        "q-pc-04"
+      ]
+    },
+    {
+      "id": "preference-center-considerations",
+      "section": "data-management",
+      "subtopic": "dm-pref-centers",
+      "title": "Centra preferencji: zasady i wypisy",
+      "icon": "🚪",
+      "source": "profile-preference-centers.md",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Zasady użycia",
+          "headers": [
+            "Punkt",
+            "Po ludzku"
+          ],
+          "rows": [
+            [
+              "CloudPages",
+              "Własne (custom) profile / preference center z landing pages"
+            ],
+            [
+              "BrandBuilder",
+              "W Setup: kolory centrów na podstawie logo. Responsywny UX = custom preference management"
+            ],
+            [
+              "CloudPagesURL()",
+              "Funkcja AMPscript: **bezpiecznie** przekazuje dane z maila na CloudPage"
+            ],
+            [
+              "Unsubscribe From All",
+              "Wypis z BU albo z całego konta, zależnie od **Unsubscribe Setting** BU"
+            ],
+            [
+              "One-Click Unsubscribe",
+              "%%unsub_center_url%%: wypis od razu z listy wysyłki"
+            ]
+          ],
+          "source": "profile-preference-centers.md"
+        },
+        {
+          "type": "explain",
+          "title": "Automatyczne wypisy",
+          "body": "Subskrybent odpisuje „usuńcie mnie z listy”? Ustaw **Unsubscribe Manual Requests = Yes** na stronie **Reply Mail Management** (Email Studio albo Setup). RMM to jeden z 5 elementów SAP.",
+          "source": "profile-preference-centers.md"
+        },
+        {
+          "type": "mnemonic",
+          "body": "CloudPagesURL() szyfruje parametry linku, tak jak MicrositeURL(): Subscriber Key nie leci jawnie.",
+          "source": "profile-preference-centers.md"
+        }
+      ],
+      "checks": [
+        "q-pcc-01",
+        "q-pcc-02",
+        "q-pcc-03",
+        "q-pcc-04"
+      ]
+    },
+    {
+      "id": "data-quality",
+      "section": "data-management",
+      "subtopic": "dm-data-quality",
+      "title": "Jakość danych: DBOR, labels i klucze",
+      "icon": "✨",
+      "source": "data-quality-import.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Po co jakość danych",
+          "body": "Wysoka jakość danych daje lepszą segmentację, personalizację, optymalizację kampanii i raportowanie. Składają się na nią właściwe źródła, spójny model danych oraz dobre praktyki importu i retencji.",
+          "source": "data-quality-import.md"
+        },
+        {
+          "type": "table",
+          "title": "Zanim zaimportujesz",
+          "headers": [
+            "Krok",
+            "Po ludzku"
+          ],
+          "rows": [
+            [
+              "Data Identification",
+              "Wypisz wszystkie źródła: formularze, analityka WWW, preference centers, POS, social media"
+            ],
+            [
+              "Data Selection",
+              "Bierz tylko dane potrzebne do segmentacji i personalizacji. Dane wrażliwe (np. data urodzenia) tylko gdy są niezbędne"
+            ],
+            [
+              "Database of Record (DBOR)",
+              "**Jedno źródło prawdy** o statusie zgody (opt-in) i danych subskrybenta"
+            ],
+            [
+              "Data Labels",
+              "Typy pól: Text, Number, Date, Boolean, Email, Phone, Decimal, Locale + oznaczenie kluczy (primary, foreign, contact)"
+            ]
+          ],
+          "source": "data-quality-import.md"
+        },
+        {
+          "type": "table",
+          "title": "Integralność danych",
+          "headers": [
+            "Element",
+            "Po ludzku"
+          ],
+          "rows": [
+            [
+              "Contact Keys",
+              "Unikalny identyfikator łączący kontakt z wieloma kanałami"
+            ],
+            [
+              "Marketing Cloud Connect",
+              "Jako Contact Key użyj Contact ID albo Lead ID z CRM"
+            ],
+            [
+              "Data Model",
+              "Zmapuj dane do modelu kontaktu **przed importem**"
+            ],
+            [
+              "Naming Convention",
+              "Te same nazwy pól wszędzie, np. zawsze EmailAddress"
+            ],
+            [
+              "Import Considerations",
+              "Deduplikacja + weryfikacja i walidacja adresów email"
+            ],
+            [
+              "Data Retention",
+              "Czyść nieaktywne dane. Row-based = **Individual Records**"
+            ]
+          ],
+          "source": "data-quality-import.md"
+        },
+        {
+          "type": "trap",
+          "body": "„Jedno źródło prawdy o opt-in” → **Database of Record (DBOR)**.\n\nPrzyszłe SMS i Push obok Email, spójna identyfikacja → **Contact Keys** we wszystkich kanałach.",
+          "source": "data-quality-import.md"
+        }
+      ],
+      "checks": [
+        "q-dq-01",
+        "q-dq-02",
+        "q-dq-03",
+        "q-dq-04"
+      ]
+    },
+    {
+      "id": "sftp-import-methods",
+      "section": "data-management",
+      "subtopic": "dm-data-quality",
+      "title": "SFTP i metody importu",
+      "icon": "📥",
+      "source": "data-quality-import.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Najpierw konto SFTP",
+          "body": "Dane importujesz dopiero po skonfigurowaniu bezpiecznego konta FTP (SFTP).\n\n- Jeden SFTP na całe konto Enterprise **albo** osobny SFTP dla każdego child account / MID.\n- **Setup → Data Management → Add FTP User**. Username domyślnie = **MID** konta, hasło ustawiasz sam.",
+          "source": "data-quality-import.md"
+        },
+        {
+          "type": "table",
+          "title": "3 metody importu",
+          "headers": [
+            "Metoda",
+            "Gdzie",
+            "Po ludzku"
+          ],
+          "rows": [
+            [
+              "Manual Import",
+              "Email Studio → DE → Records → Import",
+              "Jednorazowe wrzucenie pliku"
+            ],
+            [
+              "Import Definition",
+              "Contact Builder",
+              "Wielokrotnego użytku „przepis na import”"
+            ],
+            [
+              "Import Activity (Data Copy or Import)",
+              "Automation Studio",
+              "Automatyzuje import z użyciem import definition"
+            ]
+          ],
+          "source": "data-quality-import.md"
+        },
+        {
+          "type": "table",
+          "title": "Starting Source automatyzacji",
+          "headers": [
+            "Start",
+            "Kiedy rusza"
+          ],
+          "rows": [
+            [
+              "Schedule",
+              "Według harmonogramu – jednorazowo albo cyklicznie"
+            ],
+            [
+              "File Drop",
+              "Gdy plik pojawi się w folderze FTP (można zawęzić wzorcem nazwy)"
+            ]
+          ],
+          "source": "data-quality-import.md"
+        },
+        {
+          "type": "warning",
+          "body": "K2U wymienia też start **Trigger** (plik w Amazon S3, Google Cloud Storage, Azure albo innym SFTP) ⚠️ – w klasycznym Automation Studio znane są głównie Schedule i File Drop.",
+          "source": "data-quality-import.md"
+        }
+      ],
+      "checks": [
+        "q-imp-01",
+        "q-imp-02",
+        "q-imp-03",
+        "q-imp-04"
+      ]
+    },
+    {
+      "id": "import-definition",
+      "section": "data-management",
+      "subtopic": "dm-data-quality",
+      "title": "Import Definition: tryby, opcje, powiadomienia",
+      "icon": "🧾",
+      "source": "data-quality-import.md",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Import Processing",
+          "headers": [
+            "Tryb",
+            "Co robi"
+          ],
+          "rows": [
+            [
+              "Add Only",
+              "Dodaje tylko nowe rekordy"
+            ],
+            [
+              "Update",
+              "Tylko aktualizuje istniejące"
+            ],
+            [
+              "Add and Update",
+              "Dodaje nowe i aktualizuje istniejące (upsert)"
+            ],
+            [
+              "Overwrite",
+              "Zastępuje całą zawartość DE. **Nie wymaga primary key**"
+            ]
+          ],
+          "source": "data-quality-import.md"
+        },
+        {
+          "type": "explain",
+          "title": "Import Options",
+          "body": "- pomiń wiersze z błędnymi danymi,\n- traktuj wartości w cudzysłowach jako tekst (\"001234\" nie traci zer),\n- normalizuj liczby według locale (1,5 vs 1.5).",
+          "source": "data-quality-import.md"
+        },
+        {
+          "type": "explain",
+          "title": "List Detective i %%FILENAME_FROM_TRIGGER%%",
+          "body": "**List Detective** – baza złych adresów (np. admin@example.com). Każdy import do DE i list jest z nią porównywany, a złe adresy odpadają.\n\n**%%FILENAME_FROM_TRIGGER%%** – w polu File Naming Pattern aktywności File Transfer albo Import. Używa pliku, który uruchomił automatyzację File Drop, więc nie musisz znać jego nazwy.",
+          "source": "data-quality-import.md"
+        },
+        {
+          "type": "trap",
+          "body": "Szczegóły **złych wierszy** CSV → email w **Import Definition**.\n\nMonitoring **sukcesu lub porażki** importu → email w aktywności **Data Copy or Import**.",
+          "source": "data-quality-import.md",
+          "title": "Dwa rodzaje powiadomień"
+        }
+      ],
+      "checks": [
+        "q-idef-01",
+        "q-idef-02",
+        "q-idef-03",
+        "q-idef-04",
+        "q-idef-05"
+      ]
+    },
+    {
+      "id": "file-transfer-safehouse",
+      "section": "data-management",
+      "subtopic": "dm-import",
+      "title": "File Transfer i Safehouse",
+      "icon": "📦",
+      "source": "fiszki-k2u.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "File Transfer activity",
+          "body": "Aktywność w **Automation Studio**, która przenosi plik do **Safehouse** i go **odszyfrowuje** albo **rozpakowuje** przed importem.",
+          "source": "fiszki-k2u.md"
+        },
+        {
+          "type": "explain",
+          "title": "Safehouse",
+          "body": "Tymczasowe, bezpieczne miejsce na pliki odszyfrowane i rozpakowane. Pliki są usuwane po **21 dniach**.",
+          "source": "fiszki-k2u.md"
+        },
+        {
+          "type": "steps",
+          "title": "Typowy import zaszyfrowanego pliku",
+          "items": [
+            "Plik trafia na SFTP",
+            "File Transfer: odszyfrowanie/rozpakowanie → Safehouse",
+            "Import File: dane z Safehouse do DE"
+          ],
+          "source": "fiszki-k2u.md"
+        }
+      ],
+      "checks": [
+        "q-k2u-03",
+        "q-k2u-10",
+        "q-ft-01"
+      ]
+    },
+    {
       "id": "mc-connect",
       "section": "setup",
       "subtopic": "setup-integrations",
@@ -2839,343 +3725,543 @@
       ]
     },
     {
-      "id": "lists-all-subscribers",
-      "section": "data-management",
-      "subtopic": "dm-pref-centers",
-      "title": "Listy i All Subscribers",
-      "icon": "📋",
-      "source": "profile-preference-centers.md",
+      "id": "mobile-studio-tools",
+      "section": "channel-management",
+      "subtopic": "cm-mobile",
+      "title": "Mobile Studio: 3 narzędzia",
+      "icon": "📱",
+      "source": "channel-management.md",
       "cards": [
         {
-          "type": "warning",
-          "body": "⚠️ Przypisanie Profile & Preference Centers do działu egzaminu jest do sprawdzenia z Exam Guide (Setup albo Channel Management). W apce temat jest w Data Management, razem z resztą modułu K2U o Contact Model.",
-          "source": "profile-preference-centers.md"
+          "type": "table",
+          "title": "Mobile Studio = 3 produkty",
+          "headers": [
+            "Narzędzie",
+            "Kanał",
+            "Najważniejsze"
+          ],
+          "rows": [
+            [
+              "GroupConnect",
+              "LINE i Facebook Messenger",
+              "LINE rejestrujesz w Setup → Chat Messaging → LINE. Messenger **tylko przez GroupConnect API**"
+            ],
+            [
+              "MobileConnect",
+              "SMS i MMS",
+              "Wysyłka, odbiór, tracking, keywords, automatyczne odpowiedzi"
+            ],
+            [
+              "MobilePush",
+              "Push, inbox, geofence, beacon",
+              "Powiadomienia w aplikacji mobilnej"
+            ]
+          ],
+          "source": "channel-management.md"
         },
         {
           "type": "explain",
-          "title": "Lista",
-          "body": "Zbiór subskrybentów. Zależnie od typu: **audience wysyłki** albo mechanizm do **przechwytywania wypisów** przy wysyłce do Data Extension.\n\n- Subscriber lists do segmentacji (newsletter, kupony, ogłoszenia).\n- Subskrybentów dodajesz pojedynczo albo importem.",
-          "source": "profile-preference-centers.md"
+          "title": "GroupConnect",
+          "body": "Kontakty dodajesz do LINE Address ID przez Contact Import (Contact Builder) albo Contacts API.\n\nTypy wiadomości: **Follow, Outbound, Response, Carousel, Multi-Content**.",
+          "source": "channel-management.md"
         },
         {
-          "type": "table",
-          "title": "All Subscribers",
-          "headers": [
-            "Zasada",
-            "Szczegół"
-          ],
-          "rows": [
-            [
-              "Czym jest",
-              "Master list wszystkich subskrybentów w Email Studio"
-            ],
-            [
-              "Dodanie do listy",
-              "= od razu dodanie do All Subscribers"
-            ],
-            [
-              "Subskrybent z DE",
-              "Trafia do All Subscribers przy **pierwszej wysyłce** do niego"
-            ],
-            [
-              "Wypis z All Subscribers",
-              "= wypis ze **wszystkich** list i grup"
-            ],
-            [
-              "Przywrócenie Active",
-              "**Nie** zapisuje z powrotem na listy: potrzebny osobny opt-in"
-            ]
-          ],
-          "source": "profile-preference-centers.md"
-        },
-        {
-          "type": "trap",
-          "body": "„Przywrócono Active w All Subscribers, a subskrybent dalej nie dostaje newslettera” → trzeba osobnego **opt-in na listę** newslettera.",
-          "source": "profile-preference-centers.md"
-        }
-      ],
-      "checks": [
-        "q-list-01",
-        "q-list-02",
-        "q-list-03",
-        "q-list-04"
-      ]
-    },
-    {
-      "id": "publication-suppression-lists",
-      "section": "data-management",
-      "subtopic": "dm-pref-centers",
-      "title": "Publication, Suppression, Exclusion",
-      "icon": "🗂️",
-      "source": "profile-preference-centers.md",
-      "cards": [
-        {
-          "type": "table",
-          "title": "Trzy typy list",
-          "headers": [
-            "Lista",
-            "Po ludzku",
-            "Przykład"
-          ],
-          "rows": [
-            [
-              "Publication",
-              "Kategorie maili/SMS, obsługuje opt-out z danej kategorii",
-              "Wypis z newslettera = tylko z newslettera"
-            ],
-            [
-              "Suppression",
-              "Osoby, które nie chcą komunikacji z danej kategorii",
-              "Hard bounce’y z zapytania do Bounce Data View"
-            ],
-            [
-              "Exclusion",
-              "Lista/grupa/DE wybrana przy wysyłce, żeby kogoś pominąć",
-              "Osoby, które już dostały ten mail"
-            ]
-          ],
-          "source": "profile-preference-centers.md"
+          "type": "explain",
+          "title": "MobilePush",
+          "body": "- Aplikacja łączy się przez **MobilePush SDK** + aplikacja utworzona w MobilePush → Administration.\n- Kontakty tworzą się **automatycznie**, gdy user pobierze i otworzy aplikację z SDK.\n- **Geofence**: wiadomość przy wejściu albo wyjściu z okrągłego obszaru. **Beacon**: nadajnik w konkretnym miejscu.",
+          "source": "channel-management.md"
         },
         {
           "type": "mnemonic",
-          "body": "Publication = „na co jestem zapisany”. Suppression = „do kogo nigdy nie wysyłać”. Exclusion = „tym razem pomiń”.",
-          "source": "profile-preference-centers.md"
-        },
-        {
-          "type": "trap",
-          "body": "Dobra praktyka: do zarządzania preferencjami używaj **albo** publication, **albo** suppression lists, nie obu naraz.",
-          "source": "profile-preference-centers.md"
+          "body": "**Connect** do **SMS** (MobileConnect), **Push** do **aplikacji** (MobilePush), **Group** do **czatów** (GroupConnect: LINE i Messenger).",
+          "source": "channel-management.md"
         }
       ],
       "checks": [
-        "q-pub-01",
-        "q-pub-02",
-        "q-pub-03",
-        "q-pub-04"
+        "q-ms-01",
+        "q-ms-02",
+        "q-ms-03",
+        "q-ms-04",
+        "q-ms-05"
       ]
     },
     {
-      "id": "profile-preference-attributes",
-      "section": "data-management",
-      "subtopic": "dm-pref-centers",
-      "title": "Profile i Preference Attributes",
-      "icon": "🏷️",
-      "source": "profile-preference-centers.md",
+      "id": "mobileconnect-sms",
+      "section": "channel-management",
+      "subtopic": "cm-mobile",
+      "title": "MobileConnect: keywords, codes i Super Messages",
+      "icon": "💬",
+      "source": "channel-management.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Administracja MobileConnect",
+          "body": "W Administration ustawiasz: **send blockout**, From name, headers i footers, informacje o subskrypcji, **keywords**, **short i long codes**.\n\nWysyłka: od razu, zaplanowana, przez API, Automation Studio albo Journey Builder.",
+          "source": "channel-management.md"
+        },
+        {
+          "type": "explain",
+          "title": "Codes i keywords",
+          "body": "- **Short code** – krótki numer do masowych kampanii,\n- **long code** – zwykły numer telefonu,\n- **keyword** – słowo wysyłane SMS-em (JOIN, STOP, HELP),\n- **send blockout** – okno ciszy, np. w nocy.\n\nKeywords utworzone na poziomie BU są dostępne **tylko w tym BU**.",
+          "source": "channel-management.md"
+        },
+        {
+          "type": "explain",
+          "title": "Super Messages",
+          "body": "Jednostka zużycia dla email, SMS, MMS i MobilePush. Przy **SMS/MMS** zużycie mnoży się przez **mnożnik kraju odbiorcy** (koszty, regulacje, sieć). Przykład z materiału: Australia 14.3, Francja 42.",
+          "source": "channel-management.md"
+        },
+        {
+          "type": "scenario",
+          "title": "Keyword INSPIRE niedostępny",
+          "problem": "Przy konfiguracji kampanii SMS keyword INSPIRE jest niedostępny.",
+          "cause": "Keywords z poziomu BU są wyłączne dla tego BU.",
+          "solution": "Keyword jest już **używany w innym BU** tego konta.",
+          "source": "channel-management.md"
+        },
+        {
+          "type": "scenario",
+          "title": "Super Messages znikają",
+          "problem": "Międzynarodowa kampania SMS zużyła 80% rocznych Super Messages w 3 miesiące.",
+          "cause": "SMS do innych krajów zużywa Super Messages z mnożnikiem.",
+          "solution": "Uwzględnij **mnożnik kraju odbiorcy** przy planowaniu.",
+          "source": "channel-management.md"
+        }
+      ],
+      "checks": [
+        "q-sms-01",
+        "q-sms-02",
+        "q-sms-03",
+        "q-sms-04"
+      ]
+    },
+    {
+      "id": "email-studio-tabs",
+      "section": "channel-management",
+      "subtopic": "cm-email",
+      "title": "Email Studio: zakładki i A/B testing",
+      "icon": "✉️",
+      "source": "channel-management.md",
       "cards": [
         {
           "type": "table",
-          "title": "Dwa typy atrybutów",
+          "title": "Zakładki Email Studio",
           "headers": [
-            "",
-            "Profile",
-            "Preference"
+            "Zakładka",
+            "Co tam jest"
           ],
           "rows": [
             [
-              "Co przechowuje",
-              "Cechy subskrybenta (data urodzenia, email)",
-              "Jak woli dostawać maile"
+              "Overview",
+              "Ostatnie elementy, przeszłe i zaplanowane wysyłki"
             ],
             [
-              "Postać",
-              "Text / Numeric / Date",
-              "Tak / nie"
+              "Content",
+              "Content Builder: bloki, dynamic content, A/B testing treści"
             ],
             [
-              "Domyślne",
-              "Full Name, Email, UserDefined",
-              "HTML Email = Yes"
+              "Subscribers",
+              "Listy, DE, Subscriber Key, profile i preference attributes"
             ],
             [
-              "Data Type, Min/Max Length",
-              "✅",
-              "❌"
+              "Interactions",
+              "Aktywności (Import, Report, SSJS) i wysyłki user-initiated albo triggered"
+            ],
+            [
+              "A/B Testing",
+              "Test na 2 grupach, zwycięzca idzie do reszty"
+            ],
+            [
+              "Tracking",
+              "Otwarcia, kliknięcia, niedostarczone"
+            ],
+            [
+              "Admin",
+              "Domyślny header i footer, sender i delivery profiles, file locations"
             ]
           ],
-          "source": "profile-preference-centers.md"
+          "source": "channel-management.md"
         },
         {
           "type": "explain",
-          "title": "Ustawienia profile attributes",
-          "body": "Tworzenie: Email Studio → Subscribers → **Profile Management** / **Preference Management**.\n\n- **Hidden**: niewidoczny i nieedytowalny w Profile Center.\n- **Read-Only**: widoczny, ale nieedytowalny.\n- **Required**: wymagany przy tworzeniu/imporcie subskrybentów.",
-          "source": "profile-preference-centers.md"
-        },
-        {
-          "type": "explain",
-          "title": "Skąd dane?",
-          "body": "Wartości uzupełniają się przy tworzeniu w UI, imporcie albo przez API. Subskrybent sam poda je przez landing pages ze **Smart Capture** albo HTML z AMPscriptem/SSJS.",
-          "source": "profile-preference-centers.md"
+          "title": "A/B Testing",
+          "body": "Testujesz: cały mail, subject line, content blocks, datę i godzinę, from name, preheader – na **2 grupach**.\n\nZwycięzca według **unique open rate** albo **click-through rate** trafia do reszty odbiorców.",
+          "source": "channel-management.md"
         },
         {
           "type": "trap",
-          "body": "Hidden vs Read-Only: Hidden = **niewidoczny**, Read-Only = **widoczny**, ale bez edycji.",
-          "source": "profile-preference-centers.md"
+          "body": "Raporty w Email Studio → **Tracking** nie są już aktualizowane → używaj **Analytics Builder**.",
+          "source": "channel-management.md"
         }
       ],
       "checks": [
-        "q-attr-01",
-        "q-attr-02",
-        "q-attr-03",
-        "q-attr-04"
+        "q-es-01",
+        "q-es-02",
+        "q-es-03",
+        "q-es-04"
       ]
     },
     {
-      "id": "profile-subscription-center",
-      "section": "data-management",
-      "subtopic": "dm-pref-centers",
-      "title": "Profile Center i Subscription Center",
-      "icon": "🪪",
-      "source": "profile-preference-centers.md",
+      "id": "email-config",
+      "section": "channel-management",
+      "subtopic": "cm-email",
+      "title": "Konfiguracja: From Address, RMM, Burst, Send Log",
+      "icon": "⚙️",
+      "source": "channel-management.md",
       "cards": [
         {
           "type": "table",
-          "title": "Dwa centra",
+          "title": "Funkcje konfiguracyjne",
           "headers": [
-            "",
-            "Profile Center",
-            "Subscription Center"
-          ],
-          "rows": [
-            [
-              "Do czego",
-              "Dane osobowe subskrybenta",
-              "Subskrypcje list ustawionych jako **public**"
-            ],
-            [
-              "Pokazuje",
-              "Tylko atrybuty nie-Hidden, edycja tylko nie Read-Only",
-              "Available Publications + Unsubscribe from All"
-            ],
-            [
-              "Kod linku",
-              "%%profile_center_url%%",
-              "%%subscription_center_url%%"
-            ],
-            [
-              "Wg materiału",
-              "Link wymagany w commercial sends",
-              "Link zalecany"
-            ]
-          ],
-          "source": "profile-preference-centers.md"
-        },
-        {
-          "type": "explain",
-          "title": "Gdzie lądują zmiany?",
-          "body": "Zmiany z Profile Center zapisują się w **All Subscribers**. Zapisywanie ich w DE **nie jest wspierane**. Jeden zestaw wartości na Subscriber Key.",
-          "source": "profile-preference-centers.md"
-        },
-        {
-          "type": "warning",
-          "body": "⚠️ SFMC przy commercial send akceptuje kilka linków (profile, subscription albo unsub center). Na egzaminie trzymaj się materiału: Profile Center link = required.",
-          "source": "profile-preference-centers.md"
-        },
-        {
-          "type": "trap",
-          "body": "„Subskrybent zmienił dane w Profile Center, a DE ich nie pokazuje” → tak ma być: zmiany idą do **All Subscribers**.",
-          "source": "profile-preference-centers.md"
-        }
-      ],
-      "checks": [
-        "q-pc-01",
-        "q-pc-02",
-        "q-pc-03",
-        "q-pc-04"
-      ]
-    },
-    {
-      "id": "preference-center-considerations",
-      "section": "data-management",
-      "subtopic": "dm-pref-centers",
-      "title": "Centra preferencji: zasady i wypisy",
-      "icon": "🚪",
-      "source": "profile-preference-centers.md",
-      "cards": [
-        {
-          "type": "table",
-          "title": "Zasady użycia",
-          "headers": [
-            "Punkt",
+            "Funkcja",
             "Po ludzku"
           ],
           "rows": [
             [
-              "CloudPages",
-              "Własne (custom) profile / preference center z landing pages"
+              "From Address Management",
+              "W Setup: dodajesz i weryfikujesz adresy do wysyłek, widzisz listę zweryfikowanych"
             ],
             [
-              "BrandBuilder",
-              "W Setup: kolory centrów na podstawie logo. Responsywny UX = custom preference management"
+              "Reply Mail Management (RMM)",
+              "Automatycznie przetwarza odpowiedzi, a te wymagające człowieka przekazuje dalej"
             ],
             [
-              "CloudPagesURL()",
-              "Funkcja AMPscript: **bezpiecznie** przekazuje dane z maila na CloudPage"
+              "Prebuild Burst Sending",
+              "Bardzo szybka wysyłka: audience zamrożony, maile budowane przy ustawieniu harmonogramu. Flash sale, komunikat awaryjny"
             ],
             [
-              "Unsubscribe From All",
-              "Wypis z BU albo z całego konta, zależnie od **Unsubscribe Setting** BU"
-            ],
-            [
-              "One-Click Unsubscribe",
-              "%%unsub_center_url%%: wypis od razu z listy wysyłki"
+              "Subject & Preheader Validation",
+              "Ostrzega o testowych słowach w temacie i preheaderze"
             ]
           ],
-          "source": "profile-preference-centers.md"
+          "source": "channel-management.md"
         },
         {
           "type": "explain",
-          "title": "Automatyczne wypisy",
-          "body": "Subskrybent odpisuje „usuńcie mnie z listy”? Ustaw **Unsubscribe Manual Requests = Yes** na stronie **Reply Mail Management** (Email Studio albo Setup). RMM to jeden z 5 elementów SAP.",
-          "source": "profile-preference-centers.md"
+          "title": "Considerations",
+          "body": "- **Send Log**: send logging włączasz **przed** wysyłką, także A/B testem (Enable send logging to a data extension).\n- **Bounces**: subskrybent Bounced, który kliknie link → **Active**, bounce count = 0.\n- **Header i footer**: domyślne HTML i text w **Setup → Account Settings** (CAN-SPAM).",
+          "source": "channel-management.md"
         },
         {
-          "type": "mnemonic",
-          "body": "CloudPagesURL() szyfruje parametry linku, tak jak MicrositeURL(): Subscriber Key nie leci jawnie.",
-          "source": "profile-preference-centers.md"
+          "type": "trap",
+          "body": "Flash sale → **Prebuild Burst Sending**.\n\nTestowy temat poszedł do klientów → **Subject/Preheader Validation**.\n\nSend Log pusty po A/B teście → nie włączono **send logging** przed wysyłką.",
+          "source": "channel-management.md"
         }
       ],
       "checks": [
-        "q-pcc-01",
-        "q-pcc-02",
-        "q-pcc-03",
-        "q-pcc-04"
+        "q-ecfg-01",
+        "q-ecfg-02",
+        "q-ecfg-03",
+        "q-ecfg-04",
+        "q-ecfg-05"
       ]
     },
     {
-      "id": "file-transfer-safehouse",
-      "section": "data-management",
-      "subtopic": "dm-import",
-      "title": "File Transfer i Safehouse",
-      "icon": "📦",
-      "source": "fiszki-k2u.md",
+      "id": "ip-warming-email",
+      "section": "channel-management",
+      "subtopic": "cm-email",
+      "title": "IP Warming w praktyce",
+      "icon": "🔥",
+      "source": "channel-management.md",
       "cards": [
         {
-          "type": "explain",
-          "title": "File Transfer activity",
-          "body": "Aktywność w **Automation Studio**, która przenosi plik do **Safehouse** i go **odszyfrowuje** albo **rozpakowuje** przed importem.",
-          "source": "fiszki-k2u.md"
-        },
-        {
-          "type": "explain",
-          "title": "Safehouse",
-          "body": "Tymczasowe, bezpieczne miejsce na pliki odszyfrowane i rozpakowane. Pliki są usuwane po **21 dniach**.",
-          "source": "fiszki-k2u.md"
-        },
-        {
           "type": "steps",
-          "title": "Typowy import zaszyfrowanego pliku",
+          "title": "Jak rozgrzać nowy dedicated IP",
           "items": [
-            "Plik trafia na SFTP",
-            "File Transfer: odszyfrowanie/rozpakowanie → Safehouse",
-            "Import File: dane z Safehouse do DE"
+            "Każdy nowy dedicated IP trzeba rozgrzać – skrzynki (MBPs) nie ufają IP bez historii",
+            "Zacznij od małych wolumenów i zwiększaj stopniowo",
+            "Cel: **30 dni** dobrej historii wysyłek",
+            "Monitoruj **hard bounces** – na starcie mocno szkodzą reputacji"
           ],
-          "source": "fiszki-k2u.md"
+          "source": "channel-management.md"
+        },
+        {
+          "type": "explain",
+          "title": "Od czego zależy czas warmingu",
+          "body": "Od **wielkości listy**, **jakości listy** i **zaangażowania** (open rate, CTR).",
+          "source": "channel-management.md"
+        },
+        {
+          "type": "table",
+          "title": "Przerwy w wysyłkach",
+          "headers": [
+            "Przerwa",
+            "Co robisz"
+          ],
+          "rows": [
+            [
+              "Regularne wysyłki",
+              "IP w SAP współdzielony między kontami potrzebuje wystarczającego, regularnego wolumenu"
+            ],
+            [
+              "> 1 tydzień",
+              "Zmniejsz wolumen i odbuduj go"
+            ],
+            [
+              "≥ 3 tygodnie",
+              "**Warming od nowa**"
+            ]
+          ],
+          "source": "channel-management.md"
+        },
+        {
+          "type": "trap",
+          "body": "„Jaką historię budujesz przy migracji na nowy IP?” → **Desirable Sending History**.",
+          "source": "channel-management.md"
         }
       ],
       "checks": [
-        "q-k2u-03",
-        "q-k2u-10",
-        "q-ft-01"
+        "q-ipw-01",
+        "q-ipw-02",
+        "q-ipw-03",
+        "q-ipw-04"
+      ]
+    },
+    {
+      "id": "mc-advertising",
+      "section": "channel-management",
+      "subtopic": "cm-advertising",
+      "title": "Marketing Cloud Advertising i audiences",
+      "icon": "📣",
+      "source": "channel-management.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Czym jest",
+          "body": "**Marketing Cloud Advertising** = dawniej **Advertising Studio**. Reklamy do klientów i potencjalnych klientów na wielu platformach.\n\n**Advertising Audiences** targetuje na Facebook, Instagram, Google Ads, LinkedIn, X, Pinterest, Snapchat. Konta reklamowe dodajesz, reautoryzujesz i usuwasz w zakładce **Administration**.",
+          "source": "channel-management.md"
+        },
+        {
+          "type": "table",
+          "title": "3 typy audiences",
+          "headers": [
+            "Typ",
+            "Definicja",
+            "Przykład"
+          ],
+          "rows": [
+            [
+              "Suppression",
+              "Wykluczeni z kampanii",
+              "Niezadowoleni klienci, niedawny rzadki zakup (dom, auto)"
+            ],
+            [
+              "Targeted",
+              "Wybrani według cech albo zachowań",
+              "Niedawni kupujący, brak reakcji na ważny mail"
+            ],
+            [
+              "Lookalike",
+              "Nowi klienci podobni do seed audience",
+              "VIP, najwięksi wydający"
+            ]
+          ],
+          "source": "channel-management.md"
+        },
+        {
+          "type": "trap",
+          "body": "Lookalike w MC Advertising tylko dla **Facebooka**. Dla Google i X tworzysz je **bezpośrednio w tych platformach**.",
+          "source": "channel-management.md"
+        }
+      ],
+      "checks": [
+        "q-adv-01",
+        "q-adv-02",
+        "q-adv-03",
+        "q-adv-04",
+        "q-adv-05"
+      ]
+    },
+    {
+      "id": "advertising-journey-leads",
+      "section": "channel-management",
+      "subtopic": "cm-advertising",
+      "title": "Data matching, Journey Builder i Lead Capture",
+      "icon": "🎯",
+      "source": "channel-management.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Data Matching",
+          "body": "Każda platforma ma własne zasady dopasowania. Facebook i Instagram dopasowują po standardowych albo zaawansowanych punktach danych – **match rate rośnie** z liczbą pasujących atrybutów.",
+          "source": "channel-management.md"
+        },
+        {
+          "type": "explain",
+          "title": "Journey Builder i Lead Capture",
+          "body": "- Aktywność **Ad Audience** dodaje osoby do grupy reklamowej.\n- Aktywność **Ad Campaign** tworzy kampanię reklamową.\n- **Lead Capture**: formularz lead ads na Facebooku albo w Google importuje leady do **Marketing Cloud** albo do obiektu **Lead w Sales Cloud** w czasie rzeczywistym.",
+          "source": "channel-management.md"
+        },
+        {
+          "type": "scenario",
+          "title": "Nowi i obecni klienci",
+          "problem": "Reklamy na Facebooku, LinkedIn i X: pozyskać nowych i dotrzeć do obecnych klientów.",
+          "cause": "Potrzebny targetowany przekaz + rozszerzenie zasięgu.",
+          "solution": "**Advertising Audiences**: targeted audience + seed audience rozszerzana w lookalike.",
+          "source": "channel-management.md"
+        }
+      ],
+      "checks": [
+        "q-adj-01",
+        "q-adj-02",
+        "q-adj-03",
+        "q-adj-04"
+      ]
+    },
+    {
+      "id": "journey-builder-basics",
+      "section": "channel-management",
+      "subtopic": "cm-journey",
+      "title": "Journey Builder: splity, goals i contact data",
+      "icon": "🧭",
+      "source": "fiszki-k2u-channel-journey.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Random Split i Path Optimizer",
+          "body": "**Random Split** dzieli kontakty na losowe grupy (do 10 ścieżek) – idealne do testów A/B i multivariate.\n\n**Path Optimizer**: procent **Holdback** ustawisz tylko przy harmonogramie wejścia **Run Once**.",
+          "source": "fiszki-k2u-channel-journey.md"
+        },
+        {
+          "type": "explain",
+          "title": "Contact Data vs Journey Data",
+          "body": "**Contact Data** odzwierciedla **bieżący** stan danych klienta – wartości są sprawdzane w chwili oceny, a nie zapisane przy wejściu do journey.",
+          "source": "fiszki-k2u-channel-journey.md"
+        },
+        {
+          "type": "explain",
+          "title": "Goals",
+          "body": "Goal mierzy skuteczność journey. Przy opcji **Exit** kontakty są oceniane względem celu **na końcu każdej aktywności Wait**. Bez Exit Option ocena odbywa się co 24 godziny.",
+          "source": "fiszki-k2u-channel-journey.md"
+        },
+        {
+          "type": "trap",
+          "body": "„Która aktywność dzieli kontakty losowo?” → **Random Split**.\n\n„Holdback w Path Optimizer” → **Run Once**.",
+          "source": "fiszki-k2u-channel-journey.md"
+        }
+      ],
+      "checks": [
+        "q-jb-01",
+        "q-jb-02",
+        "q-jb-03",
+        "q-jb-04"
+      ]
+    },
+    {
+      "id": "standard-reports",
+      "section": "maintenance",
+      "subtopic": "mt-reports",
+      "title": "Raporty standardowe i Tracking Extract",
+      "icon": "📊",
+      "source": "fiszki-k2u-maintenance.md",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Raporty, które musisz znać",
+          "headers": [
+            "Raport",
+            "Co pokazuje"
+          ],
+          "rows": [
+            [
+              "Email Send Report",
+              "Łączna liczba wysłanych maili w organizacji w wybranym okresie"
+            ],
+            [
+              "Account Send Summary",
+              "Ogólne metryki wysyłek: liczba wysłanych, open rate, click rate…"
+            ]
+          ],
+          "source": "fiszki-k2u-maintenance.md"
+        },
+        {
+          "type": "explain",
+          "title": "Harmonogram raportów w Analytics Builder",
+          "body": "Powtarzanie: **None (run once), Hourly, Daily, Weekdays, Weekly, Monthly**.\n\nWyniki: mailem, na FTP albo do zapisanych raportów.",
+          "source": "fiszki-k2u-maintenance.md"
+        },
+        {
+          "type": "explain",
+          "title": "Tracking Extract",
+          "body": "Typ ekstraktu w **Automation Studio** do danych trackingowych: kliknięcia, bounce'y, otwarcia, ankiety – szczegółowo, w predefiniowanym formacie.",
+          "source": "fiszki-k2u-maintenance.md"
+        },
+        {
+          "type": "trap",
+          "body": "Szef chce co tydzień maila z liczbą wysyłek → raport w **Analytics Builder** z harmonogramem **Weekly**.\n\nSurowe dane bounce'ów hurtem → **Tracking Extract**.",
+          "source": "fiszki-k2u-maintenance.md"
+        }
+      ],
+      "checks": [
+        "q-rep-01",
+        "q-rep-02",
+        "q-rep-03",
+        "q-rep-04"
+      ]
+    },
+    {
+      "id": "trust-status",
+      "section": "maintenance",
+      "subtopic": "mt-monitoring",
+      "title": "Status instancji i dodatkowe produkty",
+      "icon": "🩺",
+      "source": "fiszki-k2u-maintenance.md",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Salesforce Trust",
+          "body": "Status instancji sprawdzasz na **status.salesforce.com**. W polu „Search Instance, Domain, Pod, or MID” wpisujesz **MID**.\n\nStatus instancji możesz też pobrać przez **REST API** do własnej strony.",
+          "source": "fiszki-k2u-maintenance.md"
+        },
+        {
+          "type": "table",
+          "title": "Zakładki na Trust",
+          "headers": [
+            "Zakładka",
+            "Co pokazuje"
+          ],
+          "rows": [
+            [
+              "Current Status",
+              "Stan bieżący"
+            ],
+            [
+              "History",
+              "Czy w ostatnich dniach były problemy"
+            ],
+            [
+              "Maintenance",
+              "Zaplanowane prace serwisowe"
+            ]
+          ],
+          "source": "fiszki-k2u-maintenance.md"
+        },
+        {
+          "type": "table",
+          "title": "Dodatkowe produkty",
+          "headers": [
+            "Produkt",
+            "Do czego"
+          ],
+          "rows": [
+            [
+              "Data Studio",
+              "Wymiana danych: audience discovery, data acquisition, data provisioning"
+            ],
+            [
+              "Marketing Cloud Personalization",
+              "Personalizacja 1:1 w czasie rzeczywistym na danych behawioralnych i ML (dawniej Interaction Studio)"
+            ]
+          ],
+          "source": "fiszki-k2u-maintenance.md"
+        }
+      ],
+      "checks": [
+        "q-trust-01",
+        "q-trust-02",
+        "q-trust-03",
+        "q-trust-04",
+        "q-trust-05"
       ]
     }
   ]

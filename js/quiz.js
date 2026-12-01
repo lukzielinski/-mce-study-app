@@ -9,6 +9,7 @@ export const MODES = {
   mistakes: { hearts: true,  feedback: true,  label: 'Moje błędy' },
   review:   { hearts: false, feedback: true,  label: 'Powtórki' },
   exam:     { hearts: false, feedback: false, label: 'Próbny egzamin' },
+  final:    { hearts: false, feedback: false, label: 'Final Exam' },
 };
 
 const TYPE_BADGE = {
@@ -85,7 +86,8 @@ export function runSession(root, cfg) {
   let checked = false;
   let finished = false;
   let timerId = null;
-  const deadline = cfg.mode === 'exam' ? startedAt + cfg.seconds * 1000 : null;
+  const examLike = !mode.feedback; // egzamin próbny i Final Exam: bez podpowiedzi
+  const deadline = examLike && cfg.seconds ? startedAt + cfg.seconds * 1000 : null;
 
   root.innerHTML = `
     <div class="session" data-mode="${cfg.mode}">
@@ -155,7 +157,7 @@ export function runSession(root, cfg) {
     const badge = q.type === 'multi' ? `Choose ${needed(q)}` : TYPE_BADGE[q.type];
     let html = `<div class="q-card slide-in">
       <div class="q-meta"><span class="badge badge-${q.type}">${esc(badge)}</span>
-        ${cfg.mode === 'exam' ? `<span class="q-count">${idx + 1} / ${qs.length}</span>` : ''}</div>
+        ${examLike ? `<span class="q-count">${idx + 1} / ${qs.length}</span>` : ''}</div>
       <h2 class="q-text">${inline(q.question)}</h2>`;
 
     if (q.type === 'match') {
@@ -333,13 +335,13 @@ export function runSession(root, cfg) {
     if (finished) return;
     stop();
     // egzamin: nieodpowiedziane = błędne; SRS zapisujemy dopiero teraz
-    if (cfg.mode === 'exam') {
+    if (examLike) {
       for (const a of answers) record(a.q.id, a.ok);
       for (let i = answers.length; i < qs.length; i++) answers.push({ q: qs[i], given: null, ok: false });
     }
     const correct = answers.filter((a) => a.ok).length;
-    const total = cfg.mode === 'exam' ? qs.length : answers.length;
-    const xp = correct * (cfg.mode === 'exam' ? XP_EXAM_CORRECT : XP_CORRECT);
+    const total = examLike ? qs.length : answers.length;
+    const xp = correct * (examLike ? XP_EXAM_CORRECT : XP_CORRECT);
     cfg.onFinish?.({
       mode: cfg.mode,
       answers,
@@ -375,7 +377,7 @@ export function renderSummary(root, r, opts) {
       </div>
       ${extraHTML}
       ${showReview && wrong.length ? `
-        <details class="review" ${r.mode === 'exam' ? 'open' : ''}>
+        <details class="review" ${r.mode === 'exam' || r.mode === 'final' ? 'open' : ''}>
           <summary>Przegląd błędnych odpowiedzi (${wrong.length})</summary>
           ${wrong.map((a) => `
             <div class="review-item">

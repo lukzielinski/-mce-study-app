@@ -13,6 +13,12 @@
     "secondsPerQuestion": 90,
     "_comment": "Ustawienia próbnego egzaminu w apce (nie oficjalny format egzaminu). Liczba pytań = min(questions, dostępne pytania)."
   },
+  "finalExam": {
+    "questions": 60,
+    "minutes": 105,
+    "passPercent": 67,
+    "_comment": "Final Exam z data/exam.json (123 pytania z PDF). Format jak na prawdziwym egzaminie: 60 pytań, 105 min, próg 67%. Pytania losowane według wag działów."
+  },
   "lessonPassPercent": 80,
   "quickQuizSize": 10
 }
