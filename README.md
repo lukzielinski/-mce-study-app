@@ -76,7 +76,7 @@ js/ui.js              helpery (mini-markdown, toast)
 data/sections.json    działy egzaminu i wagi + ustawienia egzaminu próbnego
 data/lessons.json     podtematy i lekcje (karty + pytania sprawdzające)
 data/questions.json   bank pytań
-data/exam.json        Final Exam: 123 pytania z notatki/MCE_Admin_All_Questions_1-123_with_answers.pdf
+data/exam.json        Final Exam: 135 pytań z notatki/MCE_Admin_All_Questions_1-123_with_answers.pdf + MCE_Admin_New_Questions_124-135.pdf
 notatki/              źródła treści (.md)
 tools/validate.py     walidator treści – uruchamiaj po każdej zmianie
 tools/docx2md.py      konwersja notatki .docx → .md
@@ -248,5 +248,5 @@ Kod wyjścia 1 oznacza błędy, które trzeba poprawić.
 - **Streak:** liczba kolejnych dni z co najmniej jedną ukończoną sesją.
 - **Leitner:** dobra odpowiedź przesuwa pytanie o pudełko w górę (wraca po 1 → 3 → 7 → 14 dniach), błąd cofa je do pudełka 1 (wraca od razu).
 - **Moje błędy:** pytania z ostatnią złą odpowiedzią. Dobra odpowiedź usuwa pytanie z listy.
-- **Final Exam (zakładka Egzamin):** format jak prawdziwy egzamin – 60 pytań losowanych z `data/exam.json` według wag działów, 105 min, próg 67% (ustawienia w `sections.json → finalExam`). Na końcu werdykt ZALICZONY / NIEZALICZONY, wynik per dział i omówienie błędów. Jest też maraton ze wszystkimi 123 pytaniami i poprawianie błędów z egzaminu. Pytania z PDF oznaczone „not fully confirmed” mają adnotację w wyjaśnieniu.
+- **Final Exam (zakładka Egzamin):** format jak prawdziwy egzamin – 60 pytań losowanych z `data/exam.json` według wag działów, 105 min, próg 67% (ustawienia w `sections.json → finalExam`). Na końcu werdykt ZALICZONY / NIEZALICZONY, wynik per dział i omówienie błędów. Jest też maraton ze wszystkimi 135 pytaniami i poprawianie błędów z egzaminu. Pytania z PDF oznaczone „not fully confirmed” mają adnotację w wyjaśnieniu.
 - **Próbny egzamin:** liczba pytań i czas w `sections.json → mockExam`. Pytania są losowane według wag działów, tylko z działów, które mają pytania. W trakcie nie ma podpowiedzi. Na końcu jest wynik %, rozbicie na działy i przegląd błędów.

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf",
+  "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf, MCE_Admin_New_Questions_124-135.pdf",
   "questions": [
     {
       "id": "fe-001",
@@ -3719,6 +3719,349 @@
       ],
       "explanation": "Każdy user Sales Cloud musi być zmapowany 1:1 na usera Marketing Cloud, a deep linking pozwala z Sales Cloud otwierać Marketing Cloud i budować maile.",
       "source": "MCE_Admin_All_Questions_1-123_with_answers.pdf"
+    },
+    {
+      "id": "fe-124",
+      "n": 124,
+      "section": "digital-marketing-proficiency",
+      "topic": "final-exam",
+      "question": "Northern Trail Outfitters wants to send a custom survey to customers about their experience after a recent purchase. Which feature should be used to create the survey form?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Interaction Studio"
+        },
+        {
+          "id": "B",
+          "text": "Smart Capture"
+        },
+        {
+          "id": "C",
+          "text": "Analytics Builder"
+        }
+      ],
+      "type": "single",
+      "correct": "B",
+      "shuffle": false,
+      "explanation": "Smart Capture buduje formularze na CloudPages i zapisuje odpowiedzi do data extension.",
+      "source": "MCE_Admin_New_Questions_124-135.pdf"
+    },
+    {
+      "id": "fe-125",
+      "n": 125,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "What does Marketing Cloud authenticate when a user logs in through the user interface?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Whether the user is logging in within defined business hours"
+        },
+        {
+          "id": "B",
+          "text": "Whether the user is assigned a role in the parent business unit"
+        },
+        {
+          "id": "C",
+          "text": "Whether the user is logging in from an allowlisted IP address"
+        }
+      ],
+      "type": "single",
+      "correct": "C",
+      "shuffle": false,
+      "explanation": "Przy włączonym IP allowlisting Marketing Cloud sprawdza przy logowaniu, czy adres IP użytkownika mieści się w dozwolonym zakresie.",
+      "source": "MCE_Admin_New_Questions_124-135.pdf"
+    },
+    {
+      "id": "fe-126",
+      "n": 126,
+      "section": "channel-management",
+      "topic": "final-exam",
+      "question": "What are entry source types for Journey Builder?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Data Extension, Audience Studio, API Event, Date-Based Event"
+        },
+        {
+          "id": "B",
+          "text": "Data Extension, CloudPages, Email List, API Event"
+        },
+        {
+          "id": "C",
+          "text": "Data Extension, Email List, API Event, Date-Based Event"
+        }
+      ],
+      "type": "single",
+      "correct": "A",
+      "shuffle": false,
+      "explanation": "Email lista nie jest entry source w Journey Builder; są nimi m.in. data extension, Audience Studio, API Event i Date-Based Event.",
+      "source": "MCE_Admin_New_Questions_124-135.pdf"
+    },
+    {
+      "id": "fe-127",
+      "n": 127,
+      "section": "channel-management",
+      "topic": "final-exam",
+      "question": "NTO is building a journey that randomly sends five different versions of a welcome email to new subscribers, followed by the same follow-up email two weeks later. To keep content maintainable, NTO wants five completely different emails rather than one email with dynamic content. Which activity lets them build the journey with the fewest activities?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Join Activity"
+        },
+        {
+          "id": "B",
+          "text": "Engagement Split"
+        },
+        {
+          "id": "C",
+          "text": "Path Optimizer Activity"
+        }
+      ],
+      "type": "single",
+      "correct": "C",
+      "shuffle": false,
+      "explanation": "Path Optimizer dzieli kontakty na maks. 10 ścieżek z różnymi mailami w jednej aktywności; Random Split + Join wymagałby więcej aktywności.",
+      "source": "MCE_Admin_New_Questions_124-135.pdf"
+    },
+    {
+      "id": "fe-128",
+      "n": 128,
+      "section": "channel-management",
+      "topic": "final-exam",
+      "question": "NTO wants subscribers in its Onboarding Journey to follow a unique path if they purchase within the first 10 days of registration. An hourly automation updates the entry source data extension with a field showing whether the subscriber made a purchase. What should be confirmed so Journey Builder routes subscribers using this updated data?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Contact Data is used for the Decision Split"
+        },
+        {
+          "id": "B",
+          "text": "Entry source attributes are available in Journey Settings"
+        },
+        {
+          "id": "C",
+          "text": "Journey Data is used for the Decision Split"
+        }
+      ],
+      "type": "single",
+      "correct": "A",
+      "shuffle": false,
+      "explanation": "Journey Data to snapshot z chwili wejścia i się nie aktualizuje; Contact Data czyta bieżące wartości, więc Decision Split zobaczy cogodzinną aktualizację.",
+      "source": "MCE_Admin_New_Questions_124-135.pdf"
+    },
+    {
+      "id": "fe-129",
+      "n": 129,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "NTO wants to target subscribers for a special promotion using both subscriber data (living within 10 miles of a store) and behavioral data (opened or engaged with an email in the last 30 days). What should be used to create the audience?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Data Filters"
+        },
+        {
+          "id": "B",
+          "text": "SQL Query"
+        },
+        {
+          "id": "C",
+          "text": "Measures"
+        }
+      ],
+      "type": "single",
+      "correct": "B",
+      "shuffle": false,
+      "explanation": "Połączenie atrybutów subskrybenta z zaangażowaniem z data views (_Open, _Click) wymaga SQL Query; data filtry nie czytają danych trackingowych.",
+      "source": "MCE_Admin_New_Questions_124-135.pdf"
+    },
+    {
+      "id": "fe-130",
+      "n": 130,
+      "section": "channel-management",
+      "topic": "final-exam",
+      "question": "An admin is configuring a journey with Path Optimizer and wants to hold back 60% of contacts until a winner is selected. What is required to configure the Holdback percentage?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The evaluation period must be 72 hours"
+        },
+        {
+          "id": "B",
+          "text": "No more than two paths"
+        },
+        {
+          "id": "C",
+          "text": "Run Once schedule type"
+        }
+      ],
+      "type": "single",
+      "correct": "C",
+      "shuffle": false,
+      "explanation": "Holdback w Path Optimizer jest dostępny tylko w journey z typem harmonogramu Run Once.",
+      "source": "MCE_Admin_New_Questions_124-135.pdf"
+    },
+    {
+      "id": "fe-131",
+      "n": 131,
+      "section": "setup",
+      "topic": "final-exam",
+      "question": "While setting up Marketing Cloud Connect, an admin opens the Marketing Cloud tab in Sales Cloud and gets the error: \"Insufficient User Permissions. You have not been designated as an integrated Marketing Cloud user.\" The admin sees that Marketing Cloud for AppExchange Admin is already selected in the user settings. What action should correct the issue?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Also apply the Marketing Cloud for AppExchange User option"
+        },
+        {
+          "id": "B",
+          "text": "Reset all passwords to force new tokens"
+        },
+        {
+          "id": "C",
+          "text": "Apply the appropriate user mappings in the CRM configuration"
+        },
+        {
+          "id": "D",
+          "text": "Apply the Administrator and Marketing Cloud Administrator permission sets to the user"
+        }
+      ],
+      "type": "single",
+      "correct": "A",
+      "shuffle": false,
+      "explanation": "Błąd „integrated user” znika dopiero po zaznaczeniu Marketing Cloud for AppExchange User; sam checkbox Admin nie wystarczy.",
+      "source": "MCE_Admin_New_Questions_124-135.pdf"
+    },
+    {
+      "id": "fe-132",
+      "n": 132,
+      "section": "data-management",
+      "topic": "final-exam",
+      "question": "A Marketing Cloud admin wants to create a suppression list of hard-bounced email addresses. Where can the details be found?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Run a Bounce Email report"
+        },
+        {
+          "id": "B",
+          "text": "Query the _Bounce data view"
+        },
+        {
+          "id": "C",
+          "text": "Query the Send Log"
+        },
+        {
+          "id": "D",
+          "text": "Run an Account Send Summary report"
+        }
+      ],
+      "type": "single",
+      "correct": "B",
+      "shuffle": false,
+      "explanation": "Data view _Bounce zawiera pojedyncze adresy z BounceCategory (Hard bounce), które query może zapisać do suppression data extension.",
+      "source": "MCE_Admin_New_Questions_124-135.pdf"
+    },
+    {
+      "id": "fe-133",
+      "n": 133,
+      "section": "channel-management",
+      "topic": "final-exam",
+      "question": "Northern Trail Outfitters has a mobile app. Which TWO products allow them to send push notifications to customers through the app? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Journey Builder"
+        },
+        {
+          "id": "B",
+          "text": "Contact Builder"
+        },
+        {
+          "id": "C",
+          "text": "MobileConnect"
+        },
+        {
+          "id": "D",
+          "text": "MobilePush"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "A",
+        "D"
+      ],
+      "shuffle": false,
+      "explanation": "MobilePush wysyła push z aplikacji, a Journey Builder może je wysyłać jako aktywność w journey; MobileConnect to SMS.",
+      "source": "MCE_Admin_New_Questions_124-135.pdf"
+    },
+    {
+      "id": "fe-134",
+      "n": 134,
+      "section": "channel-management",
+      "topic": "final-exam",
+      "question": "Which THREE options determine when a contact can enter a journey? (Choose 3)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Re-entry at any time"
+        },
+        {
+          "id": "B",
+          "text": "Re-entry by attribute"
+        },
+        {
+          "id": "C",
+          "text": "Re-entry by date"
+        },
+        {
+          "id": "D",
+          "text": "No re-entry"
+        },
+        {
+          "id": "E",
+          "text": "Re-entry only after exiting"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "A",
+        "D",
+        "E"
+      ],
+      "shuffle": false,
+      "explanation": "Journey Settings mają dokładnie trzy tryby wejścia: No re-entry, Re-entry anytime i Re-entry only after exiting.",
+      "source": "MCE_Admin_New_Questions_124-135.pdf"
+    },
+    {
+      "id": "fe-135",
+      "n": 135,
+      "section": "channel-management",
+      "topic": "final-exam",
+      "question": "NTO is building a journey that randomly sends different versions of a welcome email to new subscribers, followed by the same follow-up email two weeks later. NTO wants completely different emails rather than one email with dynamic content. Which activity lets them build the journey with the fewest activities?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Einstein STO"
+        },
+        {
+          "id": "B",
+          "text": "Engagement Split"
+        },
+        {
+          "id": "C",
+          "text": "Wait Until Date"
+        },
+        {
+          "id": "D",
+          "text": "Join"
+        }
+      ],
+      "type": "single",
+      "correct": "D",
+      "shuffle": false,
+      "explanation": "Join łączy rozdzielone ścieżki z powrotem w jedną, więc wspólny follow-up budujesz raz (jeśli w opcjach jest Path Optimizer, to też poprawna odpowiedź – patrz pyt. 127).",
+      "source": "MCE_Admin_New_Questions_124-135.pdf"
     }
   ]
 }

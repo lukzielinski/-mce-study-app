@@ -586,7 +586,7 @@ function renderFinal() {
 
   html += `<section class="mode-card"><h2>Pula pytań</h2>
       <ul class="plan">${plan.alloc.map((x) => `<li><span>${esc(x.s.name)}</span><span>${x.take} z ${D.examBySection[x.s.id].length} · waga ${x.s.weight}%</span></li>`).join('')}</ul>
-      <p class="muted-text">Źródło: ${esc(D.exam[0].source)}. Pytania, które PDF oznacza jako „not fully confirmed”, mają adnotację w wyjaśnieniu.</p>
+      <p class="muted-text">Źródła: ${[...new Set(D.exam.map((q) => q.source))].map(esc).join(", ")}. Pytania, które PDF oznacza jako „not fully confirmed”, mają adnotację w wyjaśnieniu.</p>
     </section>`;
 
   view.innerHTML = html;
