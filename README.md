@@ -3,7 +3,7 @@
 Apka do nauki do egzaminów Salesforce. Na starcie wybierasz egzamin:
 
 1. **MCE Admin** – Salesforce Certified Marketing Cloud Engagement Administrator
-2. **Slack Admin** – Salesforce Certified Slack Administrator (31 lekcji, 124 pytania, Final Exam z 30 pytań; treść z PDF-ów w `notatki/slack-admin/`)
+2. **Slack Admin** – Salesforce Certified Slack Administrator (31 lekcji, 154 pytania w banku, w tym 30 z egzaminu próbnego z Lekcji 7; Final Exam z puli 139 pytań; treść z PDF-ów w `notatki/slack-admin/`)
 
 Wybór jest zapamiętany. Zmieniasz go przyciskiem z nazwą egzaminu na górze ekranu (albo w Profilu). Każdy egzamin ma osobny postęp.
 Czysty HTML + CSS + vanilla JS (ES modules), bez frameworków i bez budowania.
@@ -83,7 +83,7 @@ data/<egzamin>/       treść jednego egzaminu (mce-admin, slack-admin):
   sections.json       działy egzaminu i wagi + ustawienia egzaminu próbnego i Final Exam
   lessons.json        podtematy i lekcje (karty + pytania sprawdzające)
   questions.json      bank pytań
-  exam.json           Final Exam (MCE: 135 pytań z PDF-ów w notatki/mce-admin/; Slack: 30 pytań z Lekcji 7)
+  exam.json           Final Exam (MCE: 135 pytań z PDF-ów w notatki/mce-admin/; Slack: 139 pytań z Slack-Admin-139-pytan-DRUK-A4-z-odpowiedziami.pdf)
 notatki/mce-admin/    źródła treści MCE Admin (.docx, .pdf, .md)
 notatki/slack-admin/  źródła treści Slack Admin
 tools/validate.py     walidator treści – uruchamiaj po każdej zmianie
@@ -258,5 +258,5 @@ Kod wyjścia 1 oznacza błędy, które trzeba poprawić.
 - **Streak:** liczba kolejnych dni z co najmniej jedną ukończoną sesją.
 - **Leitner:** dobra odpowiedź przesuwa pytanie o pudełko w górę (wraca po 1 → 3 → 7 → 14 dniach), błąd cofa je do pudełka 1 (wraca od razu).
 - **Moje błędy:** pytania z ostatnią złą odpowiedzią. Dobra odpowiedź usuwa pytanie z listy.
-- **Final Exam (zakładka Egzamin):** format jak prawdziwy egzamin. MCE: 60 pytań losowanych z `data/mce-admin/exam.json` według wag działów, 105 min, próg 67%. Slack: format 60 pytań / 105 min / próg 65% (wg notatek), a przy puli 30 pytań czas liczony proporcjonalnie (ustawienia w `sections.json → finalExam`). Na końcu werdykt ZALICZONY / NIEZALICZONY, wynik per dział i omówienie błędów. Jest też maraton ze wszystkimi 135 pytaniami i poprawianie błędów z egzaminu. Pytania z PDF oznaczone „not fully confirmed” mają adnotację w wyjaśnieniu.
+- **Final Exam (zakładka Egzamin):** format jak prawdziwy egzamin. MCE: 60 pytań losowanych z `data/mce-admin/exam.json` według wag działów, 105 min, próg 67%. Slack: 60 pytań losowanych z `data/slack-admin/exam.json` (139 pytań) według wag działów, 105 min, próg 65% (wg notatek; ustawienia w `sections.json → finalExam`). Na końcu werdykt ZALICZONY / NIEZALICZONY, wynik per dział i omówienie błędów. Jest też maraton ze wszystkimi pytaniami z puli i poprawianie błędów z egzaminu. Pytania z PDF oznaczone „not fully confirmed” mają adnotację w wyjaśnieniu.
 - **Próbny egzamin:** liczba pytań i czas w `sections.json → mockExam`. Pytania są losowane według wag działów, tylko z działów, które mają pytania. W trakcie nie ma podpowiedzi. Na końcu jest wynik %, rozbicie na działy i przegląd błędów.

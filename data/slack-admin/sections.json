@@ -49,7 +49,7 @@
     "questions": 60,
     "minutes": 105,
     "passPercent": 65,
-    "_comment": "Format egzaminu wg notatek (Lekcja 7): 60 pytań, 105 min, próg 65%. Pula w data/slack-admin/exam.json: 30 pytań egzaminu próbnego z Lekcji 7."
+    "_comment": "Format egzaminu wg notatek (Lekcja 7): 60 pytań, 105 min, próg 65%. Pula w data/slack-admin/exam.json: 139 pytań z Slack-Admin-139-pytan-DRUK-A4-z-odpowiedziami.pdf (losowane 60 wg wag działów). Pytania egzaminu próbnego z Lekcji 7 są w banku pytań (q-l7-*)."
   },
   "lessonPassPercent": 80,
   "quickQuizSize": 10
