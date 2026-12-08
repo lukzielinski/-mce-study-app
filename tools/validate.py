@@ -1,6 +1,9 @@
-"""Walidator treści apki: data/sections.json, data/lessons.json, data/questions.json, data/exam.json.
+"""Walidator treści apki. Sprawdza każdy egzamin z data/exams.json:
+data/<egzamin>/sections.json, lessons.json, questions.json, exam.json.
+Pole "source" musi wskazywać plik w notatki/<egzamin>/.
 
-Użycie:  python tools/validate.py
+Użycie:  python tools/validate.py              (wszystkie egzaminy)
+         python tools/validate.py slack-admin  (jeden egzamin)
 Kod wyjścia 0 = OK, 1 = są błędy.
 """
 import json
@@ -10,8 +13,11 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data"
-NOTES = ROOT / "notatki"
+DATA_ROOT = ROOT / "data"
+NOTES_ROOT = ROOT / "notatki"
+DATA = DATA_ROOT  # ustawiane per egzamin w main()
+NOTES = NOTES_ROOT
+PREFIX = ""
 
 QTYPES = {"single", "multi", "truefalse", "match", "scenario"}
 CARD_FIELDS = {
@@ -29,7 +35,7 @@ warnings: list[str] = []
 
 
 def err(msg):
-    errors.append(msg)
+    errors.append(PREFIX + msg)
 
 
 def load(name):
@@ -37,7 +43,7 @@ def load(name):
         with open(DATA / name, encoding="utf-8") as f:
             return json.load(f)
     except Exception as e:  # noqa: BLE001
-        err(f"{name}: nie da się wczytać JSON: {e}")
+        err(f"{DATA.name}/{name}: nie da się wczytać JSON: {e}")
         return None
 
 
@@ -46,7 +52,7 @@ def check_source(where, obj):
     if not src or not isinstance(src, str):
         err(f"{where}: brak pola 'source'")
     elif not (NOTES / src).is_file():
-        err(f"{where}: source '{src}' nie istnieje w notatki/")
+        err(f"{where}: source '{src}' nie istnieje w notatki/{NOTES.name}/")
 
 
 def nonempty_str(v):
@@ -85,7 +91,7 @@ def check_question(q, section_ids, topic_ids):
     if q.get("section") not in section_ids:
         err(f"{where}: nieznany section '{q.get('section')}'")
     if q.get("topic") not in topic_ids and q.get("topic") != "final-exam":
-        warnings.append(f"{where}: topic '{q.get('topic')}' nie odpowiada żadnej lekcji (będzie dostępny tylko w quizie)")
+        warnings.append(PREFIX + f"{where}: topic '{q.get('topic')}' nie odpowiada żadnej lekcji (będzie dostępny tylko w quizie)")
     blob = json.dumps({k: q.get(k) for k in ("question", "options", "correct")}, ensure_ascii=False)
     if "⚠️" in blob or "⚠" in blob:
         err(f"{where}: treść oznaczona ⚠️ nie może być pytaniem z jednoznaczną odpowiedzią")
@@ -132,7 +138,7 @@ def check_question(q, section_ids, topic_ids):
         if len(lids) != len(rids):
             err(f"{where}: left i right muszą mieć tyle samo elementów")
         if len(lids) > 6:
-            warnings.append(f"{where}: ponad 6 par – na telefonie będzie ciasno")
+            warnings.append(PREFIX + f"{where}: ponad 6 par – na telefonie będzie ciasno")
         if not isinstance(corr, dict):
             err(f"{where}: match 'correct' musi być obiektem left_id -> right_id")
             return
@@ -143,11 +149,36 @@ def check_question(q, section_ids, topic_ids):
 
 
 def main():
+    global DATA, NOTES, PREFIX
+    with open(DATA_ROOT / "exams.json", encoding="utf-8") as f:
+        exams = json.load(f).get("exams", [])
+    ids = [x.get("id") for x in exams]
+    if len(set(ids)) != len(ids):
+        err("exams.json: zduplikowane id egzaminów")
+    keys = [x.get("storageKey") for x in exams]
+    if len(set(keys)) != len(keys) or not all(keys):
+        err("exams.json: każdy egzamin musi mieć unikalny storageKey")
+    only = sys.argv[1:] or ids
+    for exam_id in only:
+        if exam_id not in ids:
+            err(f"nieznany egzamin '{exam_id}' (są: {ids})")
+            continue
+        DATA = DATA_ROOT / exam_id
+        NOTES = NOTES_ROOT / exam_id
+        PREFIX = f"[{exam_id}] "
+        print(f"=== {exam_id} ===")
+        if not NOTES.is_dir():
+            err(f"brak folderu notatki/{exam_id}/")
+        validate_exam()
+    PREFIX = ""
+    report()
+
+
+def validate_exam():
     sections = load("sections.json")
     lessons = load("lessons.json")
     questions = load("questions.json")
-    if errors:
-        report()
+    if sections is None or lessons is None or questions is None:
         return
 
     sec_list = sections.get("sections", [])
@@ -237,7 +268,6 @@ def main():
     print("Typy pytań:", dict(types))
     per_sec = Counter(q.get("section") for q in qlist)
     print("Pytania per dział:", dict(per_sec))
-    report()
 
 
 def report():

@@ -1,6 +1,6 @@
 """Konwersja notatki .docx -> .md (nagłówki, listy, tabele).
 
-Użycie:  python tools/docx2md.py "notatki/plik.docx" notatki/plik.md
+Użycie:  python tools/docx2md.py "notatki/mce-admin/plik.docx" notatki/mce-admin/plik.md
 """
 import html
 import re

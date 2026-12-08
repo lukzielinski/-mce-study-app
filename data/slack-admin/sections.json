@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "exam": "Salesforce Certified Slack Administrator",
+  "_comment_sections": "Działy i wagi wg opisu odświeżonego Exam Guide (Spring '26) z serwisów z testami praktycznymi – do potwierdzenia w oficjalnym Exam Guide na Trailhead.",
+  "sections": [
+    { "id": "fundamentals", "name": "Fundamentals", "weight": 18, "icon": "📗" },
+    { "id": "workspace-org-management", "name": "Workspace and Org Management", "weight": 17, "icon": "🏢" },
+    { "id": "user-lifecycle-management", "name": "User Lifecycle Management", "weight": 13, "icon": "👥" },
+    { "id": "app-ai-automations", "name": "App and AI Administration and Automations", "weight": 20, "icon": "🤖" },
+    { "id": "governance-security-compliance", "name": "Governance, Security and Compliance", "weight": 22, "icon": "🛡️" },
+    { "id": "enabling-slack-success", "name": "Enabling Slack Success", "weight": 10, "icon": "🚀" }
+  ],
+  "mockExam": {
+    "questions": 30,
+    "secondsPerQuestion": 90,
+    "_comment": "Ustawienia próbnego egzaminu w apce (nie oficjalny format egzaminu). Liczba pytań = min(questions, dostępne pytania)."
+  },
+  "finalExam": {
+    "questions": 60,
+    "minutes": 90,
+    "passPercent": 65,
+    "_comment": "Format do potwierdzenia w oficjalnym Exam Guide (źródła podają 60 pytań, 90 min, próg 65%). Pytania z data/slack-admin/exam.json."
+  },
+  "lessonPassPercent": 80,
+  "quickQuizSize": 10
+}

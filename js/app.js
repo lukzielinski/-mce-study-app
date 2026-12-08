@@ -5,7 +5,9 @@ import { hearts, addXP, touchStreak, currentStreak, addHistory, dayKey, XP_LESSO
 import { runSession, renderSummary } from './quiz.js';
 import { esc, inline, md, shuffle, toast, formatMinutes } from './ui.js';
 
-const D = {}; // dane z JSON + indeksy
+const D = {}; // dane z JSON + indeksy (aktywnego egzaminu)
+let EXAMS = []; // data/exams.json
+let activeExam = null;
 const view = document.getElementById('view');
 const overlay = document.getElementById('overlay');
 const nav = document.getElementById('tabbar');
@@ -24,32 +26,64 @@ async function loadJSON(path) {
   return res.json();
 }
 
+function loadError(e) {
+  console.error(e);
+  document.body.classList.add('picker-open');
+  view.innerHTML = `<div class="empty"><div class="empty-emoji">⚠️</div>
+    <h2>Nie udało się wczytać treści</h2>
+    <p>${esc(e.message)}</p>
+    <p>Apka musi być uruchomiona przez serwer HTTP (w folderze projektu: <code>python serve.py</code>), a nie otwarta jako plik.</p>
+    ${EXAMS.length ? '<button class="btn btn-ghost btn-block" data-switch>Wybierz egzamin</button>' : ''}</div>`;
+}
+
 async function init() {
-  store.load();
   try {
-    const [sections, lessons, questions, exam] = await Promise.all([
-      loadJSON('data/sections.json'),
-      loadJSON('data/lessons.json'),
-      loadJSON('data/questions.json'),
-      loadJSON('data/exam.json'),
-    ]);
-    buildIndex(sections, lessons, questions, exam);
+    EXAMS = (await loadJSON('data/exams.json')).exams || [];
   } catch (e) {
-    console.error(e);
-    view.innerHTML = `<div class="empty"><div class="empty-emoji">⚠️</div>
-      <h2>Nie udało się wczytać treści</h2>
-      <p>${esc(e.message)}</p>
-      <p>Apka musi być uruchomiona przez serwer HTTP (np. <code>python -m http.server 8000 --bind 0.0.0.0</code>), a nie otwarta jako plik.</p></div>`;
+    loadError(e);
     return;
   }
   nav.addEventListener('click', (e) => {
     const b = e.target.closest('[data-tab]');
     if (b) location.hash = `#/${b.dataset.tab}`;
   });
+  view.addEventListener('click', (e) => {
+    if (e.target.closest('[data-switch]')) location.hash = '#/start';
+  });
   window.addEventListener('hashchange', route);
   window.addEventListener('popstate', () => { if (!overlay.hidden && !history.state?.overlay) closeOverlay(true); });
-  setInterval(() => { if (overlay.hidden) refreshStatus(); }, 30000);
+  setInterval(() => { if (overlay.hidden && activeExam) refreshStatus(); }, 30000);
+
+  const saved = EXAMS.find((x) => x.id === store.getExamChoice());
+  if (saved && !location.hash.startsWith('#/start')) {
+    if (!(await loadExam(saved))) return;
+  }
   route();
+}
+
+// Wczytuje treść egzaminu z data/<id>/ i przełącza postęp na jego klucz w localStorage.
+async function loadExam(exam) {
+  view.innerHTML = '<div class="empty"><div class="empty-emoji">⏳</div><p>Wczytywanie…</p></div>';
+  try {
+    const dir = `data/${exam.id}`;
+    const [sections, lessons, questions, final] = await Promise.all([
+      loadJSON(`${dir}/sections.json`),
+      loadJSON(`${dir}/lessons.json`),
+      loadJSON(`${dir}/questions.json`),
+      loadJSON(`${dir}/exam.json`),
+    ]);
+    buildIndex(sections, lessons, questions, final);
+  } catch (e) {
+    activeExam = null;
+    loadError(e);
+    return false;
+  }
+  activeExam = exam;
+  store.useKey(exam.storageKey);
+  store.setExamChoice(exam.id);
+  quickScope = null;
+  document.title = `${exam.name} – nauka`;
+  return true;
 }
 
 function buildIndex(sections, lessons, questions, exam) {
@@ -60,7 +94,7 @@ function buildIndex(sections, lessons, questions, exam) {
   D.lessons = lessons.lessons || [];
   D.lessonById = Object.fromEntries(D.lessons.map((l) => [l.id, l]));
   D.questions = questions.questions || [];
-  // Final Exam: osobna pula (data/exam.json). Pytania trafiają do SRS i „Moich błędów”,
+  // Final Exam: osobna pula (data/<egzamin>/exam.json). Pytania trafiają do SRS i „Moich błędów”,
   // ale nie do quizów działowych ani próbnego egzaminu.
   D.exam = exam.questions || [];
   D.examBySection = groupBy(D.exam, 'section');
@@ -81,6 +115,11 @@ function groupBy(arr, key) {
 
 function route() {
   const tab = (location.hash.replace(/^#\/?/, '') || 'lessons').split('/')[0];
+  if (tab === 'start' || !activeExam) {
+    renderPicker();
+    return;
+  }
+  document.body.classList.remove('picker-open');
   currentTab = Object.prototype.hasOwnProperty.call(RENDER, tab) ? tab : 'lessons';
   nav.querySelectorAll('[data-tab]').forEach((b) => b.classList.toggle('active', b.dataset.tab === currentTab));
   RENDER[currentTab]();
@@ -88,6 +127,7 @@ function route() {
 }
 
 function rerender() {
+  if (!activeExam || location.hash.startsWith('#/start')) return renderPicker();
   RENDER[currentTab]();
 }
 
@@ -125,6 +165,7 @@ function statusBar() {
   const st = currentStreak();
   const h = hearts();
   return `<div class="statusbar">
+    <button class="pill exam-pill" data-switch title="Zmień egzamin">${activeExam.icon} ${esc(activeExam.name)} <small>⇄</small></button>
     <span class="pill streak ${st.today ? 'on' : ''}" title="Streak">🔥 ${st.count}</span>
     <span class="pill xp" title="XP">⭐ ${s.xp}</span>
     <span class="pill hearts" title="Serduszka">❤️ ${h.count}${h.nextIn ? `<small> +1 za ${formatMinutes(h.nextIn)}</small>` : ''}</span>
@@ -169,6 +210,51 @@ function streakNote(streakUp) {
   return streakUp ? `<div class="streak-up">🔥 Streak: ${currentStreak().count} ${currentStreak().count === 1 ? 'dzień' : 'dni'}!</div>` : '';
 }
 
+// ---------- WYBÓR EGZAMINU ----------
+
+function savedProgress(key) {
+  try {
+    const raw = localStorage.getItem(key);
+    const s = raw ? JSON.parse(raw) : null;
+    if (!s) return null;
+    return {
+      xp: s.xp || 0,
+      lessons: Object.values(s.lessons || {}).filter((x) => x?.done).length,
+      seen: Object.keys(s.srs || {}).length,
+    };
+  } catch (e) {
+    return null;
+  }
+}
+
+function renderPicker() {
+  document.body.classList.add('picker-open');
+  const cur = activeExam?.id || store.getExamChoice();
+  let html = `<div class="picker">
+    <div class="picker-hero"><div class="summary-emoji">🎓</div>
+      <h1 class="page-title">Wybierz egzamin</h1>
+      <p class="muted-text">Każdy egzamin ma osobne lekcje, quizy, powtórki i postęp. Wybór zostaje zapamiętany, a zmienisz go przyciskiem na górze ekranu.</p></div>`;
+  EXAMS.forEach((x, i) => {
+    const p = savedProgress(x.storageKey);
+    html += `<button class="tile exam-tile ${x.id === cur ? 'current' : 'muted'}" data-exam="${esc(x.id)}">
+      <span class="tile-emoji">${x.icon || '📘'}</span>
+      <span class="tile-main"><span class="tile-title">${i + 1}. ${esc(x.name)}</span>
+      <span class="tile-sub">${esc(x.full)}</span>
+      <span class="tile-sub">${p && (p.xp || p.seen) ? `⭐ ${p.xp} XP · 📘 zaliczone lekcje: ${p.lessons} · poznane pytania: ${p.seen}` : 'Jeszcze nie zaczęte'}</span></span>
+      <span class="chev">›</span>
+    </button>`;
+  });
+  html += '</div>';
+  view.innerHTML = html;
+  view.scrollTop = 0;
+  view.querySelectorAll('[data-exam]').forEach((b) => b.addEventListener('click', async () => {
+    const exam = EXAMS.find((x) => x.id === b.dataset.exam);
+    if (exam.id !== activeExam?.id && !(await loadExam(exam))) return;
+    if (location.hash === '#/lessons') route();
+    else location.hash = '#/lessons';
+  }));
+}
+
 // ---------- LEKCJE ----------
 
 function renderLessons() {
@@ -183,6 +269,9 @@ function renderLessons() {
       <span class="chev">›</span>
     </button>`;
 
+  if (!D.lessons.length) {
+    html += `<p class="muted-text">Lekcje pojawią się po dodaniu notatek do <code>notatki/${esc(activeExam.id)}</code>. Poniżej działy egzaminu i ich wagi.</p>`;
+  }
   for (const sec of D.sections) {
     const lessons = D.lessonsBySection[sec.id] || [];
     if (!lessons.length) {
@@ -421,7 +510,7 @@ function renderQuiz() {
   let html = statusBar() + '<h1 class="page-title">Quiz</h1>';
 
   if (!scopes.length) {
-    view.innerHTML = html + '<div class="empty"><div class="empty-emoji">📭</div><p>Brak pytań w data/questions.json.</p></div>';
+    view.innerHTML = html + `<div class="empty"><div class="empty-emoji">📭</div><p>Brak pytań w data/${esc(activeExam.id)}/questions.json. Pojawią się, gdy dodasz notatki i treść.</p></div>`;
     return;
   }
 
@@ -540,7 +629,7 @@ function renderFinal() {
   const cfg = finalCfg();
   let html = statusBar() + '<h1 class="page-title">Final Exam</h1>';
   if (!D.exam.length) {
-    view.innerHTML = html + '<div class="empty"><div class="empty-emoji">📭</div><p>Brak pytań w data/exam.json.</p></div>';
+    view.innerHTML = html + `<div class="empty"><div class="empty-emoji">📭</div><p>Brak pytań w data/${esc(activeExam.id)}/exam.json. Pojawią się, gdy dodasz pulę egzaminacyjną.</p></div>`;
     return;
   }
   const plan = allocate(D.examBySection, cfg.questions);
@@ -695,11 +784,12 @@ function renderProfile() {
       ${store.isPersistent() ? '' : '<p class="warn-text">⚠️ Przeglądarka blokuje zapis (np. tryb prywatny). Postęp zniknie po zamknięciu karty – użyj eksportu.</p>'}
       <button class="btn btn-ghost btn-block" data-act="export">⬇️ Eksportuj postęp do pliku</button>
       <label class="btn btn-ghost btn-block file-btn">⬆️ Importuj postęp z pliku<input type="file" accept="application/json,.json" data-act="import" hidden></label>
-      <button class="btn btn-danger-ghost btn-block" data-act="reset">🗑️ Resetuj postęp</button>
+      <button class="btn btn-danger-ghost btn-block" data-act="reset">🗑️ Resetuj postęp (${esc(activeExam.name)})</button>
+      <button class="btn btn-ghost btn-block" data-switch>⇄ Zmień egzamin</button>
     </section>
     <section class="mode-card about"><h2>O apce</h2>
       <p>${esc(D.config.exam)}</p>
-      <p class="muted-text">${D.lessons.length} lekcji · ${D.questions.length} pytań · źródła: ${[...new Set([...D.lessons, ...D.questions].map((x) => x.source))].map(esc).join(', ')}</p>
+      <p class="muted-text">${D.lessons.length} lekcji · ${D.questions.length} pytań · ${D.exam.length} pytań egzaminacyjnych${D.lessons.length || D.questions.length ? ' · źródła (notatki/' + esc(activeExam.id) + '):' : ''} ${[...new Set([...D.lessons, ...D.questions].map((x) => x.source))].map(esc).join(', ')}</p>
       <p class="muted-text">Na iPhonie: Safari → Udostępnij → „Do ekranu początkowego”. Na Androidzie: Chrome → ⋮ → „Dodaj do ekranu głównego”.</p>
     </section>`;
   view.innerHTML = html;
@@ -708,7 +798,7 @@ function renderProfile() {
     const blob = new Blob([store.exportJSON()], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `mce-study-postep-${dayKey()}.json`;
+    a.download = `${activeExam.id}-postep-${dayKey()}.json`;
     document.body.appendChild(a);
     a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
@@ -726,7 +816,7 @@ function renderProfile() {
     }
   });
   view.querySelector('[data-act="reset"]').addEventListener('click', () => {
-    if (confirm('Na pewno usunąć cały postęp (XP, streak, lekcje, powtórki)?') && confirm('To nieodwracalne. Kontynuować?')) {
+    if (confirm(`Na pewno usunąć cały postęp ${activeExam.name} (XP, streak, lekcje, powtórki)?`) && confirm('To nieodwracalne. Kontynuować?')) {
       store.reset();
       toast('Postęp wyczyszczony');
       renderProfile();

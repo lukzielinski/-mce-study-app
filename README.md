@@ -1,6 +1,11 @@
-# MCE Admin – nauka w stylu Duolingo
+# Salesforce Cert – nauka w stylu Duolingo
 
-Apka do nauki do egzaminu **Salesforce Certified Marketing Cloud Engagement Administrator**.
+Apka do nauki do egzaminów Salesforce. Na starcie wybierasz egzamin:
+
+1. **MCE Admin** – Salesforce Certified Marketing Cloud Engagement Administrator
+2. **Slack Admin** – Salesforce Certified Slack Administrator (na razie szkielet: działy i wagi, treść po dodaniu notatek)
+
+Wybór jest zapamiętany. Zmieniasz go przyciskiem z nazwą egzaminu na górze ekranu (albo w Profilu). Każdy egzamin ma osobny postęp.
 Czysty HTML + CSS + vanilla JS (ES modules), bez frameworków i bez budowania.
 
 ## Uruchomienie
@@ -38,7 +43,7 @@ Lepiej ustawić domową sieć Wi-Fi jako **prywatną**: Ustawienia → Sieć i I
 - **iPhone (Safari):** Udostępnij → „Do ekranu początkowego”.
 - **Android (Chrome):** ⋮ → „Dodaj do ekranu głównego”.
 
-Postęp jest w `localStorage` przeglądarki telefonu, pod kluczem `mce-study:v1`. Jest związany z adresem: jeśli IP komputera się zmieni, przeglądarka potraktuje apkę jak inną stronę. Przed zmianą sieci lub IP zrób eksport w Profil → „Eksportuj postęp”, a potem import.
+Postęp jest w `localStorage` przeglądarki telefonu, osobno dla każdego egzaminu: MCE Admin pod kluczem `mce-study:v1` (jak dotąd), Slack Admin pod `slack-study:v1`. Ostatnio wybrany egzamin jest pod `cert-study:exam`. Eksport i import działają dla aktualnie wybranego egzaminu. Jest związany z adresem: jeśli IP komputera się zmieni, przeglądarka potraktuje apkę jak inną stronę. Przed zmianą sieci lub IP zrób eksport w Profil → „Eksportuj postęp”, a potem import.
 
 ## Online (GitHub Pages)
 
@@ -73,29 +78,34 @@ js/srs.js             Leitner – 5 pudełek (0 / 1 / 3 / 7 / 14 dni)
 js/game.js            XP, serduszka (5, +1 co 30 min), streak
 js/storage.js         localStorage (try/catch), eksport/import/reset
 js/ui.js              helpery (mini-markdown, toast)
-data/sections.json    działy egzaminu i wagi + ustawienia egzaminu próbnego
-data/lessons.json     podtematy i lekcje (karty + pytania sprawdzające)
-data/questions.json   bank pytań
-data/exam.json        Final Exam: 135 pytań z notatki/MCE_Admin_All_Questions_1-123_with_answers.pdf + MCE_Admin_New_Questions_124-135.pdf
-notatki/              źródła treści (.md)
+data/exams.json       lista egzaminów na ekranie wyboru (id, nazwa, ikona, klucz postępu)
+data/<egzamin>/       treść jednego egzaminu (mce-admin, slack-admin):
+  sections.json       działy egzaminu i wagi + ustawienia egzaminu próbnego i Final Exam
+  lessons.json        podtematy i lekcje (karty + pytania sprawdzające)
+  questions.json      bank pytań
+  exam.json           Final Exam (MCE: 135 pytań z PDF-ów w notatki/mce-admin/)
+notatki/mce-admin/    źródła treści MCE Admin (.docx, .pdf, .md)
+notatki/slack-admin/  źródła treści Slack Admin
 tools/validate.py     walidator treści – uruchamiaj po każdej zmianie
 tools/docx2md.py      konwersja notatki .docx → .md
 serve.py              serwer deweloperski
 ```
 
-Treść jest **wyłącznie w JSON-ach**. Każdy element ma pole `"source"` z nazwą pliku z `notatki/`.
+Treść jest **wyłącznie w JSON-ach**. Każdy element ma pole `"source"` z nazwą pliku z `notatki/<egzamin>/` (np. `"setup-bu-users-roles.md"` dla MCE oznacza `notatki/mce-admin/setup-bu-users-roles.md`).
+
+Poniższe instrukcje używają ścieżek MCE Admin. Dla Slack Admin zamień `mce-admin` na `slack-admin`. Działy Slacka (`data/slack-admin/sections.json`): `fundamentals`, `workspace-org-management`, `user-lifecycle-management`, `app-ai-automations`, `governance-security-compliance`, `enabling-slack-success`.
 
 ## Jak dodać nową notatkę
 
-1. Wrzuć plik do `notatki/`, np. `notatki/business-units.md`. Notatkę w Wordzie najpierw przekonwertuj:
+1. Wrzuć plik do `notatki/mce-admin/`, np. `notatki/mce-admin/business-units.md`. Notatkę w Wordzie najpierw przekonwertuj:
    ```powershell
-   python tools/docx2md.py "notatki/Moja notatka.docx" notatki/moja-notatka.md
+   python tools/docx2md.py "notatki/mce-admin/Moja notatka.docx" notatki/mce-admin/moja-notatka.md
    ```
-2. W `data/lessons.json` dodaj podtemat, jeśli jest nowy:
+2. W `data/mce-admin/lessons.json` dodaj podtemat, jeśli jest nowy:
    ```json
    { "id": "setup-bu", "section": "setup", "name": "Business Units", "source": "business-units.md" }
    ```
-   `section` to jedno z id w `data/sections.json`: `setup`, `data-management`, `channel-management`, `maintenance`, `digital-marketing-proficiency`. Dział z pierwszą lekcją przestaje być wyszarzony jako „Wkrótce”.
+   `section` to jedno z id w `data/mce-admin/sections.json`: `setup`, `data-management`, `channel-management`, `maintenance`, `digital-marketing-proficiency`. Dział z pierwszą lekcją przestaje być wyszarzony jako „Wkrótce”.
 3. Dodaj lekcję do tablicy `lessons`. Kolejność w tablicy wyznacza kolejność odblokowywania w obrębie działu.
    ```json
    {
@@ -127,19 +137,19 @@ Treść jest **wyłącznie w JSON-ach**. Każdy element ma pole `"source"` z naz
 
 ## Jak ręcznie dopisać pytanie
 
-Pytania dopisujesz do tablicy `questions` w `data/questions.json`. Pola wspólne:
+Pytania dopisujesz do tablicy `questions` w `data/<egzamin>/questions.json`. Pola wspólne:
 
 | pole | opis |
 |---|---|
 | `id` | unikalne, np. `q-bu-01` |
-| `section` | id działu z `sections.json` |
+| `section` | id działu z `data/<egzamin>/sections.json` |
 | `topic` | id lekcji (wtedy pytanie jest w Szybkim quizie dla tego tematu) |
 | `type` | `single` · `multi` · `truefalse` · `match` · `scenario` |
 | `question` | treść po angielsku, w stylu egzaminu |
 | `options` | odpowiedzi (format zależy od typu) |
 | `correct` | poprawna odpowiedź (format zależy od typu) |
 | `explanation` | 1–2 zdania po polsku: DLACZEGO |
-| `source` | plik w `notatki/` |
+| `source` | plik w `notatki/<egzamin>/` |
 
 Opcje są w UI tasowane (oprócz True/False), a litery A–D nadawane są na nowo. Dlatego **w `explanation` nie odwołuj się do liter**, tylko do treści.
 
@@ -230,12 +240,12 @@ Opcje muszą mieć id `T` i `F`.
 
 ### Walidator
 
-`python tools/validate.py` sprawdza między innymi:
+`python tools/validate.py` sprawdza wszystkie egzaminy z `data/exams.json` (`python tools/validate.py slack-admin` sprawdza tylko jeden), między innymi:
 - unikalność id,
 - czy `correct` pasuje do `options`,
 - `(Choose N)` w pytaniach `multi`,
 - kompletność par w `match`,
-- czy plik z pola `source` istnieje,
+- czy plik z pola `source` istnieje w `notatki/<egzamin>/`,
 - czy `checks` w lekcjach wskazują istniejące pytania,
 - czy w pytaniach nie ma treści z ⚠️.
 
@@ -248,5 +258,5 @@ Kod wyjścia 1 oznacza błędy, które trzeba poprawić.
 - **Streak:** liczba kolejnych dni z co najmniej jedną ukończoną sesją.
 - **Leitner:** dobra odpowiedź przesuwa pytanie o pudełko w górę (wraca po 1 → 3 → 7 → 14 dniach), błąd cofa je do pudełka 1 (wraca od razu).
 - **Moje błędy:** pytania z ostatnią złą odpowiedzią. Dobra odpowiedź usuwa pytanie z listy.
-- **Final Exam (zakładka Egzamin):** format jak prawdziwy egzamin – 60 pytań losowanych z `data/exam.json` według wag działów, 105 min, próg 67% (ustawienia w `sections.json → finalExam`). Na końcu werdykt ZALICZONY / NIEZALICZONY, wynik per dział i omówienie błędów. Jest też maraton ze wszystkimi 135 pytaniami i poprawianie błędów z egzaminu. Pytania z PDF oznaczone „not fully confirmed” mają adnotację w wyjaśnieniu.
+- **Final Exam (zakładka Egzamin):** format jak prawdziwy egzamin. MCE: 60 pytań losowanych z `data/mce-admin/exam.json` według wag działów, 105 min, próg 67%. Slack: 60 pytań, 90 min, próg 65% (do potwierdzenia w oficjalnym Exam Guide) (ustawienia w `sections.json → finalExam`). Na końcu werdykt ZALICZONY / NIEZALICZONY, wynik per dział i omówienie błędów. Jest też maraton ze wszystkimi 135 pytaniami i poprawianie błędów z egzaminu. Pytania z PDF oznaczone „not fully confirmed” mają adnotację w wyjaśnieniu.
 - **Próbny egzamin:** liczba pytań i czas w `sections.json → mockExam`. Pytania są losowane według wag działów, tylko z działów, które mają pytania. W trakcie nie ma podpowiedzi. Na końcu jest wynik %, rozbicie na działy i przegląd błędów.

@@ -1,7 +1,7 @@
 {
-  "name": "MCE Admin – nauka do egzaminu",
-  "short_name": "MCE Admin",
-  "description": "Lekcje, quizy i powtórki do egzaminu Salesforce Certified Marketing Cloud Engagement Administrator",
+  "name": "Salesforce Cert – nauka do egzaminów",
+  "short_name": "SF Cert",
+  "description": "Lekcje, quizy i powtórki do egzaminów Salesforce: MCE Administrator i Slack Administrator",
   "lang": "pl",
   "start_url": "./index.html",
   "scope": "./",

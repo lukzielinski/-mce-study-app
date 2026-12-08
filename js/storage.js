@@ -1,8 +1,35 @@
 // Postęp w localStorage pod wersjonowanym kluczem. Każdy dostęp w try/catch:
 // Safari w trybie prywatnym / pełny storage nie mogą wywalić apki.
 
-export const STORAGE_KEY = 'mce-study:v1';
+// Każdy egzamin ma osobny klucz (data/exams.json → storageKey). MCE Admin zostaje
+// na starym kluczu 'mce-study:v1', więc dotychczasowy postęp się nie gubi.
+let STORAGE_KEY = 'mce-study:v1';
 const STATE_VERSION = 1;
+const EXAM_KEY = 'cert-study:exam';
+
+export function useKey(key) {
+  if (key === STORAGE_KEY && state) return;
+  STORAGE_KEY = key;
+  state = null;
+  memoryFallback = null;
+  load();
+}
+
+export function storageKey() {
+  return STORAGE_KEY;
+}
+
+// Ostatnio wybrany egzamin (osobno od postępu).
+export function getExamChoice() {
+  try { return localStorage.getItem(EXAM_KEY); } catch (e) { return null; }
+}
+
+export function setExamChoice(id) {
+  try {
+    if (id) localStorage.setItem(EXAM_KEY, id);
+    else localStorage.removeItem(EXAM_KEY);
+  } catch (e) { /* ignore */ }
+}
 
 export const MAX_HEARTS = 5;
 
@@ -90,6 +117,9 @@ export function exportJSON() {
 
 export function importJSON(text) {
   const data = JSON.parse(text);
+  if (data && data.app === 'mce-study' && data.key && data.key !== STORAGE_KEY) {
+    throw new Error('Ten plik to postęp innego egzaminu. Przełącz egzamin i zaimportuj go tam.');
+  }
   const incoming = data && data.app === 'mce-study' ? data.state : data;
   if (!incoming || typeof incoming !== 'object' || incoming.version !== STATE_VERSION) {
     throw new Error('To nie jest plik postępu tej apki (albo inna wersja).');

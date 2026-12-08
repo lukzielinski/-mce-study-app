@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "exams": [
+    {
+      "id": "mce-admin",
+      "name": "MCE Admin",
+      "full": "Salesforce Certified Marketing Cloud Engagement Administrator",
+      "icon": "📧",
+      "storageKey": "mce-study:v1"
+    },
+    {
+      "id": "slack-admin",
+      "name": "Slack Admin",
+      "full": "Salesforce Certified Slack Administrator",
+      "icon": "💬",
+      "storageKey": "slack-study:v1"
+    }
+  ]
+}
