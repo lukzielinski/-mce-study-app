@@ -10,6 +10,7 @@ export const MODES = {
   review:   { hearts: false, feedback: true,  label: 'Powtórki' },
   exam:     { hearts: false, feedback: false, label: 'Próbny egzamin' },
   final:    { hearts: false, feedback: false, label: 'Final Exam' },
+  learn:    { hearts: false, feedback: true,  label: 'Learn the exam' },
 };
 
 const TYPE_BADGE = {

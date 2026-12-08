@@ -466,3 +466,26 @@ body.picker-open .view { padding-bottom: calc(24px + var(--safe-b)); }
 .exam-tile.muted { border-color: var(--border); }
 .pill.exam-pill { color: var(--blue); cursor: pointer; }
 .pill.exam-pill:active { background: var(--surface-2); }
+
+/* ---------- Learn the exam ---------- */
+.learn-progress { height: 10px; border-radius: 99px; background: var(--border); overflow: hidden; margin: 4px 0 8px; }
+.learn-progress-bar { height: 100%; background: var(--green); border-radius: 99px; transition: width .3s; }
+.learn-levels { margin-top: 12px; }
+.learn-levels li { padding: 0; border-bottom: 0; }
+.learn-level {
+  display: flex; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 8px 12px; margin-bottom: 6px;
+  background: transparent; color: var(--text); border: 1px solid var(--border); border-radius: 12px; font: inherit; font-size: 15px; cursor: pointer; text-align: left;
+}
+.learn-level span:last-child { color: var(--muted); }
+.learn-level.done { border-color: var(--green); }
+.learn-level.open { border-color: var(--blue); }
+.learn-level.locked { opacity: .5; cursor: default; }
+.study { max-width: 640px; margin: 0 auto; padding-bottom: 32px; }
+.study-title { flex: 1; font-weight: 800; font-size: 16px; }
+.study-intro { padding: 0 16px; }
+.study-item { margin: 0 16px 14px; padding: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+.study-n { font-size: 13px; font-weight: 800; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
+.study-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 6px; }
+.study-options .option { cursor: default; min-height: 0; box-shadow: none; }
+.study-options .option.dim { opacity: .6; }
+.study-foot { padding: 4px 16px 16px; }

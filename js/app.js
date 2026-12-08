@@ -2,7 +2,7 @@ import * as store from './storage.js';
 import { MAX_HEARTS } from './storage.js';
 import { dueIds, boxCounts, mistakeIds, nextDue, BOX_INTERVAL_DAYS } from './srs.js';
 import { hearts, addXP, touchStreak, currentStreak, addHistory, dayKey, XP_LESSON_PASS } from './game.js';
-import { runSession, renderSummary } from './quiz.js';
+import { runSession, renderSummary, answerText } from './quiz.js';
 import { esc, inline, md, shuffle, toast, formatMinutes } from './ui.js';
 
 const D = {}; // dane z JSON + indeksy (aktywnego egzaminu)
@@ -654,6 +654,8 @@ function renderFinal() {
       <p class="muted-text">Losowanie z ${D.exam.length} pytań egzaminacyjnych według wag działów. Bez podpowiedzi w trakcie. Na końcu wynik, werdykt ZALICZONY / NIEZALICZONY i omówienie błędów. Nie zużywa serduszek.</p>
     </section>`;
 
+  html += learnCard();
+
   html += `<section class="mode-card">
       <div class="mode-head"><span class="mode-emoji">📊</span><div><h2>Twoje wyniki</h2>
       <p>${full.length ? `Podejścia: ${full.length} · zdane: ${passes} · najlepszy wynik: <strong>${best}%</strong>` : 'Nie było jeszcze żadnego podejścia.'}</p></div></div>
@@ -683,6 +685,136 @@ function renderFinal() {
   view.querySelector('[data-start="final-all"]').addEventListener('click', () => startFinal(true));
   view.querySelector('[data-start="final-mistakes"]').addEventListener('click', () => {
     startSimple('mistakes', shuffle(examMistakeIds().slice(0, MISTAKES_SESSION_MAX)));
+  });
+  view.querySelectorAll('[data-learn]').forEach((b) => b.addEventListener('click', () => {
+    const v = b.dataset.learn;
+    if (v === 'all') openLearnList(null);
+    else openLearnList(learnLevels()[Number(v)]);
+  }));
+}
+
+// ---------- LEARN THE EXAM ----------
+// Pula Final Exam po kolei w poziomach: 5 pytań, potem 10, 15, 20…
+// Najpierw pytania z odpowiedziami i wyjaśnieniami, potem sprawdzian.
+// Kolejny poziom odblokowuje się dopiero po wyniku 100%.
+
+const LEARN_STEP = 5;
+
+function learnLevels() {
+  const qs = D.exam.slice().sort((a, b) => (a.n || 0) - (b.n || 0));
+  const levels = [];
+  let i = 0;
+  let size = LEARN_STEP;
+  while (i < qs.length) {
+    const take = Math.min(size, qs.length - i);
+    levels.push({ idx: levels.length, no: levels.length + 1, qs: qs.slice(i, i + take), from: i + 1, to: i + take });
+    i += take;
+    size += LEARN_STEP;
+  }
+  return levels;
+}
+
+function learnPassed() {
+  const s = store.get();
+  if (!s.learn || typeof s.learn !== 'object') s.learn = {};
+  if (!s.learn.passed) s.learn.passed = {};
+  return s.learn.passed;
+}
+
+function learnUnlocked(lv) {
+  return lv.idx === 0 || !!learnPassed()[lv.idx];
+}
+
+function learnCard() {
+  const levels = learnLevels();
+  const passed = learnPassed();
+  const done = levels.filter((lv) => passed[lv.no]).length;
+  const known = levels.filter((lv) => passed[lv.no]).reduce((a, lv) => a + lv.qs.length, 0);
+  const cur = levels.find((lv) => !passed[lv.no]);
+  const pct = levels.length ? Math.round((done / levels.length) * 100) : 0;
+  return `<section class="mode-card learn-card">
+      <div class="mode-head"><span class="mode-emoji">📖</span><div><h2>Learn the exam</h2>
+      <p>Egzamin z odpowiedziami. Najpierw czytasz pytania z poprawnymi odpowiedziami i wyjaśnieniami, potem sprawdzian. Poziom 1 to ${LEARN_STEP} pytań, kolejne po 10, 15, 20… Następny poziom odblokowuje dopiero wynik 100%.</p></div></div>
+      <div class="learn-progress"><div class="learn-progress-bar" style="width:${pct}%"></div></div>
+      <p class="muted-text">Zaliczone poziomy: <strong>${done} z ${levels.length}</strong> · opanowane pytania: <strong>${known} z ${D.exam.length}</strong></p>
+      ${cur
+        ? `<button class="btn btn-primary btn-block" data-learn="${cur.idx}">${done ? 'Kontynuuj' : 'Zacznij'}: poziom ${cur.no} (pytania ${cur.from}–${cur.to})</button>`
+        : '<div class="verdict pass">🏆 Cała pula opanowana na 100%</div>'}
+      <ul class="plan learn-levels">${levels.map((lv) => {
+        const ok = passed[lv.no];
+        const open = learnUnlocked(lv);
+        return `<li><button class="learn-level ${ok ? 'done' : open ? 'open' : 'locked'}" data-learn="${lv.idx}" ${open ? '' : 'disabled'}>
+          <span>${ok ? '✅' : open ? '▶️' : '🔒'} Poziom ${lv.no}</span><span>pytania ${lv.from}–${lv.to} · ${lv.qs.length}</span></button></li>`;
+      }).join('')}</ul>
+      <button class="btn btn-ghost btn-block" data-learn="all">Wszystkie pytania z odpowiedziami (${D.exam.length})</button>
+    </section>`;
+}
+
+function studyItem(q, i) {
+  const corr = Array.isArray(q.correct) ? q.correct : [q.correct];
+  let body;
+  if (q.type === 'match') {
+    body = `<div class="review-row ok"><span>Poprawnie:</span> ${inline(answerText(q, q.correct)).replace(/\n/g, '<br>')}</div>`;
+  } else {
+    body = `<div class="options study-options">${q.options.map((o) => `<div class="option ${corr.includes(o.id) ? 'correct' : 'dim'}">
+        <span class="opt-key">${corr.includes(o.id) ? '✓' : ''}</span><span>${inline(o.text)}</span></div>`).join('')}</div>`;
+  }
+  return `<article class="study-item">
+      <div class="study-n">Pytanie ${q.n ?? i + 1}${q.uncertain ? ' · <span class="tag-fail">niepewne</span>' : ''}</div>
+      <div class="review-q">${inline(q.question)}</div>
+      ${body}
+      <div class="review-expl">${inline(q.explanation)}</div>
+      <div class="fb-source">📄 ${esc(q.source)}</div>
+    </article>`;
+}
+
+function openLearnList(lv) {
+  const root = openOverlay();
+  const qs = lv ? lv.qs : D.exam.slice().sort((a, b) => (a.n || 0) - (b.n || 0));
+  root.innerHTML = `
+    <div class="study">
+      <header class="session-top">
+        <button class="icon-btn" data-act="close" aria-label="Zamknij">✕</button>
+        <div class="study-title">${lv ? `📖 Poziom ${lv.no} · pytania ${lv.from}–${lv.to}` : `📖 Wszystkie pytania z odpowiedziami (${qs.length})`}</div>
+      </header>
+      ${lv ? `<p class="muted-text study-intro">Przeczytaj pytania i zapamiętaj poprawne odpowiedzi (zaznaczone na zielono). Potem sprawdzian z tych ${qs.length} pytań w losowej kolejności: musisz mieć 100%, żeby odblokować kolejny poziom.</p>` : ''}
+      ${qs.map(studyItem).join('')}
+      ${lv ? `<div class="study-foot"><button class="btn btn-primary btn-block" data-act="test">Sprawdź się (${qs.length} pytań)</button></div>` : ''}
+    </div>`;
+  root.querySelector('[data-act="close"]').addEventListener('click', () => closeOverlay());
+  root.querySelector('[data-act="test"]')?.addEventListener('click', () => startLearnTest(lv));
+}
+
+function startLearnTest(lv) {
+  const root = overlay;
+  session({
+    mode: 'learn',
+    questions: shuffle(lv.qs),
+    onExit: () => closeOverlay(),
+    onFinish: (r) => {
+      const pass = r.total === r.planned && r.correct === r.total;
+      const passed = learnPassed();
+      const first = pass && !passed[lv.no];
+      if (pass) passed[lv.no] = true;
+      store.save();
+      const { xpTotal, streakUp } = finishCommon(r, first ? XP_LESSON_PASS : 0);
+      r.xpTotal = xpTotal;
+      const next = learnLevels()[lv.idx + 1];
+      const actions = [];
+      if (pass && next) actions.push({ label: `Poziom ${next.no}: pytania ${next.from}–${next.to}`, onClick: () => openLearnList(next) });
+      if (!pass) actions.push({ label: 'Spróbuj ponownie', onClick: () => startLearnTest(lv) });
+      if (!pass) actions.push({ label: 'Przeczytaj odpowiedzi jeszcze raz', onClick: () => openLearnList(lv) });
+      actions.push({ label: 'Gotowe', onClick: () => closeOverlay() });
+      renderSummary(root, r, {
+        emoji: pass ? (next ? '🎉' : '🏆') : '📚',
+        title: pass ? (next ? `Poziom ${lv.no} zaliczony!` : 'Cała pula opanowana!') : 'Jeszcze nie 100%',
+        subtitle: pass
+          ? (next ? `Odblokowano poziom ${next.no} (${next.qs.length} pytań).` : 'Zaliczyłeś wszystkie poziomy.')
+          : `${r.correct} z ${r.total}. Żeby przejść dalej, potrzebujesz kompletu.`,
+        extraHTML: streakNote(streakUp),
+        actions,
+      });
+    },
   });
 }
 
