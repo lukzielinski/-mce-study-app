@@ -694,8 +694,8 @@ function renderFinal() {
 }
 
 // ---------- LEARN THE EXAM ----------
-// Pula Final Exam po kolei w poziomach: 5 pytań, potem 10, 15, 20…
-// Najpierw pytania z odpowiedziami i wyjaśnieniami, potem sprawdzian.
+// Pula Final Exam po kolei, narastająco: poziom 1 = pytania 1–5, poziom 2 = te same 5 + 5 nowych (1–10), itd.
+// Najpierw nowe pytania z odpowiedziami i wyjaśnieniami, potem sprawdzian ze wszystkich pytań poziomu.
 // Kolejny poziom odblokowuje się dopiero po wyniku 100%.
 
 const LEARN_STEP = 5;
@@ -703,13 +703,9 @@ const LEARN_STEP = 5;
 function learnLevels() {
   const qs = D.exam.slice().sort((a, b) => (a.n || 0) - (b.n || 0));
   const levels = [];
-  let i = 0;
-  let size = LEARN_STEP;
-  while (i < qs.length) {
-    const take = Math.min(size, qs.length - i);
-    levels.push({ idx: levels.length, no: levels.length + 1, qs: qs.slice(i, i + take), from: i + 1, to: i + take });
-    i += take;
-    size += LEARN_STEP;
+  for (let from = 0; from < qs.length; from += LEARN_STEP) {
+    const to = Math.min(from + LEARN_STEP, qs.length);
+    levels.push({ idx: levels.length, no: levels.length + 1, qs: qs.slice(0, to), fresh: qs.slice(from, to), old: qs.slice(0, from), from: from + 1, to });
   }
   return levels;
 }
@@ -717,8 +713,8 @@ function learnLevels() {
 function learnPassed() {
   const s = store.get();
   if (!s.learn || typeof s.learn !== 'object') s.learn = {};
-  if (!s.learn.passed) s.learn.passed = {};
-  return s.learn.passed;
+  if (!s.learn.cumulative) s.learn.cumulative = {};
+  return s.learn.cumulative;
 }
 
 function learnUnlocked(lv) {
@@ -729,23 +725,23 @@ function learnCard() {
   const levels = learnLevels();
   const passed = learnPassed();
   const done = levels.filter((lv) => passed[lv.no]).length;
-  const known = levels.filter((lv) => passed[lv.no]).reduce((a, lv) => a + lv.qs.length, 0);
+  const known = levels.filter((lv) => passed[lv.no]).reduce((a, lv) => Math.max(a, lv.to), 0);
   const cur = levels.find((lv) => !passed[lv.no]);
   const pct = levels.length ? Math.round((done / levels.length) * 100) : 0;
   return `<section class="mode-card learn-card">
       <div class="mode-head"><span class="mode-emoji">📖</span><div><h2>Learn the exam</h2>
-      <p>Egzamin z odpowiedziami. Najpierw czytasz pytania z poprawnymi odpowiedziami i wyjaśnieniami, potem sprawdzian. Poziom 1 to ${LEARN_STEP} pytań, kolejne po 10, 15, 20… Następny poziom odblokowuje dopiero wynik 100%.</p></div></div>
+      <p>Egzamin z odpowiedziami. Najpierw czytasz nowe pytania z poprawnymi odpowiedziami i wyjaśnieniami, potem sprawdzian. Poziom 1 to pytania 1–${LEARN_STEP}, a każdy kolejny to te same pytania plus ${LEARN_STEP} nowych (1–10, 1–15…). Następny poziom odblokowuje dopiero wynik 100%.</p></div></div>
       <div class="learn-progress"><div class="learn-progress-bar" style="width:${pct}%"></div></div>
       <p class="muted-text">Zaliczone poziomy: <strong>${done} z ${levels.length}</strong> · opanowane pytania: <strong>${known} z ${D.exam.length}</strong></p>
       ${cur
-        ? `<button class="btn btn-primary btn-block" data-learn="${cur.idx}">${done ? 'Kontynuuj' : 'Zacznij'}: poziom ${cur.no} (pytania ${cur.from}–${cur.to})</button>`
+        ? `<button class="btn btn-primary btn-block" data-learn="${cur.idx}">${done ? 'Kontynuuj' : 'Zacznij'}: poziom ${cur.no} (pytania 1–${cur.to})</button>`
         : '<div class="verdict pass">🏆 Cała pula opanowana na 100%</div>'}
-      <ul class="plan learn-levels">${levels.map((lv) => {
+      <div class="learn-levels">${levels.map((lv) => {
         const ok = passed[lv.no];
         const open = learnUnlocked(lv);
-        return `<li><button class="learn-level ${ok ? 'done' : open ? 'open' : 'locked'}" data-learn="${lv.idx}" ${open ? '' : 'disabled'}>
-          <span>${ok ? '✅' : open ? '▶️' : '🔒'} Poziom ${lv.no}</span><span>pytania ${lv.from}–${lv.to} · ${lv.qs.length}</span></button></li>`;
-      }).join('')}</ul>
+        return `<button class="learn-level ${ok ? 'done' : open ? 'open' : 'locked'}" data-learn="${lv.idx}" ${open ? '' : 'disabled'} title="Poziom ${lv.no}: pytania 1–${lv.to}">
+          <b>${ok ? '✓' : open ? lv.no : '🔒'}</b><small>1–${lv.to}</small></button>`;
+      }).join('')}</div>
       <button class="btn btn-ghost btn-block" data-learn="all">Wszystkie pytania z odpowiedziami (${D.exam.length})</button>
     </section>`;
 }
@@ -770,16 +766,17 @@ function studyItem(q, i) {
 
 function openLearnList(lv) {
   const root = openOverlay();
-  const qs = lv ? lv.qs : D.exam.slice().sort((a, b) => (a.n || 0) - (b.n || 0));
+  const qs = lv ? lv.fresh : D.exam.slice().sort((a, b) => (a.n || 0) - (b.n || 0));
   root.innerHTML = `
     <div class="study">
       <header class="session-top">
         <button class="icon-btn" data-act="close" aria-label="Zamknij">✕</button>
-        <div class="study-title">${lv ? `📖 Poziom ${lv.no} · pytania ${lv.from}–${lv.to}` : `📖 Wszystkie pytania z odpowiedziami (${qs.length})`}</div>
+        <div class="study-title">${lv ? `📖 Poziom ${lv.no} · pytania 1–${lv.to}` : `📖 Wszystkie pytania z odpowiedziami (${qs.length})`}</div>
       </header>
-      ${lv ? `<p class="muted-text study-intro">Przeczytaj pytania i zapamiętaj poprawne odpowiedzi (zaznaczone na zielono). Potem sprawdzian z tych ${qs.length} pytań w losowej kolejności: musisz mieć 100%, żeby odblokować kolejny poziom.</p>` : ''}
+      ${lv ? `<p class="muted-text study-intro">${lv.old.length ? `Nowe pytania ${lv.from}–${lv.to}` : `Pytania 1–${lv.to}`}: przeczytaj je i zapamiętaj poprawne odpowiedzi (zaznaczone na zielono). Potem sprawdzian ze wszystkich pytań 1–${lv.to} (${lv.qs.length}) w losowej kolejności: musisz mieć 100%, żeby odblokować kolejny poziom.</p>` : ''}
       ${qs.map(studyItem).join('')}
-      ${lv ? `<div class="study-foot"><button class="btn btn-primary btn-block" data-act="test">Sprawdź się (${qs.length} pytań)</button></div>` : ''}
+      ${lv && lv.old.length ? `<details class="review study-old"><summary>Powtórka: pytania 1–${lv.old.length} z odpowiedziami</summary>${lv.old.map(studyItem).join('')}</details>` : ''}
+      ${lv ? `<div class="study-foot"><button class="btn btn-primary btn-block" data-act="test">Sprawdź się (${lv.qs.length} pytań)</button></div>` : ''}
     </div>`;
   root.querySelector('[data-act="close"]').addEventListener('click', () => closeOverlay());
   root.querySelector('[data-act="test"]')?.addEventListener('click', () => startLearnTest(lv));
@@ -801,7 +798,7 @@ function startLearnTest(lv) {
       r.xpTotal = xpTotal;
       const next = learnLevels()[lv.idx + 1];
       const actions = [];
-      if (pass && next) actions.push({ label: `Poziom ${next.no}: pytania ${next.from}–${next.to}`, onClick: () => openLearnList(next) });
+      if (pass && next) actions.push({ label: `Poziom ${next.no}: +${next.fresh.length} nowe (pytania 1–${next.to})`, onClick: () => openLearnList(next) });
       if (!pass) actions.push({ label: 'Spróbuj ponownie', onClick: () => startLearnTest(lv) });
       if (!pass) actions.push({ label: 'Przeczytaj odpowiedzi jeszcze raz', onClick: () => openLearnList(lv) });
       actions.push({ label: 'Gotowe', onClick: () => closeOverlay() });
@@ -809,7 +806,7 @@ function startLearnTest(lv) {
         emoji: pass ? (next ? '🎉' : '🏆') : '📚',
         title: pass ? (next ? `Poziom ${lv.no} zaliczony!` : 'Cała pula opanowana!') : 'Jeszcze nie 100%',
         subtitle: pass
-          ? (next ? `Odblokowano poziom ${next.no} (${next.qs.length} pytań).` : 'Zaliczyłeś wszystkie poziomy.')
+          ? (next ? `Odblokowano poziom ${next.no}: pytania 1–${next.to} (${next.fresh.length} nowe).` : 'Zaliczyłeś wszystkie poziomy.')
           : `${r.correct} z ${r.total}. Żeby przejść dalej, potrzebujesz kompletu.`,
         extraHTML: streakNote(streakUp),
         actions,

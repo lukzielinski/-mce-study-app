@@ -470,13 +470,16 @@ body.picker-open .view { padding-bottom: calc(24px + var(--safe-b)); }
 /* ---------- Learn the exam ---------- */
 .learn-progress { height: 10px; border-radius: 99px; background: var(--border); overflow: hidden; margin: 4px 0 8px; }
 .learn-progress-bar { height: 100%; background: var(--green); border-radius: 99px; transition: width .3s; }
-.learn-levels { margin-top: 12px; }
-.learn-levels li { padding: 0; border-bottom: 0; }
+.learn-levels { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; margin: 12px 0; }
 .learn-level {
-  display: flex; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 8px 12px; margin-bottom: 6px;
-  background: transparent; color: var(--text); border: 1px solid var(--border); border-radius: 12px; font: inherit; font-size: 15px; cursor: pointer; text-align: left;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px; padding: 6px 4px;
+  background: transparent; color: var(--text); border: 1px solid var(--border); border-radius: 12px; font: inherit; cursor: pointer;
 }
-.learn-level span:last-child { color: var(--muted); }
+.learn-level b { font-size: 16px; }
+.learn-level small { font-size: 11px; color: var(--muted); }
+.learn-level.done b { color: var(--green); }
+.study-old { margin: 0 16px 14px; }
+.study-old .study-item { margin: 0 12px 12px; }
 .learn-level.done { border-color: var(--green); }
 .learn-level.open { border-color: var(--blue); }
 .learn-level.locked { opacity: .5; cursor: default; }
