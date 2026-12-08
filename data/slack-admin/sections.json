@@ -1,14 +1,44 @@
 {
   "version": 1,
   "exam": "Salesforce Certified Slack Administrator",
-  "_comment_sections": "Działy i wagi wg opisu odświeżonego Exam Guide (Spring '26) z serwisów z testami praktycznymi – do potwierdzenia w oficjalnym Exam Guide na Trailhead.",
+  "_comment_sections": "Działy i wagi wg notatek (notatki/slack-admin, Lekcja 1 i 7) – zgodne z Exam Guide Spring '26.",
   "sections": [
-    { "id": "fundamentals", "name": "Fundamentals", "weight": 18, "icon": "📗" },
-    { "id": "workspace-org-management", "name": "Workspace and Org Management", "weight": 17, "icon": "🏢" },
-    { "id": "user-lifecycle-management", "name": "User Lifecycle Management", "weight": 13, "icon": "👥" },
-    { "id": "app-ai-automations", "name": "App and AI Administration and Automations", "weight": 20, "icon": "🤖" },
-    { "id": "governance-security-compliance", "name": "Governance, Security and Compliance", "weight": 22, "icon": "🛡️" },
-    { "id": "enabling-slack-success", "name": "Enabling Slack Success", "weight": 10, "icon": "🚀" }
+    {
+      "id": "fundamentals",
+      "name": "Slack Fundamentals",
+      "weight": 18,
+      "icon": "📗"
+    },
+    {
+      "id": "user-lifecycle-management",
+      "name": "User Lifecycle",
+      "weight": 13,
+      "icon": "👥"
+    },
+    {
+      "id": "workspace-org-management",
+      "name": "Workspace and Organization Management",
+      "weight": 17,
+      "icon": "🏢"
+    },
+    {
+      "id": "governance-security-compliance",
+      "name": "Governance, Security, and Compliance",
+      "weight": 22,
+      "icon": "🛡️"
+    },
+    {
+      "id": "app-ai-automations",
+      "name": "Apps, AI, and Automations",
+      "weight": 20,
+      "icon": "🤖"
+    },
+    {
+      "id": "enabling-slack-success",
+      "name": "Enabling Slack Success",
+      "weight": 10,
+      "icon": "🚀"
+    }
   ],
   "mockExam": {
     "questions": 30,
@@ -17,9 +47,9 @@
   },
   "finalExam": {
     "questions": 60,
-    "minutes": 90,
+    "minutes": 105,
     "passPercent": 65,
-    "_comment": "Format do potwierdzenia w oficjalnym Exam Guide (źródła podają 60 pytań, 90 min, próg 65%). Pytania z data/slack-admin/exam.json."
+    "_comment": "Format egzaminu wg notatek (Lekcja 7): 60 pytań, 105 min, próg 65%. Pula w data/slack-admin/exam.json: 30 pytań egzaminu próbnego z Lekcji 7."
   },
   "lessonPassPercent": 80,
   "quickQuizSize": 10

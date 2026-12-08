@@ -1,5 +1,2226 @@
 {
   "version": 1,
-  "subtopics": [],
-  "lessons": []
+  "subtopics": [
+    {
+      "id": "fund-structure",
+      "section": "fundamentals",
+      "name": "Jak zbudowany jest Slack",
+      "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+    },
+    {
+      "id": "fund-plans-roles",
+      "section": "fundamentals",
+      "name": "Plany, role i Enterprise",
+      "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+    },
+    {
+      "id": "fund-recap",
+      "section": "fundamentals",
+      "name": "Powtórka całego kursu",
+      "source": "Lekcja_7_Powtorka_i_egzamin_probny.pdf"
+    },
+    {
+      "id": "ul-onboarding",
+      "section": "user-lifecycle-management",
+      "name": "Wejście do Slacka",
+      "source": "Lekcja_2_User_Lifecycle.pdf"
+    },
+    {
+      "id": "ul-changes",
+      "section": "user-lifecycle-management",
+      "name": "Zmiany i odejście",
+      "source": "Lekcja_2_User_Lifecycle.pdf"
+    },
+    {
+      "id": "wo-settings",
+      "section": "workspace-org-management",
+      "name": "Ustawienia i kanały",
+      "source": "Lekcja_3_Workspace_and_Organization_Management.pdf"
+    },
+    {
+      "id": "wo-enterprise",
+      "section": "workspace-org-management",
+      "name": "Enterprise i Slack Connect",
+      "source": "Lekcja_3_Workspace_and_Organization_Management.pdf"
+    },
+    {
+      "id": "wo-content",
+      "section": "workspace-org-management",
+      "name": "Canvases, Lists i Salesforce",
+      "source": "Lekcja_3_Workspace_and_Organization_Management.pdf"
+    },
+    {
+      "id": "gs-security",
+      "section": "governance-security-compliance",
+      "name": "Bezpieczeństwo",
+      "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+    },
+    {
+      "id": "gs-data",
+      "section": "governance-security-compliance",
+      "name": "Retencja, eksport i eDiscovery",
+      "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+    },
+    {
+      "id": "gs-protection",
+      "section": "governance-security-compliance",
+      "name": "Ochrona i nadzór",
+      "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+    },
+    {
+      "id": "ap-apps",
+      "section": "app-ai-automations",
+      "name": "Aplikacje",
+      "source": "Lekcja_5_Apps_AI_and_Automations.pdf"
+    },
+    {
+      "id": "ap-workflows",
+      "section": "app-ai-automations",
+      "name": "Automatyzacje",
+      "source": "Lekcja_5_Apps_AI_and_Automations.pdf"
+    },
+    {
+      "id": "ap-ai",
+      "section": "app-ai-automations",
+      "name": "AI w Slacku",
+      "source": "Lekcja_5_Apps_AI_and_Automations.pdf"
+    },
+    {
+      "id": "en-adoption",
+      "section": "enabling-slack-success",
+      "name": "Adopcja i ambasadorzy",
+      "source": "Lekcja_6_Enabling_Slack_Success.pdf"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "slack-basics",
+      "section": "fundamentals",
+      "subtopic": "fund-structure",
+      "title": "Klocki Slacka",
+      "icon": "💬",
+      "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Slack = wirtualny biurowiec",
+          "body": "Slack to komunikator dla firm, uporządkowany według **tematów**, a nie według osób. Od 2021 roku należy do **Salesforce**, dlatego certyfikat jest Salesforce'a.\n\nAnalogia na cały kurs: Slack to **biurowiec firmy**. Są w nim pokoje tematyczne, ludzie z identyfikatorami, goście z przepustkami i ochrona. Admin to **zarządca budynku**: decyduje, kto wchodzi, do których pokoi, co wolno wynosić i jak długo trzyma się dokumenty.",
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        },
+        {
+          "type": "table",
+          "title": "Podstawowe klocki",
+          "headers": [
+            "Klocek",
+            "Co to jest",
+            "Analogia"
+          ],
+          "rows": [
+            [
+              "Message",
+              "Pojedynczy wpis: tekst, plik, link albo emoji",
+              "SMS"
+            ],
+            [
+              "Channel",
+              "Pokój tematyczny dla grupy, nazwa zaczyna się od #, np. #marketing",
+              "Pokój w biurowcu"
+            ],
+            [
+              "Direct message (DM)",
+              "Prywatna rozmowa jednej osoby z drugą albo z kilkoma",
+              "Rozmowa na korytarzu"
+            ],
+            [
+              "Thread",
+              "Odpowiedzi pod konkretną wiadomością, nie zaśmiecają kanału",
+              "Komentarze pod postem"
+            ],
+            [
+              "Huddle",
+              "Szybka rozmowa głosowa lub wideo w kanale albo DM, bez planowania",
+              "Zawołanie kolegi"
+            ],
+            [
+              "Canvas / List",
+              "Dokument osadzony w Slacku / prosta tabela do śledzenia zadań",
+              "Tablica / segregator"
+            ]
+          ],
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Workspace, czyli budynek",
+          "body": "**Workspace** to cała przestrzeń Slacka jednej firmy: wszyscy jej ludzie, kanały i wiadomości. Ma własny adres (np. `kwiatex.slack.com`) i własne ustawienia.\n\n- W małej i średniej firmie zwykle jest **jeden workspace** na całą firmę.\n- Jedna osoba może należeć do kilku **niezależnych** workspace'ów (np. firmowego i klubu sportowego). Każdy ma osobne konto, ustawienia i właściciela, bez wspólnego zarządzania.\n- Korporacja z wieloma workspace'ami i centralną ochroną potrzebuje **organizacji Enterprise**.",
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        },
+        {
+          "type": "warning",
+          "body": "Limit osób w grupowym DM (w notatce: do 9 osób) jest oznaczony ⚠️ do sprawdzenia.",
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        }
+      ],
+      "checks": [
+        "q-fb-01",
+        "q-fb-02",
+        "q-fb-03",
+        "q-fb-04"
+      ]
+    },
+    {
+      "id": "channel-types",
+      "section": "fundamentals",
+      "subtopic": "fund-structure",
+      "title": "Rodzaje kanałów",
+      "icon": "#️⃣",
+      "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Cztery rodzaje kanałów",
+          "headers": [
+            "Kanał",
+            "Kto go widzi",
+            "Analogia"
+          ],
+          "rows": [
+            [
+              "Public channel",
+              "Każdy pełnoprawny członek może go znaleźć, czytać historię i dołączyć bez pytania",
+              "Pokój ze szklanymi ścianami"
+            ],
+            [
+              "Private channel",
+              "Tylko zaproszeni. Nawet admin nie widzi treści w zwykłym interfejsie",
+              "Pokój zamknięty na klucz"
+            ],
+            [
+              "Slack Connect channel",
+              "Ludzie z dwóch różnych firm; każdy zostaje w swoim workspace i pod kontrolą swojego admina",
+              "Wspólne drzwi do innej firmy"
+            ],
+            [
+              "Multi-workspace channel",
+              "Kilka workspace'ów **tej samej** firmy; tylko Enterprise",
+              "Wspólny pokój budynków kampusu"
+            ]
+          ],
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Kto zarządza kanałem",
+          "body": "Twórca kanału może go od razu skonfigurować. Na planach płatnych można wyznaczyć **Channel Manager**, czyli opiekuna konkretnego kanału. Channel Manager może np. zmieniać nazwę kanału, usuwać z niego osoby i go archiwizować, ale **tylko w tym jednym kanale**.",
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        },
+        {
+          "type": "table",
+          "title": "Archiwizacja vs usunięcie",
+          "headers": [
+            "",
+            "Archiwizacja",
+            "Usunięcie"
+          ],
+          "rows": [
+            [
+              "Nowe wiadomości",
+              "Nie",
+              "Nie"
+            ],
+            [
+              "Historia",
+              "Zostaje do czytania i wyszukiwania",
+              "Skasowana razem z kanałem"
+            ],
+            [
+              "Odwracalne",
+              "Tak",
+              "Nie"
+            ],
+            [
+              "Na egzaminie",
+              "Gdy trzeba zachować historię",
+              "Coś nieodwracalnego, dla osób z wysoką rolą"
+            ]
+          ],
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        },
+        {
+          "type": "scenario",
+          "title": "Kwiatex: trzy potrzeby",
+          "problem": "Każdy może założyć kanał publiczny. HR chce kanał o podwyżkach, którego nie zobaczy reszta firmy. Firma współpracuje z agencją reklamową.",
+          "cause": "Kanał publiczny widzi każdy członek. Zakładanie kont pracownikom agencji przerzuca zarządzanie nimi na Kwiatex.",
+          "solution": "HR tworzy **kanał prywatny**, a z agencją Kwiatex rozmawia w kanale **Slack Connect**.",
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        }
+      ],
+      "checks": [
+        "q-ch-01",
+        "q-ch-02",
+        "q-ch-03",
+        "q-ch-04"
+      ]
+    },
+    {
+      "id": "account-types",
+      "section": "fundamentals",
+      "subtopic": "fund-structure",
+      "title": "Członkowie i goście",
+      "icon": "🪪",
+      "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Typy kont",
+          "headers": [
+            "Typ",
+            "Dostęp",
+            "Koszt / uwagi"
+          ],
+          "rows": [
+            [
+              "Full member",
+              "Wszystkie kanały publiczne, DM do każdego, wszystkie zwykłe funkcje",
+              "Płatny"
+            ],
+            [
+              "Multi-Channel Guest (MCG)",
+              "Tylko kanały, do których go dodano; nie szuka innych",
+              "Płatny jak zwykły członek"
+            ],
+            [
+              "Single-Channel Guest (SCG)",
+              "Jeden kanał",
+              "Darmowy, w limicie na płatnych członków"
+            ],
+            [
+              "Invited member",
+              "Zaproszony, jeszcze nie przyjął zaproszenia; można go dodać do kanałów, wiadomości dostaje mailem",
+              "–"
+            ],
+            [
+              "Deactivated account",
+              "Nie może się zalogować; jego wiadomości zostają w historii",
+              "Kont się nie usuwa, tylko deaktywuje"
+            ]
+          ],
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        },
+        {
+          "type": "trap",
+          "body": "Gości (guests) **nie ma na planie Free**. Firma na Free, która chce zaprosić kontraktora jako gościa, musi przejść co najmniej na **Pro**.",
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        },
+        {
+          "type": "table",
+          "title": "Gość czy Slack Connect?",
+          "headers": [
+            "",
+            "Guest account",
+            "Slack Connect"
+          ],
+          "rows": [
+            [
+              "Gdzie jest konto",
+              "W Twoim workspace",
+              "W jej własnym workspace"
+            ],
+            [
+              "Kto nim zarządza",
+              "Twój admin",
+              "Admin jej firmy"
+            ],
+            [
+              "Typowe użycie",
+              "Freelancer, kontraktor bez własnego Slacka",
+              "Inna firma, która ma własny Slack"
+            ],
+            [
+              "Analogia",
+              "Przepustka do Twojego budynku",
+              "Wspólny pokój między dwoma budynkami"
+            ]
+          ],
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        },
+        {
+          "type": "mnemonic",
+          "body": "Partner **ma własny Slack** i ma zostać pod kontrolą swojej firmy → **Slack Connect**. Pojedyncza osoba **bez Slacka**, która potrzebuje jednego lub kilku kanałów → **konto gościa**.",
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        },
+        {
+          "type": "warning",
+          "body": "Limit Single-Channel Guests (w notatce: 5 SCG na każdego opłaconego członka) ⚠️ do potwierdzenia w Help Center.",
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        }
+      ],
+      "checks": [
+        "q-at-01",
+        "q-at-02",
+        "q-at-03",
+        "q-at-04"
+      ]
+    },
+    {
+      "id": "slack-plans",
+      "section": "fundamentals",
+      "subtopic": "fund-plans-roles",
+      "title": "Plany Slacka",
+      "icon": "💳",
+      "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Najniższy plan, który wystarczy",
+          "body": "Aktualne plany: **Free, Pro, Business+, Enterprise+** (plus GovSlack dla administracji rządowej USA). W 2025 roku funkcje AI weszły do zwykłych planów Pro i Business+.\n\nIm wyższy plan, tym więcej bezpieczeństwa, kontroli i AI. Na egzaminie bardzo często trzeba wskazać **najniższy plan**, który spełnia wymaganie klienta.",
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        },
+        {
+          "type": "table",
+          "title": "Plany w skrócie",
+          "headers": [
+            "Plan",
+            "Dla kogo",
+            "Najważniejsze dla admina"
+          ],
+          "rows": [
+            [
+              "Free",
+              "Mały zespół, który testuje Slacka",
+              "90 dni historii (treści starsze niż rok kasowane), brak gości, brak AI, brak własnej retencji"
+            ],
+            [
+              "Pro",
+              "Mała lub średnia firma",
+              "Pełna historia, goście, kanały Slack Connect, retencja, user groups, access logs, podstawowe AI"
+            ],
+            [
+              "Business+",
+              "Firma, która potrzebuje mocniejszego bezpieczeństwa",
+              "SAML SSO, SCIM, eksport wszystkich wiadomości, data residency, SLA 99,99%, większość AI"
+            ],
+            [
+              "Enterprise+",
+              "Duża, często regulowana organizacja",
+              "Wiele workspace'ów, audit logs, legal holds, DLP, Information Barriers, HIPAA, Discovery API, domain claiming, custom roles; EKM jako dodatek"
+            ]
+          ],
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        },
+        {
+          "type": "table",
+          "title": "Pojęcia z tabeli",
+          "headers": [
+            "Pojęcie",
+            "W jednym zdaniu"
+          ],
+          "rows": [
+            [
+              "SSO",
+              "Logowanie do Slacka firmowym kontem, np. przez Okta albo Microsoft Entra ID"
+            ],
+            [
+              "SCIM",
+              "Automatyczne zakładanie i wyłączanie kont, gdy HR/IT doda lub usunie osobę"
+            ],
+            [
+              "Audit logs",
+              "Dziennik „kto co zrobił i kiedy” w całej organizacji"
+            ],
+            [
+              "Legal hold",
+              "Zamrożenie treści osoby na potrzeby sprawy sądowej"
+            ],
+            [
+              "DLP",
+              "Wyłapywanie wrażliwych danych, np. numerów kart, w wiadomościach"
+            ],
+            [
+              "Information Barriers",
+              "Zakaz rozmowy między określonymi grupami"
+            ]
+          ],
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        },
+        {
+          "type": "warning",
+          "body": "SSO i SCIM na Free i Pro działają tylko z podłączoną organizacją Salesforce ⚠️. W pytaniu bez wzmianki o Salesforce bezpieczna odpowiedź na „potrzebujemy SAML SSO” to **Business+**.",
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        },
+        {
+          "type": "trap",
+          "body": "**Enterprise Grid** to starsza nazwa najwyższego planu i jego struktury z wieloma workspace'ami. Slack mówi dziś **Enterprise+**, ale Trailhead i pytania często mówią „Enterprise Grid”. Traktuj obie nazwy jako ten sam, najwyższy poziom.",
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        }
+      ],
+      "checks": [
+        "q-pl-01",
+        "q-pl-02",
+        "q-pl-03",
+        "q-pl-04"
+      ]
+    },
+    {
+      "id": "slack-roles",
+      "section": "fundamentals",
+      "subtopic": "fund-plans-roles",
+      "title": "Role: Owner, Admin, system roles",
+      "icon": "🔑",
+      "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf",
+      "cards": [
+        {
+          "type": "steps",
+          "title": "Trzy poziomy władzy w workspace",
+          "items": [
+            "**Workspace Primary Owner**: dokładnie jedna osoba, zwykle założyciel. Tylko ona usuwa workspace i przekazuje własność.",
+            "**Workspace Owner**: mianuje go Primary Owner. Może prawie wszystko, w tym **billing** i ustawienia bezpieczeństwa, ale nie usuwa workspace'u i nie przekazuje głównej własności.",
+            "**Workspace Admin**: mianują go Ownerzy. Zarządza ludźmi i kanałami (zaprasza, deaktywuje, archiwizuje), ale **bez billingu** i bez ustawień zastrzeżonych dla Ownerów."
+          ],
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        },
+        {
+          "type": "table",
+          "title": "Kto co może",
+          "headers": [
+            "Zadanie",
+            "Primary Owner",
+            "Owner",
+            "Admin"
+          ],
+          "rows": [
+            [
+              "Usunąć workspace, przekazać własność",
+              "tak",
+              "nie",
+              "nie"
+            ],
+            [
+              "Zarządzać płatnościami (billing)",
+              "tak",
+              "tak",
+              "nie"
+            ],
+            [
+              "Zapraszać i deaktywować członków",
+              "tak",
+              "tak",
+              "tak"
+            ],
+            [
+              "Archiwizować kanały, zarządzać kanałami",
+              "tak",
+              "tak",
+              "tak"
+            ]
+          ],
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Węższe role",
+          "body": "- **Channel Manager** (plany płatne): zarządza tylko wyznaczonymi kanałami.\n- **System roles**: jedno wąskie uprawnienie bez robienia kogoś pełnym adminem, np. **Integrations Admin** (aplikacje), **Channels Admin**, **Users Admin**, **Content Admin**, **Legal Holds Admin**, **DLP Admin**, **Audit Logs Admin**, **Analytics Admin**.\n- Prawie wszystkie system roles są na **Enterprise**. Na Business+ są tylko trzy: Message Activity Manager, Sales Admin, Salesforce Admin. Na Enterprise można tworzyć **custom roles**.",
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        },
+        {
+          "type": "mnemonic",
+          "body": "Zasada najmniejszych uprawnień: elektrykowi dajesz klucz do **rozdzielni**, a nie klucz generalny do budynku. Na egzaminie wybieraj **najwęższą rolę**, która wystarczy.",
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        },
+        {
+          "type": "trap",
+          "body": "„Admin nie widzi faktur” to **zamierzone działanie**, a nie błąd: billing mają tylko Ownerzy.",
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        }
+      ],
+      "checks": [
+        "q-ro-01",
+        "q-ro-02",
+        "q-ro-03",
+        "q-ro-04"
+      ]
+    },
+    {
+      "id": "enterprise-org",
+      "section": "fundamentals",
+      "subtopic": "fund-plans-roles",
+      "title": "Organizacja Enterprise",
+      "icon": "🏙️",
+      "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Kampus wielu budynków",
+          "body": "Na najwyższym planie nad workspace'ami jest **organizacja** (Enterprise organization, dawniej Enterprise Grid). Każdy dział lub kraj może mieć własny workspace, ale zasady bezpieczeństwa ustawia się **raz, dla całej organizacji**.\n\nWorkspace może zasady organizacji co najwyżej **zaostrzyć** tam, gdzie organizacja na to pozwala. Nie może ich obejść.",
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        },
+        {
+          "type": "steps",
+          "title": "Role na poziomie organizacji",
+          "items": [
+            "**Org Primary Owner**: dokładnie jedna osoba. Tylko ona przekazuje własność organizacji.",
+            "**Org Owners**: mianuje ich Org Primary Owner. Te same uprawnienia poza przekazaniem własności.",
+            "**Org Admins**: mianują ich Org Ownerzy. Zarządzają ustawieniami i zasadami organizacji.",
+            "Niżej, w każdym workspace: **Workspace Owners** i **Workspace Admins**, ale tylko w swoim budynku."
+          ],
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Co daje organizacja",
+          "body": "- Wiele workspace'ów pod jednym zarządem i jednym rachunkiem.\n- **Multi-workspace channels**: jeden kanał widoczny w kilku workspace'ach.\n- Jedna osoba w wielu workspace'ach z **jednym kontem**.\n- Wyszukiwanie i katalog pracowników przez wszystkie workspace'y.\n- **Centralne zasady**: SSO, retencja, zatwierdzanie aplikacji, DLP i audit logs ustawione raz.",
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        },
+        {
+          "type": "trap",
+          "body": "Sygnały, że firma potrzebuje Enterprise: kilka osobnych workspace'ów do **centralnego** zarządzania; audit logs, legal holds, DLP, Information Barriers albo HIPAA; działy rozdzielone, ale czasem we wspólnym kanale.\n\nJeśli wymaganie to tylko **SAML SSO** albo **eksport wszystkich wiadomości**, wystarczy **Business+**.",
+          "title": "Kiedy przejść na Enterprise",
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        },
+        {
+          "type": "steps",
+          "title": "Jak myśli egzamin",
+          "items": [
+            "Na jakim planie jest firma? Jeśli w treści jest „Pro”, odpowiedź wymagająca Enterprise jest zła, chyba że pytanie dotyczy przejścia na wyższy plan.",
+            "Jeden workspace czy cała organizacja? Słowa „organization”, „across workspaces”, „org-wide” wskazują na Enterprise i role Org.",
+            "Jaka jest najwęższa rola lub najprostsze rozwiązanie, które wystarczy? Egzamin nagradza minimalne uprawnienia i najniższy wystarczający plan."
+          ],
+          "source": "Lekcja_1_Czym_jest_Slack_i_jak_jest_zbudowany.pdf"
+        }
+      ],
+      "checks": [
+        "q-eo-01",
+        "q-eo-02",
+        "q-eo-03",
+        "q-eo-04"
+      ]
+    },
+    {
+      "id": "course-recap",
+      "section": "fundamentals",
+      "subtopic": "fund-recap",
+      "title": "Ściąga: pary, które się mylą",
+      "icon": "🧩",
+      "source": "Lekcja_7_Powtorka_i_egzamin_probny.pdf",
+      "cards": [
+        {
+          "type": "steps",
+          "title": "Trzy pytania do każdego scenariusza",
+          "items": [
+            "Na jakim planie jest firma?",
+            "Jeden workspace czy cała organizacja Enterprise?",
+            "Jaka jest najwęższa rola i najniższy plan, które wystarczą?"
+          ],
+          "source": "Lekcja_7_Powtorka_i_egzamin_probny.pdf"
+        },
+        {
+          "type": "table",
+          "title": "Pary, które się mylą (1/2)",
+          "headers": [
+            "To",
+            "vs to"
+          ],
+          "rows": [
+            [
+              "Guest (konto u Ciebie)",
+              "Slack Connect (konto u partnera)"
+            ],
+            [
+              "SCG (1 kanał, darmowy)",
+              "MCG (wiele kanałów, płatny)"
+            ],
+            [
+              "Multi-workspace channel (ta sama firma)",
+              "Slack Connect channel (inna firma)"
+            ],
+            [
+              "JIT (tworzy konto przy logowaniu)",
+              "SCIM (tworzy, aktualizuje, deaktywuje)"
+            ],
+            [
+              "Archiwizacja (historia zostaje)",
+              "Usunięcie kanału (nieodwracalne)"
+            ],
+            [
+              "Deaktywacja (wiadomości zostają)",
+              "Usunięcie z workspace'u w Enterprise (konto dalej żyje)"
+            ]
+          ],
+          "source": "Lekcja_7_Powtorka_i_egzamin_probny.pdf"
+        },
+        {
+          "type": "table",
+          "title": "Pary, które się mylą (2/2)",
+          "headers": [
+            "To",
+            "vs to"
+          ],
+          "rows": [
+            [
+              "Retention (kasuje wg harmonogramu)",
+              "Legal hold (wstrzymuje kasowanie, wygrywa)"
+            ],
+            [
+              "Access logs (logowania, Pro+)",
+              "Audit logs (wszystkie działania, Enterprise)"
+            ],
+            [
+              "DLP (co ktoś pisze)",
+              "Information Barriers (kto z kim rozmawia)"
+            ],
+            [
+              "Restrict app (blokuje nowe instalacje)",
+              "Uninstall (usuwa istniejącą)"
+            ],
+            [
+              "Problem z adopcją (nie wiedzą, po co)",
+              "Problem z użytecznością (wiedzą, ale coś przeszkadza)"
+            ]
+          ],
+          "source": "Lekcja_7_Powtorka_i_egzamin_probny.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Egzamin",
+          "body": "Prawdziwy egzamin: **60 pytań, 105 minut, próg 65%**. Najwięcej punktów dają działy Governance, Security, and Compliance (22%) oraz Apps, AI, and Automations (20%).\n\n30 pytań egzaminu próbnego z tej lekcji jest w zakładce **Egzamin** (Final Exam). Próg 65% to tam 20 z 30.",
+          "source": "Lekcja_7_Powtorka_i_egzamin_probny.pdf"
+        },
+        {
+          "type": "warning",
+          "body": "Przed egzaminem sprawdź jeszcze raz punkty oznaczone ⚠️ w lekcjach: Slack często zmienia nazwy ustawień i zakres planów.",
+          "source": "Lekcja_7_Powtorka_i_egzamin_probny.pdf"
+        }
+      ],
+      "checks": [
+        "q-rc-01",
+        "q-rc-02",
+        "q-rc-03",
+        "q-rc-04"
+      ]
+    },
+    {
+      "id": "ul-entry",
+      "section": "user-lifecycle-management",
+      "subtopic": "ul-onboarding",
+      "title": "Drogi wejścia do Slacka",
+      "icon": "🚪",
+      "source": "Lekcja_2_User_Lifecycle.pdf",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Cykl życia konta",
+          "body": "**User lifecycle** to historia konta jednej osoby: wydanie identyfikatora, wskazanie biurka i pokoi, zmiana uprawnień przy awansie i odebranie identyfikatora przy odejściu.\n\nW małym zespole admin zaprasza ludzi ręcznie. W korporacji konto powstaje i znika **samo**, bo steruje nim firmowy system tożsamości.",
+          "source": "Lekcja_2_User_Lifecycle.pdf"
+        },
+        {
+          "type": "steps",
+          "title": "Cztery drogi wejścia",
+          "items": [
+            "**Zaproszenie (invitation)**: mail z linkiem. Admin decyduje, kto może zapraszać: wszyscy członkowie albo tylko Ownerzy i Admini. Można włączyć **invite request**: członek prosi, admin zatwierdza.",
+            "**Zatwierdzona domena e-mail**: każdy z adresem firmowym (np. @kwiatex.pl) dołącza sam, bez zaproszenia. Goście z zewnątrz i tak potrzebują zaproszenia.",
+            "**SSO z JIT provisioning**: logowanie firmowym kontem; przy pierwszym logowaniu Slack sam tworzy konto.",
+            "**SCIM provisioning**: automatyczna synchronizacja kont z IdP: zakładanie, aktualizacja i **deaktywacja**."
+          ],
+          "source": "Lekcja_2_User_Lifecycle.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "SSO, IdP, SAML, JIT",
+          "body": "**SSO** (Single Sign-On): logowanie do Slacka tym samym kontem firmowym co do poczty.\n\n**IdP** (Identity Provider) to firmowy system kont, np. **Okta**, **Microsoft Entra ID** (dawniej Azure AD) albo **Google Workspace**. Slack pyta IdP „czy to na pewno Jan?”, a IdP potwierdza. Standard techniczny: **SAML**.\n\n**JIT** (Just-in-Time) to dodatek do SSO: konto powstaje przy pierwszym logowaniu. Wada: JIT tylko **tworzy** konta, nie usuwa ich i nie aktualizuje automatycznie.",
+          "source": "Lekcja_2_User_Lifecycle.pdf"
+        },
+        {
+          "type": "warning",
+          "body": "Dokładna nazwa ustawienia zatwierdzonej domeny e-mail i jego dostępność na planach ⚠️ do sprawdzenia. SAML SSO to standardowo Business+ i wyżej (na Free i Pro tylko z organizacją Salesforce) ⚠️.",
+          "source": "Lekcja_2_User_Lifecycle.pdf"
+        }
+      ],
+      "checks": [
+        "q-ue-01",
+        "q-ue-02",
+        "q-ue-03",
+        "q-ue-04"
+      ]
+    },
+    {
+      "id": "ul-scim-idp",
+      "section": "user-lifecycle-management",
+      "subtopic": "ul-onboarding",
+      "title": "SCIM, IdP groups i domain claiming",
+      "icon": "🔄",
+      "source": "Lekcja_2_User_Lifecycle.pdf",
+      "cards": [
+        {
+          "type": "table",
+          "title": "JIT vs SCIM",
+          "headers": [
+            "",
+            "JIT (z SSO)",
+            "SCIM"
+          ],
+          "rows": [
+            [
+              "Kiedy powstaje konto",
+              "Przy pierwszym logowaniu",
+              "Od razu, gdy IdP doda osobę"
+            ],
+            [
+              "Aktualizacja danych (dział, nazwisko)",
+              "Nie",
+              "Tak"
+            ],
+            [
+              "Automatyczna deaktywacja",
+              "Nie",
+              "Tak"
+            ],
+            [
+              "Typowy scenariusz",
+              "„Konta mają powstawać przy logowaniu”",
+              "„Konto ma być wyłączone, gdy pracownik odchodzi”"
+            ]
+          ],
+          "source": "Lekcja_2_User_Lifecycle.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "IdP groups (tylko Enterprise)",
+          "body": "Admin łączy grupę z IdP (np. „Sprzedaż-PL” w Okcie) z workspace'ami i kanałami. Każdy, kto trafi do tej grupy, automatycznie dostaje do nich dostęp. Zarządzają tym **Org Owners** i **Org Admins**.\n\n- Workspace oznaczony jako **required**: członkowie grupy nie mogą go opuścić.\n- Kanały dodaje się jako **domyślne**, więc członek może z nich wyjść.\n- Jedno połączenie obejmuje do **100 kanałów**.\n- Odłączenie grupy od workspace'u **usuwa z niego wszystkich jej członków**.\n- Skład grupy zmienia się **w IdP**, a nie w Slacku.",
+          "source": "Lekcja_2_User_Lifecycle.pdf"
+        },
+        {
+          "type": "mnemonic",
+          "body": "Cel egzaminu: *Apply IdP groups after workspace access is granted*. Najpierw osoba dostaje dostęp do organizacji (SSO/SCIM), potem IdP groups rozprowadzają ją do właściwych workspace'ów i kanałów.",
+          "source": "Lekcja_2_User_Lifecycle.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Domain claiming (Enterprise)",
+          "body": "Organizacja zajmuje domenę (np. kwiatex.pl). Każdy, kto zakłada konto Slack z adresem @kwiatex.pl, trafia do **firmowej organizacji**, a nie do prywatnego workspace'u. Chroni to przed **Shadow IT**, czyli niekontrolowanymi Slackami zakładanymi przez pracowników.",
+          "source": "Lekcja_2_User_Lifecycle.pdf"
+        }
+      ],
+      "checks": [
+        "q-us-01",
+        "q-us-02",
+        "q-us-03",
+        "q-us-04",
+        "q-us-05"
+      ]
+    },
+    {
+      "id": "ul-routing",
+      "section": "user-lifecycle-management",
+      "subtopic": "ul-onboarding",
+      "title": "Kierowanie nowych osób",
+      "icon": "🧭",
+      "source": "Lekcja_2_User_Lifecycle.pdf",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Narzędzia admina",
+          "headers": [
+            "Narzędzie",
+            "Co robi"
+          ],
+          "rows": [
+            [
+              "Default channels",
+              "Każdy nowy członek trafia do nich automatycznie, np. #ogloszenia i #pomoc-it"
+            ],
+            [
+              "User groups",
+              "Nazwane grupy, np. @ksiegowosc, do oznaczania wszystkich naraz; mogą mieć domyślne kanały. Custom user groups od Pro"
+            ],
+            [
+              "Org-wide channels (Enterprise)",
+              "Kanały we wszystkich workspace'ach organizacji; mogą być domyślne dla wszystkich"
+            ],
+            [
+              "Default / required workspaces (Enterprise)",
+              "Nowa osoba trafia tam automatycznie; required nie pozwala wyjść"
+            ],
+            [
+              "IdP groups (Enterprise)",
+              "Najbardziej automatyczne: zmiana działu w IdP przenosi osobę do innych workspace'ów i kanałów"
+            ]
+          ],
+          "source": "Lekcja_2_User_Lifecycle.pdf"
+        },
+        {
+          "type": "scenario",
+          "title": "Księgowa Anna",
+          "problem": "Kwiatex zatrudnia księgową Annę. Od pierwszego dnia ma być we właściwych miejscach.",
+          "cause": "Nowa osoba ma konto, ale nie wie, gdzie rozmawiają jej koledzy.",
+          "solution": "HR dodaje ją w Okcie do grupy „Finanse”: **SCIM** zakłada konto, **IdP group** dodaje ją do workspace'u Finanse, a **default channels** pokazują #ogloszenia i #pomoc-it. Admin niczego nie klika.",
+          "source": "Lekcja_2_User_Lifecycle.pdf"
+        },
+        {
+          "type": "trap",
+          "body": "„Nowy pracownik działu ma automatycznie trafić do kanałów swojego działu” → **user group z domyślnymi kanałami** albo (Enterprise) **IdP group**.",
+          "source": "Lekcja_2_User_Lifecycle.pdf"
+        }
+      ],
+      "checks": [
+        "q-ur-01",
+        "q-ur-02",
+        "q-ur-03",
+        "q-ur-04"
+      ]
+    },
+    {
+      "id": "ul-changes",
+      "section": "user-lifecycle-management",
+      "subtopic": "ul-changes",
+      "title": "Zmiany w trakcie pracy",
+      "icon": "🔀",
+      "source": "Lekcja_2_User_Lifecycle.pdf",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Typ konta i rola",
+          "body": "Admin może zmienić **account type**: pełnego członka na Multi-Channel Guest (np. przejście na umowę zlecenie) albo gościa na pełnego członka (kontraktor zostaje zatrudniony). Może też nadać lub odebrać rolę, zawsze **najwęższą**, która wystarczy.\n\nHierarchia: **Primary Owner** mianuje Ownerów, **Ownerzy** mianują Adminów. **Admin nie może zrobić nikogo Ownerem.**",
+          "source": "Lekcja_2_User_Lifecycle.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Goście: przepustka z datą ważności",
+          "body": "Konto gościa można ustawić z **datą wygaśnięcia** (time limit). Po tej dacie konto samo się deaktywuje. Idealne dla kontraktora na trzy miesiące.\n\nGoście **nie widzą** kanałów publicznych, do których ich nie dodano, i **nie tworzą** kanałów. „Gość nie widzi kanału #x” → dodaj go do kanału. Jeśli to **SCG**, ma tylko jeden kanał, więc trzeba go zmienić na **MCG**.",
+          "source": "Lekcja_2_User_Lifecycle.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Slack Connect a cykl życia",
+          "body": "Osoby z innych firm w kanałach Slack Connect **nie są Twoimi użytkownikami**. Ich konta żyją i umierają w ich firmie. Gdy pracownik partnera odchodzi, deaktywuje go jego admin i znika on ze wspólnego kanału.\n\nKontrolujesz tylko, kto u Ciebie może wysyłać i akceptować zaproszenia oraz czy wymagają zatwierdzenia przez admina. Ustawienia zatwierdzania: **Pro i Business+** (Workspace Owners/Admins), **Enterprise** (Org Owners/Admins); można je ustawić inaczej dla konkretnych firm.",
+          "source": "Lekcja_2_User_Lifecycle.pdf"
+        },
+        {
+          "type": "warning",
+          "body": "Szczegóły limitu czasu dla gości (kto może go ustawiać, czy da się wymusić limit domyślny) ⚠️ do sprawdzenia w Help Center.",
+          "source": "Lekcja_2_User_Lifecycle.pdf"
+        }
+      ],
+      "checks": [
+        "q-uc-01",
+        "q-uc-02",
+        "q-uc-03",
+        "q-uc-04"
+      ]
+    },
+    {
+      "id": "ul-deactivation",
+      "section": "user-lifecycle-management",
+      "subtopic": "ul-changes",
+      "title": "Deaktywacja",
+      "icon": "🚫",
+      "source": "Lekcja_2_User_Lifecycle.pdf",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Deaktywacja, a nie usunięcie",
+          "body": "Gdy ktoś odchodzi, konto się **deaktywuje** (deactivate), a nie usuwa. To kluczowe słowo na egzaminie.\n\n- Osoba zostaje **wylogowana ze wszystkich urządzeń** i nie zaloguje się ponownie.\n- Zostaje usunięta ze wszystkich kanałów, bez powiadomienia.\n- **Wiadomości i pliki zostają.**\n- Profil zostaje; usunięcie danych profilu może zlecić tylko **Primary Owner**.\n- Aplikacje zainstalowane przez tę osobę mogą przestać działać, więc ważne integracje instaluj z konta, które nie zniknie.\n- Deaktywację można cofnąć (**reactivate**).",
+          "source": "Lekcja_2_User_Lifecycle.pdf"
+        },
+        {
+          "type": "table",
+          "title": "Kto kogo może deaktywować",
+          "headers": [
+            "Kto",
+            "Kogo"
+          ],
+          "rows": [
+            [
+              "Workspace Admin",
+              "Członków i gości"
+            ],
+            [
+              "Workspace Owner",
+              "Także Adminów"
+            ],
+            [
+              "Workspace Primary Owner",
+              "Także Ownerów. Jego samego nie da się deaktywować, dopóki nie przekaże własności"
+            ],
+            [
+              "Org Admin / Org Owner",
+              "Członków, gości, Workspace Adminów i Ownerów"
+            ],
+            [
+              "Org Primary Owner",
+              "Także Org Ownerów i Org Adminów"
+            ]
+          ],
+          "source": "Lekcja_2_User_Lifecycle.pdf"
+        },
+        {
+          "type": "mnemonic",
+          "body": "Możesz wyłączyć tylko kogoś **niżej od siebie** w hierarchii.",
+          "source": "Lekcja_2_User_Lifecycle.pdf"
+        },
+        {
+          "type": "trap",
+          "body": "Enterprise: **usunięcie z workspace'u to nie deaktywacja**. Osoba dalej jest w organizacji i w innych workspace'ach. Deaktywacja działa na poziomie **organizacji**, we wszystkich workspace'ach naraz.",
+          "source": "Lekcja_2_User_Lifecycle.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Najlepsza praktyka: SCIM",
+          "body": "HR wyłącza osobę w IdP, a SCIM natychmiast deaktywuje konto w Slacku. Ręczna deaktywacja grozi tym, że ktoś zapomni i były pracownik zachowa dostęp.",
+          "source": "Lekcja_2_User_Lifecycle.pdf"
+        },
+        {
+          "type": "warning",
+          "body": "Uprawnienia system roles Security Admin i Users Admin do deaktywacji (Help Center podaje sprzeczne opisy) oraz rozliczanie deaktywowanych kont (Fair Billing Policy) ⚠️ do sprawdzenia.",
+          "source": "Lekcja_2_User_Lifecycle.pdf"
+        }
+      ],
+      "checks": [
+        "q-ud-01",
+        "q-ud-02",
+        "q-ud-03",
+        "q-ud-04"
+      ]
+    },
+    {
+      "id": "wo-settings",
+      "section": "workspace-org-management",
+      "subtopic": "wo-settings",
+      "title": "Ustawienia workspace'u i organizacji",
+      "icon": "⚙️",
+      "source": "Lekcja_3_Workspace_and_Organization_Management.pdf",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Dwa piętra ustawień",
+          "headers": [
+            "",
+            "Workspace settings",
+            "Organization settings / Admin dashboard"
+          ],
+          "rows": [
+            [
+              "Plan",
+              "Każdy",
+              "Tylko Enterprise"
+            ],
+            [
+              "Kto ustawia",
+              "Workspace Owner albo Admin",
+              "Org Owners i Org Admins"
+            ],
+            [
+              "Zasięg",
+              "Jeden budynek",
+              "Cały kampus"
+            ]
+          ],
+          "source": "Lekcja_3_Workspace_and_Organization_Management.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Policy organizacji wygrywa",
+          "body": "Gdy organizacja ustawi **policy** dla danego ustawienia, workspace'y **nie mogą jej zmienić**. Gdy organizacja niczego nie narzuca, każdy workspace decyduje sam.\n\nAnalogia: centrala ogłasza zakaz palenia we wszystkich budynkach i kierownik budynku nie może go odwołać, ale godziny otwarcia kuchni ustala sam.",
+          "source": "Lekcja_3_Workspace_and_Organization_Management.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Lista „kto może”",
+          "body": "Większość funkcji ma w ustawieniach **permissions**, czyli listę wyboru, kto może z nich korzystać. Typowe ustawienia:\n\n- tworzenie kanałów publicznych i prywatnych,\n- archiwizowanie i zmiana nazw kanałów,\n- używanie @channel, @here i @everyone,\n- zapraszanie nowych osób,\n- tworzenie i edycja user groups,\n- instalowanie aplikacji,\n- wysyłanie zaproszeń Slack Connect.\n\n„Tylko admini mogą tworzyć kanały, a firma chce, żeby każdy mógł” → zmień tę listę w ustawieniach workspace'u (w Enterprise w zasadach organizacji, jeśli to ona zablokowała ustawienie).",
+          "source": "Lekcja_3_Workspace_and_Organization_Management.pdf"
+        },
+        {
+          "type": "warning",
+          "body": "Dokładne nazwy opcji na listach uprawnień (np. Everyone / Everyone except guests / Workspace Admins and Owners only / Specific people) różnią się między ustawieniami ⚠️.",
+          "source": "Lekcja_3_Workspace_and_Organization_Management.pdf"
+        }
+      ],
+      "checks": [
+        "q-ws-01",
+        "q-ws-02",
+        "q-ws-03",
+        "q-ws-04"
+      ]
+    },
+    {
+      "id": "wo-channels",
+      "section": "workspace-org-management",
+      "subtopic": "wo-settings",
+      "title": "Porządek w kanałach",
+      "icon": "🧹",
+      "source": "Lekcja_3_Workspace_and_Organization_Management.pdf",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Kto tworzy i zmienia kanały",
+          "body": "W permissions admin decyduje, kto może tworzyć kanały publiczne, kto prywatne, kto je archiwizuje i zmienia im nazwy. Częsta praktyka: każdy tworzy kanały, ale obowiązują **konwencje nazw** z prefiksami, np. `#proj-`, `#team-`, `#help-`, żeby łatwo je znaleźć.",
+          "source": "Lekcja_3_Workspace_and_Organization_Management.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Posting permissions: kanał ogłoszeniowy",
+          "body": "W każdym kanale można ograniczyć, **kto może pisać**. W #ogloszenia czyta cała firma, ale pisze tylko dział komunikacji.\n\nTo odpowiedź na scenariusz „kanał ogłoszeń tonie w przypadkowych wiadomościach”, a nie archiwizacja ani kanał prywatny.",
+          "source": "Lekcja_3_Workspace_and_Organization_Management.pdf"
+        },
+        {
+          "type": "table",
+          "title": "@channel, @here, @everyone",
+          "headers": [
+            "Wzmianka",
+            "Kogo powiadamia"
+          ],
+          "rows": [
+            [
+              "@channel",
+              "Wszystkich w kanale"
+            ],
+            [
+              "@here",
+              "Tylko aktywnych w tej chwili"
+            ],
+            [
+              "@everyone",
+              "Wszystkich w kanale ogólnym workspace'u"
+            ]
+          ],
+          "source": "Lekcja_3_Workspace_and_Organization_Management.pdf"
+        },
+        {
+          "type": "trap",
+          "body": "„2000 osób dostaje powiadomienia przez przypadkowe @channel” → **ogranicz, kto może używać @channel/@here**.\n\n„Zachowaj historię” → **archiwizacja**. Usunięcie kasuje treść na zawsze, niezależnie od retention policies, i zwykle jest zarezerwowane dla Ownerów i Adminów.",
+          "source": "Lekcja_3_Workspace_and_Organization_Management.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Kto pilnuje kanałów",
+          "body": "- **Channel Manager** (plany płatne): jeden lub kilka kanałów.\n- **Channel management tools** dla adminów: zarządzanie kanałami z panelu, także takimi, w których admin nie jest (zmiana właścicieli, archiwizacja, w Enterprise przenoszenie między workspace'ami).\n- **Channels Admin** (system role, Enterprise): tylko władza nad kanałami, bez reszty uprawnień admina.",
+          "source": "Lekcja_3_Workspace_and_Organization_Management.pdf"
+        },
+        {
+          "type": "warning",
+          "body": "Szczegółowe opcje posting permissions (np. blokada odpowiedzi w wątkach), zamiana kanału prywatnego na publiczny oraz dostępność channel management tools na planach ⚠️ do sprawdzenia.",
+          "source": "Lekcja_3_Workspace_and_Organization_Management.pdf"
+        }
+      ],
+      "checks": [
+        "q-wc-01",
+        "q-wc-02",
+        "q-wc-03",
+        "q-wc-04"
+      ]
+    },
+    {
+      "id": "wo-enterprise-channels",
+      "section": "workspace-org-management",
+      "subtopic": "wo-enterprise",
+      "title": "Enterprise: kanały i workspace'y",
+      "icon": "🏢",
+      "source": "Lekcja_3_Workspace_and_Organization_Management.pdf",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Trzy zasięgi kanału",
+          "headers": [
+            "Rodzaj",
+            "Kto go widzi",
+            "Przykład"
+          ],
+          "rows": [
+            [
+              "Zwykły kanał",
+              "Jeden workspace",
+              "#magazyn w workspace Produkcja"
+            ],
+            [
+              "Multi-workspace channel",
+              "Kilka wybranych workspace'ów",
+              "#projekt-alfa w Sprzedaży i Produkcji"
+            ],
+            [
+              "Org-wide channel",
+              "Wszystkie workspace'y organizacji",
+              "#ogloszenia-globalne"
+            ]
+          ],
+          "source": "Lekcja_3_Workspace_and_Organization_Management.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Jeden kanał, jedna historia",
+          "body": "Multi-workspace i org-wide channel to nadal **jeden kanał z jedną historią**, a nie kopie. Wiadomość w #projekt-alfa napisana w Sprzedaży jest widoczna też w Produkcji.\n\nKanały innym workspace'om udostępniają domyślnie **Org Owners**, **Org Admins** i osoby z **Channels Admin**. Organizacja może dać to uprawnienie także Workspace Adminom albo członkom. **Org-wide channels** tworzą Org Owners i Org Admins.",
+          "source": "Lekcja_3_Workspace_and_Organization_Management.pdf"
+        },
+        {
+          "type": "steps",
+          "title": "Jak dodać osobę do kilku workspace'ów (jedno konto organizacyjne)",
+          "items": [
+            "Ręcznie w Admin dashboard (Manage members, dodaj do workspace'u).",
+            "Automatycznie przez **IdP groups**.",
+            "Przez ustawienie workspace'u jako **default** dla nowych osób.",
+            "Osoba sama dołącza, jeśli workspace jest dla niej widoczny i otwarty."
+          ],
+          "source": "Lekcja_3_Workspace_and_Organization_Management.pdf"
+        },
+        {
+          "type": "trap",
+          "body": "„Workspace Admin chce połączyć kanał z innym workspace'em i nie ma tej opcji” → to uprawnienie **nadaje organizacja**: trzeba je przyznać albo poprosić Org Admina.",
+          "source": "Lekcja_3_Workspace_and_Organization_Management.pdf"
+        },
+        {
+          "type": "warning",
+          "body": "Opcje widoczności workspace'u w organizacji (w notatce mniej więcej: Open, By request, Invite only, Hidden) i dokładne nazwy uprawnień do udostępniania kanałów ⚠️ do sprawdzenia.",
+          "source": "Lekcja_3_Workspace_and_Organization_Management.pdf"
+        }
+      ],
+      "checks": [
+        "q-we-01",
+        "q-we-02",
+        "q-we-03",
+        "q-we-04"
+      ]
+    },
+    {
+      "id": "wo-slack-connect",
+      "section": "workspace-org-management",
+      "subtopic": "wo-enterprise",
+      "title": "Konfiguracja Slack Connect",
+      "icon": "🤝",
+      "source": "Lekcja_3_Workspace_and_Organization_Management.pdf",
+      "cards": [
+        {
+          "type": "steps",
+          "title": "Jak powstaje kanał Slack Connect",
+          "items": [
+            "Ktoś z Kwiatexu tworzy kanał (albo wybiera istniejący) i wysyła zaproszenie na mail osoby z firmy partnerskiej.",
+            "Jeśli Kwiatex wymaga zatwierdzenia, zaproszenie najpierw trafia do admina Kwiatexu.",
+            "Osoba z firmy partnerskiej akceptuje zaproszenie i wybiera, w którym swoim workspace kanał ma się pojawić.",
+            "Jeśli firma partnerska wymaga zatwierdzenia, jej admin też musi się zgodzić.",
+            "Kanał działa: obie firmy widzą tę samą rozmowę, ale każda stosuje swoje zasady (np. retencja, DLP) do swoich danych."
+          ],
+          "source": "Lekcja_3_Workspace_and_Organization_Management.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Co admin może ustawić",
+          "body": "- Kto może wysyłać i akceptować zaproszenia: wszyscy, wybrane osoby albo tylko admini.\n- Czy zaproszenia wymagają zatwierdzenia przez admina i kto je zatwierdza.\n- Zatwierdzanie pojedynczo albo hurtem, **do 25 naraz**.\n- Ustawienia dla **konkretnych firm** (external connections), np. stały partner akceptowany automatycznie, inni po zatwierdzeniu.\n- Enterprise: Slack Connect we wszystkich albo tylko w wybranych workspace'ach, automatyczne reguły przez API.\n- Plany: **Pro i Business+** (Workspace Owners/Admins), **Enterprise** (Org Owners/Admins).",
+          "source": "Lekcja_3_Workspace_and_Organization_Management.pdf"
+        },
+        {
+          "type": "trap",
+          "body": "Kanały Slack Connect wymagają **planu płatnego**. Na Free są tylko rozmowy jeden na jeden.",
+          "source": "Lekcja_3_Workspace_and_Organization_Management.pdf"
+        },
+        {
+          "type": "warning",
+          "body": "Limit firm w jednym kanale Slack Connect (w notatce: ok. 250 organizacji) oraz to, co dokładnie widzi firma po odłączeniu (disconnect), ⚠️ do sprawdzenia. Istnieją też Slack Connect DMs z pojedynczą osobą z innej firmy.",
+          "source": "Lekcja_3_Workspace_and_Organization_Management.pdf"
+        }
+      ],
+      "checks": [
+        "q-sc-01",
+        "q-sc-02",
+        "q-sc-03",
+        "q-sc-04"
+      ]
+    },
+    {
+      "id": "wo-canvas-lists-sf",
+      "section": "workspace-org-management",
+      "subtopic": "wo-content",
+      "title": "Canvases, Lists i Salesforce channels",
+      "icon": "📝",
+      "source": "Lekcja_3_Workspace_and_Organization_Management.pdf",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Trzy funkcje z opisu kandydata",
+          "headers": [
+            "Funkcja",
+            "Co to jest",
+            "Dla admina"
+          ],
+          "rows": [
+            [
+              "Canvas",
+              "Dokument w Slacku, przypięty do kanału albo samodzielny, np. instrukcja dla nowych w #witamy",
+              "Kto może tworzyć canvasy, własne ustawienia retencji; Enterprise: szablony canvasów i kanałów (Template Admin)"
+            ],
+            [
+              "List",
+              "Prosta tabela do śledzenia spraw: kolumny, statusy, osoby odpowiedzialne",
+              "Własne ustawienia retencji"
+            ],
+            [
+              "Salesforce channel",
+              "Kanał połączony z rekordem Salesforce, np. opportunity „Kwiatex, duże zamówienie”",
+              "Połączeniem Slacka z Salesforce zarządza system role Salesforce Admin"
+            ]
+          ],
+          "source": "Lekcja_3_Workspace_and_Organization_Management.pdf"
+        },
+        {
+          "type": "trap",
+          "body": "Czy ktoś zobaczy albo edytuje dane rekordu w Salesforce channel, decydują jego **uprawnienia w Salesforce**, a nie w Slacku.",
+          "source": "Lekcja_3_Workspace_and_Organization_Management.pdf"
+        },
+        {
+          "type": "warning",
+          "body": "Uprawnienia do canvasów i list (odczyt/edycja), ich limity i różnice między planami oraz szczegóły Salesforce channels (kto łączy kanał z rekordem, licencje) ⚠️ do sprawdzenia.",
+          "source": "Lekcja_3_Workspace_and_Organization_Management.pdf"
+        }
+      ],
+      "checks": [
+        "q-cl-01",
+        "q-cl-02",
+        "q-cl-03",
+        "q-cl-04"
+      ]
+    },
+    {
+      "id": "gs-login-data",
+      "section": "governance-security-compliance",
+      "subtopic": "gs-security",
+      "title": "Logowanie i miejsce danych",
+      "icon": "🔐",
+      "source": "Lekcja_4_Governance_Security_and_Compliance.pdf",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Trzy słowa z tytułu",
+          "headers": [
+            "Pojęcie",
+            "Znaczenie",
+            "W biurowcu"
+          ],
+          "rows": [
+            [
+              "Security",
+              "Ochrona przed tym, żeby niepowołana osoba weszła do Slacka albo zobaczyła dane",
+              "Zamki, karty dostępu, kamery"
+            ],
+            [
+              "Compliance",
+              "Spełnianie wymagań prawa i regulatorów: jak długo trzymać dane, jak je wydać sądowi, jak chronić dane wrażliwe",
+              "Archiwum i procedury na kontrolę"
+            ],
+            [
+              "Governance",
+              "Zasady, kto co może, i pilnowanie, żeby były przestrzegane",
+              "Regulamin budynku i ochrona"
+            ]
+          ],
+          "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Kto wchodzi i jak",
+          "body": "- **SSO (SAML)**: logowanie przez IdP, **Business+** i wyżej. Admin może ustawić SSO jako **wymagane** dla wszystkich, żeby nikt nie logował się hasłem Slacka.\n- **2FA**: drugi składnik logowania, np. kod z aplikacji. Owner może wymagać 2FA od wszystkich; przy SSO zwykle wymusza się je w IdP.\n- **Session management**: jak długo sesja jest ważna; wylogowanie kogoś ze wszystkich urządzeń (np. po zgubieniu telefonu). W Enterprise: system role **Security Admin**.\n- **Access logs** (Pro i wyżej): lista logowań z IP i urządzeniami.",
+          "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+        },
+        {
+          "type": "table",
+          "title": "Gdzie i jak leżą dane",
+          "headers": [
+            "Funkcja",
+            "Co daje",
+            "Plan"
+          ],
+          "rows": [
+            [
+              "Data residency",
+              "Wybór regionu przechowywania danych, np. UE",
+              "Business+"
+            ],
+            [
+              "Enterprise Key Management (EKM)",
+              "Firma sama trzyma klucze szyfrujące we własnym AWS KMS i może je odebrać, co odcina dostęp do treści",
+              "Płatny dodatek do Enterprise"
+            ],
+            [
+              "HIPAA",
+              "Przepisy USA o danych medycznych (dane pacjentów)",
+              "Enterprise"
+            ]
+          ],
+          "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+        },
+        {
+          "type": "warning",
+          "body": "Dostępność wymuszenia 2FA na planach oraz plan dla ustawienia czasu sesji (prawdopodobnie Business+ i wyżej) ⚠️ do sprawdzenia.",
+          "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+        }
+      ],
+      "checks": [
+        "q-gl-01",
+        "q-gl-02",
+        "q-gl-03",
+        "q-gl-04"
+      ]
+    },
+    {
+      "id": "gs-retention-export",
+      "section": "governance-security-compliance",
+      "subtopic": "gs-data",
+      "title": "Retencja i eksport",
+      "icon": "🗄️",
+      "source": "Lekcja_4_Governance_Security_and_Compliance.pdf",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Retention policies",
+          "body": "Retention policy mówi, jak długo Slack trzyma wiadomości i pliki, zanim je **skasuje**. Domyślnie na planach płatnych Slack trzyma wszystko **na zawsze**. Firma może chcieć kasować dane np. po 3 latach, bo trzymanie niepotrzebnych danych to ryzyko prawne.",
+          "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+        },
+        {
+          "type": "table",
+          "title": "Retencja według planu",
+          "headers": [
+            "Plan",
+            "Opcje"
+          ],
+          "rows": [
+            [
+              "Free",
+              "Kasuj po 90 dniach albo trzymaj rok; dane starsze niż rok są kasowane"
+            ],
+            [
+              "Pro, Business+, Enterprise",
+              "Nigdy nie kasuj (z historią edycji albo bez) lub własny okres, np. 1095 dni"
+            ]
+          ],
+          "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Zasady retencji",
+          "body": "- Ustawia je **Workspace Owner**; w Enterprise Org Owner może ustawić jedną zasadę dla całej organizacji (przez Slack Support).\n- Owner może pozwolić członkom **nadpisywać** zasadę w kanałach prywatnych i DM-ach.\n- **Pliki** mają osobne ustawienie retencji od wiadomości. Canvasy i listy też mają własne.\n- Dane skasowane zgodnie z retencją są usunięte **na zawsze**.",
+          "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+        },
+        {
+          "type": "table",
+          "title": "Eksport danych",
+          "headers": [
+            "Plan",
+            "Co można wyeksportować",
+            "Kto"
+          ],
+          "rows": [
+            [
+              "Free, Pro",
+              "Tylko kanały publiczne (na Free pliki z ostatnich 90 dni)",
+              "Workspace Owners i Admins"
+            ],
+            [
+              "Business+",
+              "Także kanały prywatne i DM-y, po zatwierdzeniu przez Slack; możliwe cykliczne eksporty",
+              "Wniosek składa Owner, zatwierdza Primary Owner"
+            ],
+            [
+              "Enterprise",
+              "Także eksporty niestandardowe: wg typu rozmowy, osoby, workspace'u, w tym wszystkie rozmowy jednej osoby",
+              "Org Owners, Org Admins, system role Export Admin"
+            ]
+          ],
+          "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+        },
+        {
+          "type": "trap",
+          "body": "Eksport DM-ów na **Pro** jest niemożliwy. Potrzebny **Business+** (z zatwierdzeniem) albo Enterprise.\n\n„Prawnik potrzebuje całej korespondencji jednego pracownika, w tym DM-ów” → **Enterprise** (eksport pojedynczego użytkownika albo legal hold).",
+          "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+        }
+      ],
+      "checks": [
+        "q-gr-01",
+        "q-gr-02",
+        "q-gr-03",
+        "q-gr-04",
+        "q-gr-05"
+      ]
+    },
+    {
+      "id": "gs-legal-hold",
+      "section": "governance-security-compliance",
+      "subtopic": "gs-data",
+      "title": "Legal hold i Discovery API",
+      "icon": "⚖️",
+      "source": "Lekcja_4_Governance_Security_and_Compliance.pdf",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Legal hold",
+          "body": "Legal hold to polecenie „**nic nie kasować**” dla wybranych osób (**custodians**), np. pracowników zamieszanych w sprawę sądową.\n\n- Plan: **tylko Enterprise**.\n- Tworzy go **Legal Holds Admin** (rolę nadaje Primary Owner).\n- Zachowuje wiadomości i pliki tych osób, nawet gdy je **edytują albo usuną**.\n- **Wygrywa z retention policy.**\n- Do **1000 custodians** w jednym holdzie; dane eksportuje się jako JSON albo przez Discovery API.",
+          "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+        },
+        {
+          "type": "trap",
+          "body": "Legal hold **nie obejmuje** m.in. rozmów **Slack Connect**, reakcji emoji i danych z usuniętych kanałów.",
+          "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+        },
+        {
+          "type": "table",
+          "title": "Legal hold a inne narzędzia",
+          "headers": [
+            "Narzędzie",
+            "Co robi"
+          ],
+          "rows": [
+            [
+              "Retention policy",
+              "Kasuje dane według harmonogramu"
+            ],
+            [
+              "Legal hold",
+              "Wstrzymuje kasowanie dla wybranych osób i wygrywa z retencją"
+            ],
+            [
+              "Eksport",
+              "Wydaje dane; często potrzebny razem z holdem"
+            ]
+          ],
+          "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Discovery API (Enterprise)",
+          "body": "Pozwala zewnętrznym narzędziom do archiwizacji, **eDiscovery** i DLP (np. systemom działu prawnego) czytać dane ze Slacka, łącznie z prywatnymi kanałami i DM-ami.\n\n„Firma musi archiwizować całą komunikację w swoim systemie archiwizacji” → **Discovery API**.",
+          "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+        }
+      ],
+      "checks": [
+        "q-lh-01",
+        "q-lh-02",
+        "q-lh-03",
+        "q-lh-04"
+      ]
+    },
+    {
+      "id": "gs-dlp-ib",
+      "section": "governance-security-compliance",
+      "subtopic": "gs-protection",
+      "title": "DLP i Information Barriers",
+      "icon": "🛑",
+      "source": "Lekcja_4_Governance_Security_and_Compliance.pdf",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "DLP: wyłapywanie wrażliwych danych",
+          "body": "**DLP** (Data Loss Prevention) skanuje wiadomości i reaguje, gdy ktoś wkleja np. numer karty, PESEL albo klucz API. To odpowiedź na cel egzaminu o udostępnianiu **PII** (danych osobowych).\n\n- Plan: **Enterprise** (natywne DLP). Zewnętrzne DLP przez Discovery API to też Enterprise.\n- Konfiguruje **DLP Admin**.\n- Reguły: gotowe (numery kart, krajowe numery identyfikacyjne, klucze API np. AWS, GitHub) i własne **regex**.",
+          "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Reakcje i zakres DLP",
+          "body": "- Reakcje: tylko **alert** dla admina, **ostrzeżenie** dla autora albo **ukrycie** wiadomości (tombstone) do przeglądu. Admin może ją potem usunąć albo przywrócić.\n- Zakres: regułę można ograniczyć np. tylko do kanałów **Slack Connect** (żeby dane nie wyciekały do innych firm) albo do wybranych workspace'ów.\n- **Nie skanuje** m.in. obrazów, wideo i plików powyżej 100 MB.",
+          "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Information Barriers (Enterprise)",
+          "body": "Blokują komunikację między wskazanymi grupami. Klasyka: w banku **analitycy** znający poufne informacje o spółkach nie mogą rozmawiać z **maklerami**, bo byłby to konflikt interesów. Analogia: dwa skrzydła budynku bez przejścia między nimi.",
+          "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+        },
+        {
+          "type": "mnemonic",
+          "body": "**DLP** pilnuje, **co** ktoś pisze. **Information Barriers** pilnują, **kto z kim** może rozmawiać.",
+          "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+        },
+        {
+          "type": "warning",
+          "body": "Co dokładnie blokuje bariera (w notatce: DM-y, wspólne kanały i huddle) i szczegóły konfiguracji (user groups / IdP groups, kto ustawia; zwykle kontakt ze Slackiem) ⚠️ do sprawdzenia. Także ograniczanie pobierania plików na prywatne urządzenia (MDM, np. Microsoft Intune) ⚠️.",
+          "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+        }
+      ],
+      "checks": [
+        "q-di-01",
+        "q-di-02",
+        "q-di-03",
+        "q-di-04"
+      ]
+    },
+    {
+      "id": "gs-audit-moderation",
+      "section": "governance-security-compliance",
+      "subtopic": "gs-protection",
+      "title": "Audit logs i moderacja",
+      "icon": "🕵️",
+      "source": "Lekcja_4_Governance_Security_and_Compliance.pdf",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Audit logs (Enterprise)",
+          "body": "Dziennik zdarzeń w całej organizacji: kto się zalogował, zainstalował aplikację, zmienił ustawienie, wyeksportował dane, utworzył kanał Slack Connect. Dostępny w panelu i przez **Audit Logs API**, które zasila firmowy **SIEM** (np. Splunk). Dostęp daje **Audit Logs Admin**.\n\nCel egzaminu „track a security concern in Enterprise Grid” prawie zawsze prowadzi do **audit logs**.",
+          "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+        },
+        {
+          "type": "table",
+          "title": "Access logs vs audit logs",
+          "headers": [
+            "",
+            "Access logs",
+            "Audit logs"
+          ],
+          "rows": [
+            [
+              "Plan",
+              "Pro i wyżej",
+              "Enterprise"
+            ],
+            [
+              "Co pokazują",
+              "Logowania: kiedy, skąd, z jakiego urządzenia",
+              "Działania: zmiany ustawień, instalacje aplikacji, eksporty, zmiany ról i wiele innych"
+            ],
+            [
+              "Typowe pytanie",
+              "„Czy ktoś logował się z obcego kraju?”",
+              "„Kto zmienił ustawienie retencji i kiedy?”"
+            ]
+          ],
+          "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Moderacja treści",
+          "body": "- **Flagging** (Enterprise): członek zgłasza wiadomość, profil (np. obraźliwe zdjęcie) albo nazwę lub opis kanału.\n- Zgłoszenia przeglądają **Org Owners** i **Content Admin**. Mogą odrzucić zgłoszenie, ukryć wiadomość lub zdjęcie profilowe, zmienić nazwę kanału albo usunąć jego opis.\n- Autor dostaje informację, że treść ukryto, a zgłaszający, że zgłoszenie rozpatrzono.\n- Dobra praktyka: **kodeks postępowania**, np. w canvasie w #witamy.",
+          "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+        },
+        {
+          "type": "warning",
+          "body": "Moderacja na niższych planach (ręczne usunięcie wiadomości przez admina, jeśli ustawienia na to pozwalają; w poważnych przypadkach deaktywacja) ⚠️ do sprawdzenia.",
+          "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+        }
+      ],
+      "checks": [
+        "q-am-01",
+        "q-am-02",
+        "q-am-03",
+        "q-am-04"
+      ]
+    },
+    {
+      "id": "gs-plan-cheatsheet",
+      "section": "governance-security-compliance",
+      "subtopic": "gs-protection",
+      "title": "Wymaganie → plan",
+      "icon": "📋",
+      "source": "Lekcja_4_Governance_Security_and_Compliance.pdf",
+      "cards": [
+        {
+          "type": "table",
+          "title": "Wymaganie → minimalny plan (1/2)",
+          "headers": [
+            "Wymaganie w scenariuszu",
+            "Plan",
+            "Funkcja"
+          ],
+          "rows": [
+            [
+              "Pełna historia, goście, własna retencja",
+              "Pro",
+              "Unlimited history, guests, retention"
+            ],
+            [
+              "Lista logowań z IP",
+              "Pro",
+              "Access logs"
+            ],
+            [
+              "Logowanie firmowym kontem, automatyczne konta",
+              "Business+",
+              "SAML SSO, SCIM"
+            ],
+            [
+              "Eksport prywatnych kanałów i DM-ów",
+              "Business+",
+              "All-conversations export"
+            ],
+            [
+              "Dane muszą być w UE",
+              "Business+",
+              "Data residency"
+            ]
+          ],
+          "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+        },
+        {
+          "type": "table",
+          "title": "Wymaganie → minimalny plan (2/2)",
+          "headers": [
+            "Wymaganie w scenariuszu",
+            "Plan",
+            "Funkcja"
+          ],
+          "rows": [
+            [
+              "Kilka workspace'ów pod jednym zarządem",
+              "Enterprise",
+              "Enterprise org"
+            ],
+            [
+              "Kto zmienił ustawienie / zainstalował aplikację",
+              "Enterprise",
+              "Audit logs"
+            ],
+            [
+              "Zachować dane pracownika na potrzeby sądu",
+              "Enterprise",
+              "Legal hold"
+            ],
+            [
+              "Cała korespondencja jednej osoby",
+              "Enterprise",
+              "Single-user export / legal hold"
+            ],
+            [
+              "Archiwizacja w zewnętrznym systemie, eDiscovery",
+              "Enterprise",
+              "Discovery API"
+            ],
+            [
+              "Wyłapywanie numerów kart, PII",
+              "Enterprise",
+              "DLP"
+            ],
+            [
+              "Zakaz rozmów między działami",
+              "Enterprise",
+              "Information Barriers"
+            ],
+            [
+              "Dane medyczne (USA)",
+              "Enterprise",
+              "HIPAA"
+            ],
+            [
+              "Zgłaszanie i moderacja treści",
+              "Enterprise",
+              "Flagging + Content Admin"
+            ],
+            [
+              "Własne klucze szyfrujące",
+              "Enterprise + dodatek",
+              "EKM"
+            ]
+          ],
+          "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Sygnały migracji do Enterprise",
+          "body": "Kilka osobnych workspace'ów albo plan połączenia po **fuzji**, potrzeba **centralnych zasad**, wymagania regulacyjne (finanse, zdrowie, administracja), **audyt bezpieczeństwa**.\n\n**GovSlack** to osobna oferta dla administracji rządowej USA (FedRAMP, ITAR); na egzaminie pojawia się rzadko.",
+          "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+        },
+        {
+          "type": "table",
+          "title": "System roles z tego działu",
+          "headers": [
+            "Rola",
+            "Do czego"
+          ],
+          "rows": [
+            [
+              "Legal Holds Admin",
+              "Legal holdy"
+            ],
+            [
+              "DLP Admin",
+              "Reguły DLP"
+            ],
+            [
+              "Audit Logs Admin",
+              "Audit logs"
+            ],
+            [
+              "Content Admin",
+              "Zgłoszone treści"
+            ],
+            [
+              "Export Admin",
+              "Eksporty danych"
+            ],
+            [
+              "Security Admin",
+              "Sesje i bezpieczeństwo"
+            ]
+          ],
+          "source": "Lekcja_4_Governance_Security_and_Compliance.pdf"
+        }
+      ],
+      "checks": [
+        "q-gp-01",
+        "q-gp-02",
+        "q-gp-03",
+        "q-gp-04"
+      ]
+    },
+    {
+      "id": "ap-scopes",
+      "section": "app-ai-automations",
+      "subtopic": "ap-apps",
+      "title": "Aplikacje i scopes",
+      "icon": "🧩",
+      "source": "Lekcja_5_Apps_AI_and_Automations.pdf",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Czym jest aplikacja",
+          "body": "Aplikacja (app) to program innej firmy albo Twój własny, który łączy się ze Slackiem, np. Google Drive, Jira, Zoom, Salesforce. Aplikacje znajdziesz w **Slack Marketplace** (dawniej App Directory). Firma może też napisać własną **custom app**.\n\nAnalogia: firma zewnętrzna z przepustką, np. firma sprzątająca. Pytanie admina: do których pomieszczeń ją wpuścić i co może stamtąd wynieść?",
+          "source": "Lekcja_5_Apps_AI_and_Automations.pdf"
+        },
+        {
+          "type": "table",
+          "title": "Scopes: lista uprawnień aplikacji",
+          "headers": [
+            "Scope",
+            "Co pozwala aplikacji",
+            "Ryzyko"
+          ],
+          "rows": [
+            [
+              "chat:write",
+              "Wysyłać wiadomości jako bot",
+              "Niskie"
+            ],
+            [
+              "channels:read",
+              "Widzieć listę kanałów publicznych",
+              "Niskie"
+            ],
+            [
+              "channels:history",
+              "Czytać wiadomości w kanałach publicznych",
+              "Średnie"
+            ],
+            [
+              "users:read.email",
+              "Widzieć adresy e-mail ludzi",
+              "Średnie (dane osobowe)"
+            ],
+            [
+              "groups:history, im:history",
+              "Czytać kanały prywatne i DM-y",
+              "Wysokie"
+            ],
+            [
+              "admin.*",
+              "Zmieniać ustawienia administracyjne",
+              "Bardzo wysokie"
+            ]
+          ],
+          "source": "Lekcja_5_Apps_AI_and_Automations.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Bot token vs user token",
+          "body": "**Bot token** działa jako osobny użytkownik-bot i widzi tylko to, gdzie go dodano. **User token** działa w imieniu konkretnej osoby i widzi to, co ona.\n\nAplikacja prosząca o user token z dostępem do DM-ów to większe ryzyko niż bot piszący w jednym kanale.",
+          "source": "Lekcja_5_Apps_AI_and_Automations.pdf"
+        },
+        {
+          "type": "warning",
+          "body": "Dokładne nazwy scopes sprawdź w dokumentacji Slack API ⚠️. Na egzaminie liczy się logika, nie nazwy.",
+          "source": "Lekcja_5_Apps_AI_and_Automations.pdf"
+        }
+      ],
+      "checks": [
+        "q-as-01",
+        "q-as-02",
+        "q-as-03",
+        "q-as-04"
+      ]
+    },
+    {
+      "id": "ap-approval",
+      "section": "app-ai-automations",
+      "subtopic": "ap-apps",
+      "title": "Zatwierdzanie aplikacji",
+      "icon": "✅",
+      "source": "Lekcja_5_Apps_AI_and_Automations.pdf",
+      "cards": [
+        {
+          "type": "steps",
+          "title": "Jak działa app approval",
+          "items": [
+            "Domyślnie członkowie instalują aplikacje sami. W firmie dbającej o bezpieczeństwo Owner włącza **app approval**.",
+            "Pracownik chce niezatwierdzoną aplikację: zamiast ją zainstalować, wysyła **request**, opcjonalnie z uzasadnieniem.",
+            "Prośba trafia do **app managers**: domyślnie do Ownerów, ale Owner może wyznaczyć inne osoby lub grupy. W Enterprise: system role **Integrations Admin**.",
+            "App manager sprawdza **scopes** i decyduje: approve, restrict albo odrzuca prośbę."
+          ],
+          "source": "Lekcja_5_Apps_AI_and_Automations.pdf"
+        },
+        {
+          "type": "table",
+          "title": "Narzędzia app managera",
+          "headers": [
+            "Narzędzie",
+            "Co robi"
+          ],
+          "rows": [
+            [
+              "Pre-approve",
+              "Sprawdzone aplikacje (np. Google Drive, Zoom) każdy instaluje od razu"
+            ],
+            [
+              "Restrict",
+              "Aplikacji nie da się zainstalować ani o nią poprosić"
+            ],
+            [
+              "Automation rules",
+              "Automatycznie zatwierdzają, blokują albo kierują do przeglądu prośby spełniające warunki, np. ryzykowne scopes"
+            ],
+            [
+              "Enterprise",
+              "Zasada organizacji włącza app approval we wszystkich workspace'ach; zatwierdzanie dla całej organizacji albo wybranych workspace'ów"
+            ]
+          ],
+          "source": "Lekcja_5_Apps_AI_and_Automations.pdf"
+        },
+        {
+          "type": "trap",
+          "body": "**Restrict nie odinstalowuje** aplikacji już zainstalowanej. To trzeba zrobić osobno.",
+          "source": "Lekcja_5_Apps_AI_and_Automations.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Scopes a polityka bezpieczeństwa",
+          "body": "- Porównaj scopes aplikacji z polityką. Jeśli choć jeden ją narusza, nie zatwierdzaj aplikacji w tej postaci.\n- Czy aplikacja potrzebuje tych scopes? Bot do ogłoszeń nie musi czytać DM-ów.\n- Opcje: odrzuć i zaproponuj alternatywę, poproś dostawcę o wersję z mniejszą liczbą scopes, zatwierdź tylko dla jednego workspace'u albo kanału.\n- **Approving an app = approving its scopes.** Nowa wersja z dodatkowymi scopes wymaga ponownego zatwierdzenia. To samo dotyczy **connector steps** w Workflow Builder.",
+          "source": "Lekcja_5_Apps_AI_and_Automations.pdf"
+        }
+      ],
+      "checks": [
+        "q-aa-01",
+        "q-aa-02",
+        "q-aa-03",
+        "q-aa-04"
+      ]
+    },
+    {
+      "id": "ap-workflows",
+      "section": "app-ai-automations",
+      "subtopic": "ap-workflows",
+      "title": "Workflow Builder",
+      "icon": "⚡",
+      "source": "Lekcja_5_Apps_AI_and_Automations.pdf",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Przepis kulinarny",
+          "body": "Workflow Builder buduje automatyczne procedury z gotowych klocków, **bez kodu**. Jest **wyzwalacz** (kiedy zaczynamy) i **kroki** (co robimy po kolei). Dostępny na planach płatnych.\n\nPrzykład z Kwiatexu: nowa osoba dołącza do #witamy → wiadomość powitalna z linkiem do canvasa z zasadami → formularz z rozmiarem koszulki → odpowiedź trafia do listy HR.",
+          "source": "Lekcja_5_Apps_AI_and_Automations.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Wyzwalacze i kroki",
+          "body": "**Wyzwalacze**: link lub skrót (np. przypięty w kanale), **harmonogram** (np. poniedziałek 9:00), **reakcja emoji**, zdarzenia z zewnątrz (np. webhook).\n\n**Kroki**:\n- standardowe: wyślij wiadomość, pokaż formularz, dodaj do listy, utwórz kanał,\n- **connector steps**: kroki z aplikacji (Google Sheets, Salesforce, Jira); wymagają zalogowania i mogą wymagać zatwierdzenia aplikacji,\n- **conditional branches**: „jeśli... to...”, np. urlop dłuższy niż 5 dni trafia też do dyrektora,\n- **AI steps** (Business+): np. podsumuj treść formularza.",
+          "source": "Lekcja_5_Apps_AI_and_Automations.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Kto tworzy i kto zarządza",
+          "body": "- Domyślnie workflowy tworzy każdy **pełny członek**. **Goście** mogą z nich korzystać, ale ich nie tworzą.\n- Admin może ograniczyć, kto tworzy workflowy, i kontrolować connector steps oraz custom steps.\n- Twórca może dodać **workflow managers**, którzy edytują workflow i widzą jego aktywność.\n- Admin widzi wszystkie opublikowane workflowy i ich logi. W Enterprise: system role **Workflow Admin**.\n\nSalesforce **Flow** może wysyłać wiadomości do Slacka (np. wygrana szansa → #sukcesy). W drugą stronę workflow w Slacku może przez connector step utworzyć lub zaktualizować rekord w Salesforce.",
+          "source": "Lekcja_5_Apps_AI_and_Automations.pdf"
+        },
+        {
+          "type": "warning",
+          "body": "Wyzwalacze typu dołączenie do kanału albo utworzenie kanału, limity conditional branches (do 5 poziomów zagnieżdżenia wg materiałów) i plan, a także szczegóły konfiguracji Salesforce Flow ⚠️ do sprawdzenia.",
+          "source": "Lekcja_5_Apps_AI_and_Automations.pdf"
+        }
+      ],
+      "checks": [
+        "q-aw-01",
+        "q-aw-02",
+        "q-aw-03",
+        "q-aw-04"
+      ]
+    },
+    {
+      "id": "ap-ai-plans",
+      "section": "app-ai-automations",
+      "subtopic": "ap-ai",
+      "title": "AI: co na jakim planie",
+      "icon": "✨",
+      "source": "Lekcja_5_Apps_AI_and_Automations.pdf",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "AI w zwykłych planach",
+          "body": "Od 2025 roku funkcje AI są wbudowane w zwykłe plany płatne. Wcześniej **Slack AI** był osobnym dodatkiem. Cel egzaminu: wdrożyć AI w firmie i wiedzieć, co jest na którym planie.",
+          "source": "Lekcja_5_Apps_AI_and_Automations.pdf"
+        },
+        {
+          "type": "table",
+          "title": "Funkcje AI według planu",
+          "headers": [
+            "Plan",
+            "Funkcje AI"
+          ],
+          "rows": [
+            [
+              "Free",
+              "Brak (ewentualnie ograniczony podgląd)"
+            ],
+            [
+              "Pro",
+              "Conversation summaries (podsumowanie kanału lub wątku), huddle notes, automatyczne filtry wyszukiwania"
+            ],
+            [
+              "Business+",
+              "Do tego recaps, search answers, podsumowania plików, tłumaczenia, wyjaśnianie wiadomości, AI w canvasach i Workflow Builder, pełny Slackbot jako osobisty agent AI"
+            ],
+            [
+              "Enterprise+",
+              "Do tego **enterprise search**: wyszukiwanie także w podłączonych systemach, np. Google Drive, Salesforce"
+            ]
+          ],
+          "source": "Lekcja_5_Apps_AI_and_Automations.pdf"
+        },
+        {
+          "type": "mnemonic",
+          "body": "**Pro** = podsumowania i notatki z huddle. **Business+** = recaps, tłumaczenia, search answers. **Enterprise+** = enterprise search.",
+          "source": "Lekcja_5_Apps_AI_and_Automations.pdf"
+        }
+      ],
+      "checks": [
+        "q-ai-01",
+        "q-ai-02",
+        "q-ai-03",
+        "q-ai-04"
+      ]
+    },
+    {
+      "id": "ap-ai-admin",
+      "section": "app-ai-automations",
+      "subtopic": "ap-ai",
+      "title": "AI: kontrola admina i bezpieczeństwo",
+      "icon": "🛡️",
+      "source": "Lekcja_5_Apps_AI_and_Automations.pdf",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Kontrola admina",
+          "body": "- AI zarządzają Workspace Owners/Admins albo Org Owners/Admins.\n- W zwykłym workspace każdą funkcję AI ustawiasz na **Everyone** albo **No one**.\n- W **Enterprise** dokładniej: wybrane osoby i grupy, wszyscy oprócz wybranych, wszyscy albo nikt. To odpowiedź na „najpierw pilotaż AI w jednym dziale”.\n- **Primary Owner** decyduje, czy nowe funkcje AI włączają się automatycznie. Pełna blokada generatywnego AI = wyłącz istniejące funkcje **i** tę opcję.\n- Niektóre funkcje mają dodatkowe opcje, np. czy huddle notes zawierają transkrypcję.\n- Enterprise search włączają Org Owners/Org Admins.",
+          "source": "Lekcja_5_Apps_AI_and_Automations.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Dane i bezpieczeństwo AI",
+          "body": "AI widzi **tylko to, do czego dany użytkownik ma dostęp**. Podsumowanie nie ujawni treści kanału prywatnego komuś, kto do niego nie należy.\n\nDane z AI podlegają tym samym zasadom co reszta Slacka (retencja, uprawnienia).",
+          "source": "Lekcja_5_Apps_AI_and_Automations.pdf"
+        },
+        {
+          "type": "steps",
+          "title": "Jak wdrożyć AI w firmie",
+          "items": [
+            "Sprawdź, czy plan zawiera potrzebne funkcje (np. recaps to Business+).",
+            "Zacznij od **pilotażu** z grupą osób (Enterprise: dostęp dla wybranych grup).",
+            "Przeszkol ludzi i zbierz opinie.",
+            "Rozszerz na całą firmę i monitoruj użycie w analityce."
+          ],
+          "source": "Lekcja_5_Apps_AI_and_Automations.pdf"
+        },
+        {
+          "type": "warning",
+          "body": "Deklaracja, że Slack nie trenuje dużych modeli językowych na danych klientów (artykuł „Security for AI features in Slack”), oraz zakres pytań o Agentforce i agentów AI na egzaminie Spring '26 ⚠️ do sprawdzenia. Agenci AI działają dla admina jak aplikacje: wymagają zatwierdzenia i mają dostęp ograniczony uprawnieniami.",
+          "source": "Lekcja_5_Apps_AI_and_Automations.pdf"
+        }
+      ],
+      "checks": [
+        "q-ad-01",
+        "q-ad-02",
+        "q-ad-03"
+      ]
+    },
+    {
+      "id": "en-analytics",
+      "section": "enabling-slack-success",
+      "subtopic": "en-adoption",
+      "title": "Analytics dashboard",
+      "icon": "📊",
+      "source": "Lekcja_6_Enabling_Slack_Success.pdf",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Adopcja",
+          "body": "**Adoption** to stopień, w jakim ludzie faktycznie używają Slacka i jego funkcji. Świetnie zabezpieczony biurowiec nic nie daje, jeśli pracownicy dalej wysyłają sobie maile z załącznikami. Tu admin jest bardziej **doradcą i trenerem** niż technikiem.",
+          "source": "Lekcja_6_Enabling_Slack_Success.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Co pokazuje dashboard",
+          "body": "- **Overview**: ile osób jest aktywnych dziennie i tygodniowo, ile wysłano wiadomości.\n- **Members**: aktywność poszczególnych osób.\n- **Channels**: które kanały żyją, a które są martwe (kandydaci do archiwizacji).\n- **Apps, AI**: użycie aplikacji i funkcji AI.\n- **Enterprise**: dashboardy całej organizacji (Workspaces, Huddles, Workflows, Canvas, Lists, Slackbot, Agents) i analityka kanałów prywatnych.\n\nDane można wyeksportować do **CSV**.",
+          "source": "Lekcja_6_Enabling_Slack_Success.pdf"
+        },
+        {
+          "type": "table",
+          "title": "Analityka według planu",
+          "headers": [
+            "Plan",
+            "Co widać"
+          ],
+          "rows": [
+            [
+              "Free",
+              "Tylko podstawowy Overview"
+            ],
+            [
+              "Pro, Business+",
+              "Overview oraz szczegółowe Channels, Members i AI"
+            ],
+            [
+              "Business+",
+              "Dodatkowo message activity analytics i Admin analytics API"
+            ],
+            [
+              "Enterprise",
+              "Dashboardy dla całej organizacji i kanałów prywatnych"
+            ]
+          ],
+          "source": "Lekcja_6_Enabling_Slack_Success.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Kto widzi dane",
+          "body": "- Szczegóły o ludziach widzą domyślnie **Workspace Owners i Admins**. Overview może widzieć każdy członek.\n- Owner może dać członkom dostęp do większej części danych albo całkiem wyłączyć metryki o osobach.\n- **Analytics Admin** (Enterprise): dostęp do analityki bez innych uprawnień admina.",
+          "source": "Lekcja_6_Enabling_Slack_Success.pdf"
+        },
+        {
+          "type": "warning",
+          "body": "Dokładna definicja **active member** (np. aktywność w ostatnich 14 dniach), która służy też do rozliczeń (Fair Billing Policy), ⚠️ do sprawdzenia.",
+          "source": "Lekcja_6_Enabling_Slack_Success.pdf"
+        }
+      ],
+      "checks": [
+        "q-ea-01",
+        "q-ea-02",
+        "q-ea-03",
+        "q-ea-04"
+      ]
+    },
+    {
+      "id": "en-needs",
+      "section": "enabling-slack-success",
+      "subtopic": "en-adoption",
+      "title": "Feedback i potrzeby działów",
+      "icon": "🗣️",
+      "source": "Lekcja_6_Enabling_Slack_Success.pdf",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Zbieranie feedbacku",
+          "body": "Liczby mówią, **że** coś nie działa, a ludzie mówią, **dlaczego**. Admin zbiera opinie przez:\n\n- kanał #slack-pomoc albo #slack-feedback,\n- ankietę w **Workflow Builder** (odpowiedzi trafiają do listy),\n- rozmowy z kierownikami działów i obserwację pracy.",
+          "source": "Lekcja_6_Enabling_Slack_Success.pdf"
+        },
+        {
+          "type": "table",
+          "title": "Adopcja vs użyteczność",
+          "headers": [
+            "",
+            "Problem z adopcją",
+            "Problem z użytecznością"
+          ],
+          "rows": [
+            [
+              "Objaw",
+              "Ludzie nie wiedzą, po co im Slack",
+              "Wiedzą, ale coś przeszkadza: za dużo powiadomień, nie mogą znaleźć kanałów"
+            ],
+            [
+              "Co pomaga",
+              "Szkolenie i pokazanie korzyści",
+              "Zmiana konfiguracji: konwencje nazw, ograniczenie @channel, sekcje w pasku bocznym"
+            ]
+          ],
+          "source": "Lekcja_6_Enabling_Slack_Success.pdf"
+        },
+        {
+          "type": "table",
+          "title": "Dział → funkcja Slacka",
+          "headers": [
+            "Dział i problem",
+            "Funkcja Slacka"
+          ],
+          "rows": [
+            [
+              "HR: wnioski urlopowe na mailach",
+              "Workflow Builder z formularzem i zatwierdzeniem"
+            ],
+            [
+              "IT: chaos w zgłoszeniach",
+              "Kanał #pomoc-it + workflow tworzący wpis w Liście albo w systemie zgłoszeń"
+            ],
+            [
+              "Sprzedaż: dane klientów w Salesforce",
+              "Salesforce channels, integracja z Salesforce"
+            ],
+            [
+              "Zarząd: za dużo kanałów do czytania",
+              "AI recaps i podsumowania kanałów"
+            ],
+            [
+              "Współpraca z agencją",
+              "Slack Connect"
+            ],
+            [
+              "Ogłoszenia firmowe giną",
+              "Kanał ogłoszeniowy z posting permissions"
+            ]
+          ],
+          "source": "Lekcja_6_Enabling_Slack_Success.pdf"
+        },
+        {
+          "type": "trap",
+          "body": "Najpierw **potrzeba**, potem narzędzie. Na „jak pomóc działowi X” najlepsza odpowiedź zaczyna się od rozmowy z działem i zebrania wymagań. Niska aktywność rzadko oznacza „kup wyższy plan”.",
+          "source": "Lekcja_6_Enabling_Slack_Success.pdf"
+        }
+      ],
+      "checks": [
+        "q-en-01",
+        "q-en-02",
+        "q-en-03",
+        "q-en-04"
+      ]
+    },
+    {
+      "id": "en-champions",
+      "section": "enabling-slack-success",
+      "subtopic": "en-adoption",
+      "title": "Champion network",
+      "icon": "🏆",
+      "source": "Lekcja_6_Enabling_Slack_Success.pdf",
+      "cards": [
+        {
+          "type": "explain",
+          "title": "Ambasadorzy Slacka",
+          "body": "**Champion network** to sieć entuzjastów Slacka z różnych działów. Pomagają kolegom, pokazują dobre praktyki i przekazują adminowi feedback. Analogia: na każdym piętrze jest ktoś, kto wie, jak działa ekspres do kawy, i pokazuje to nowym.",
+          "source": "Lekcja_6_Enabling_Slack_Success.pdf"
+        },
+        {
+          "type": "steps",
+          "title": "Jak zbudować sieć championów",
+          "items": [
+            "Wybierz po jednej lub dwie osoby z każdego działu, najlepiej chętne i szanowane.",
+            "Daj im wspólny kanał (np. #slack-champions), wcześniejszy dostęp do nowości i krótkie szkolenia.",
+            "Poproś ich o krótkie pokazy w dziale i zbieranie pytań.",
+            "Doceniaj ich publicznie (np. ogłoszenie, specjalne emoji).",
+            "Regularnie słuchaj ich feedbacku i mierz efekty w analityce."
+          ],
+          "source": "Lekcja_6_Enabling_Slack_Success.pdf"
+        },
+        {
+          "type": "explain",
+          "title": "Inne dobre praktyki",
+          "body": "Materiały onboardingowe (canvas z zasadami w #witamy), szablony kanałów, krótkie szkolenia, „Slack tip of the week” wysyłany workflowem.",
+          "source": "Lekcja_6_Enabling_Slack_Success.pdf"
+        },
+        {
+          "type": "trap",
+          "body": "Championi to **nie admini**. Dostają wiedzę i wsparcie, a nie uprawnienia administracyjne.",
+          "source": "Lekcja_6_Enabling_Slack_Success.pdf"
+        }
+      ],
+      "checks": [
+        "q-ec-01",
+        "q-ec-02",
+        "q-ec-03"
+      ]
+    }
+  ]
 }

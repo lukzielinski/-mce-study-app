@@ -647,7 +647,7 @@ function renderFinal() {
       <p class="muted-text">${esc(D.config.exam)}</p>
       <div class="final-facts">
         <div><b>${plan.n}</b><span>pytań</span></div>
-        <div><b>${cfg.minutes}</b><span>minut</span></div>
+        <div><b>${Math.round((plan.n * cfg.minutes) / cfg.questions)}</b><span>minut</span></div>
         <div><b>${cfg.passPercent}%</b><span>do zdania</span></div>
       </div>
       <button class="btn btn-primary btn-block" data-start="final">Rozpocznij egzamin</button>
