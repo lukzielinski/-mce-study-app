@@ -11,6 +11,7 @@ export const MODES = {
   exam:     { hearts: false, feedback: false, label: 'Próbny egzamin' },
   final:    { hearts: false, feedback: false, label: 'Final Exam' },
   learn:    { hearts: false, feedback: true,  label: 'Learn the exam' },
+  drill:    { hearts: false, feedback: false, label: 'Odpowiadaj sam' },
 };
 
 const TYPE_BADGE = {
@@ -378,7 +379,7 @@ export function renderSummary(root, r, opts) {
       </div>
       ${extraHTML}
       ${showReview && wrong.length ? `
-        <details class="review" ${r.mode === 'exam' || r.mode === 'final' ? 'open' : ''}>
+        <details class="review" ${r.mode === 'exam' || r.mode === 'final' || r.mode === 'drill' ? 'open' : ''}>
           <summary>Przegląd błędnych odpowiedzi (${wrong.length})</summary>
           ${wrong.map((a) => `
             <div class="review-item">

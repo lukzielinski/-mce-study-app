@@ -655,6 +655,7 @@ function renderFinal() {
     </section>`;
 
   html += learnCard();
+  html += drillCard();
 
   html += `<section class="mode-card">
       <div class="mode-head"><span class="mode-emoji">📊</span><div><h2>Twoje wyniki</h2>
@@ -691,6 +692,7 @@ function renderFinal() {
     if (v === 'all') openLearnList(null);
     else openLearnList(learnLevels()[Number(v)]);
   }));
+  view.querySelectorAll('[data-drill]').forEach((b) => b.addEventListener('click', () => startDrill(learnLevels()[Number(b.dataset.drill)])));
 }
 
 // ---------- LEARN THE EXAM ----------
@@ -710,40 +712,87 @@ function learnLevels() {
   return levels;
 }
 
-function learnPassed() {
+// kind: 'cumulative' (Learn the exam) albo 'drill' (Odpowiadaj sam) – osobny postęp
+function learnPassed(kind = 'cumulative') {
   const s = store.get();
   if (!s.learn || typeof s.learn !== 'object') s.learn = {};
-  if (!s.learn.cumulative) s.learn.cumulative = {};
-  return s.learn.cumulative;
+  if (!s.learn[kind]) s.learn[kind] = {};
+  return s.learn[kind];
 }
 
-function learnUnlocked(lv) {
-  return lv.idx === 0 || !!learnPassed()[lv.idx];
+function learnUnlocked(lv, kind = 'cumulative') {
+  return lv.idx === 0 || !!learnPassed(kind)[lv.idx];
 }
 
-function learnCard() {
+function levelsBlock(kind, attr, emptyLabel) {
   const levels = learnLevels();
-  const passed = learnPassed();
+  const passed = learnPassed(kind);
   const done = levels.filter((lv) => passed[lv.no]).length;
   const known = levels.filter((lv) => passed[lv.no]).reduce((a, lv) => Math.max(a, lv.to), 0);
   const cur = levels.find((lv) => !passed[lv.no]);
   const pct = levels.length ? Math.round((done / levels.length) * 100) : 0;
+  return `<div class="learn-progress"><div class="learn-progress-bar" style="width:${pct}%"></div></div>
+      <p class="muted-text">Zaliczone poziomy: <strong>${done} z ${levels.length}</strong> · opanowane pytania: <strong>${known} z ${D.exam.length}</strong></p>
+      ${cur
+        ? `<button class="btn btn-primary btn-block" ${attr}="${cur.idx}">${done ? 'Kontynuuj' : 'Zacznij'}: poziom ${cur.no} (pytania 1–${cur.to})</button>`
+        : `<div class="verdict pass">🏆 ${emptyLabel}</div>`}
+      <div class="learn-levels">${levels.map((lv) => {
+        const ok = passed[lv.no];
+        const open = learnUnlocked(lv, kind);
+        return `<button class="learn-level ${ok ? 'done' : open ? 'open' : 'locked'}" ${attr}="${lv.idx}" ${open ? '' : 'disabled'} title="Poziom ${lv.no}: pytania 1–${lv.to}">
+          <b>${ok ? '✓' : open ? lv.no : '🔒'}</b><small>1–${lv.to}</small></button>`;
+      }).join('')}</div>`;
+}
+
+function learnCard() {
   return `<section class="mode-card learn-card">
       <div class="mode-head"><span class="mode-emoji">📖</span><div><h2>Learn the exam</h2>
       <p>Egzamin z odpowiedziami. Najpierw czytasz nowe pytania z poprawnymi odpowiedziami i wyjaśnieniami, potem sprawdzian. Poziom 1 to pytania 1–${LEARN_STEP}, a każdy kolejny to te same pytania plus ${LEARN_STEP} nowych (1–10, 1–15…). Następny poziom odblokowuje dopiero wynik 100%.</p></div></div>
-      <div class="learn-progress"><div class="learn-progress-bar" style="width:${pct}%"></div></div>
-      <p class="muted-text">Zaliczone poziomy: <strong>${done} z ${levels.length}</strong> · opanowane pytania: <strong>${known} z ${D.exam.length}</strong></p>
-      ${cur
-        ? `<button class="btn btn-primary btn-block" data-learn="${cur.idx}">${done ? 'Kontynuuj' : 'Zacznij'}: poziom ${cur.no} (pytania 1–${cur.to})</button>`
-        : '<div class="verdict pass">🏆 Cała pula opanowana na 100%</div>'}
-      <div class="learn-levels">${levels.map((lv) => {
-        const ok = passed[lv.no];
-        const open = learnUnlocked(lv);
-        return `<button class="learn-level ${ok ? 'done' : open ? 'open' : 'locked'}" data-learn="${lv.idx}" ${open ? '' : 'disabled'} title="Poziom ${lv.no}: pytania 1–${lv.to}">
-          <b>${ok ? '✓' : open ? lv.no : '🔒'}</b><small>1–${lv.to}</small></button>`;
-      }).join('')}</div>
+      ${levelsBlock('cumulative', 'data-learn', 'Cała pula opanowana na 100%')}
       <button class="btn btn-ghost btn-block" data-learn="all">Wszystkie pytania z odpowiedziami (${D.exam.length})</button>
     </section>`;
+}
+
+function drillCard() {
+  return `<section class="mode-card drill-card">
+      <div class="mode-head"><span class="mode-emoji">✍️</span><div><h2>Odpowiadaj sam</h2>
+      <p>Te same partie (1–${LEARN_STEP}, 1–10, 1–15…), ale bez podglądu odpowiedzi i bez podpowiedzi w trakcie, jak na egzaminie. Wynik i omówienie błędów dopiero na końcu partii. Następny poziom odblokowuje wynik 100%.</p></div></div>
+      ${levelsBlock('drill', 'data-drill', 'Cała pula zaliczona samodzielnie na 100%')}
+    </section>`;
+}
+
+function startDrill(lv) {
+  const root = overlay;
+  session({
+    mode: 'drill',
+    questions: shuffle(lv.qs),
+    onExit: () => closeOverlay(),
+    onFinish: (r) => {
+      const pass = r.total > 0 && r.correct === r.total;
+      const passed = learnPassed('drill');
+      const first = pass && !passed[lv.no];
+      if (pass) passed[lv.no] = true;
+      store.save();
+      const { xpTotal, streakUp } = finishCommon(r, first ? XP_LESSON_PASS : 0);
+      r.xpTotal = xpTotal;
+      const next = learnLevels()[lv.idx + 1];
+      const unanswered = r.answers.filter((a) => a.given == null).length;
+      const actions = [];
+      if (pass && next) actions.push({ label: `Poziom ${next.no}: pytania 1–${next.to}`, onClick: () => startDrill(next) });
+      if (!pass) actions.push({ label: 'Spróbuj ponownie', onClick: () => startDrill(lv) });
+      if (!pass) actions.push({ label: 'Zobacz pytania z odpowiedziami', onClick: () => openLearnList(lv) });
+      actions.push({ label: 'Gotowe', onClick: () => closeOverlay() });
+      renderSummary(root, r, {
+        emoji: pass ? (next ? '🎉' : '🏆') : r.percent >= 80 ? '💪' : '📚',
+        title: pass ? (next ? `Poziom ${lv.no} zaliczony!` : 'Cała pula zaliczona!') : `Wynik: ${r.percent}%`,
+        subtitle: pass
+          ? (next ? `Odblokowano poziom ${next.no}: pytania 1–${next.to} (${next.fresh.length} nowe).` : 'Zaliczyłeś wszystkie poziomy samodzielnie.')
+          : `${r.correct} z ${r.total}${unanswered ? ` · bez odpowiedzi: ${unanswered}` : ''}. Żeby przejść dalej, potrzebujesz 100%.`,
+        extraHTML: `<div class="verdict ${pass ? 'pass' : 'fail'}">${pass ? '✅ 100% – ODBLOKOWANE' : '❌ JESZCZE NIE 100%'}<small>Poziom ${lv.no} · pytania 1–${lv.to}</small></div>` + streakNote(streakUp),
+        actions,
+      });
+    },
+  });
 }
 
 function studyItem(q, i) {
