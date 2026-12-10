@@ -45,6 +45,7 @@ function defaults() {
     history: [],     // ostatnie sesje
     learn: {},       // Learn the exam / Odpowiadaj sam: { cumulative: {poziom: true}, drill: {poziom: true} }
     days: {},        // 'YYYY-MM-DD' -> xp danego dnia
+    games: {},       // Gry: { best: {gra[:dział]: wynik}, plays: {gra: n} }
   };
 }
 

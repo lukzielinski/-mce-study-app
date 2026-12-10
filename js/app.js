@@ -4,6 +4,7 @@ import { dueIds, boxCounts, mistakeIds, nextDue, BOX_INTERVAL_DAYS } from './srs
 import { hearts, addXP, touchStreak, currentStreak, addHistory, dayKey, XP_LESSON_PASS } from './game.js';
 import { runSession, renderSummary, answerText } from './quiz.js';
 import { esc, inline, md, shuffle, toast, formatMinutes } from './ui.js';
+import { renderGames } from './games.js';
 
 const D = {}; // dane z JSON + indeksy (aktywnego egzaminu)
 let EXAMS = []; // data/exams.json
@@ -1002,6 +1003,19 @@ function renderProfile() {
   });
 }
 
-const RENDER = { lessons: renderLessons, quiz: renderQuiz, exam: renderFinal, review: renderReview, profile: renderProfile };
+// ---------- GRY ----------
+
+function renderGamesTab() {
+  renderGames({
+    D,
+    view,
+    statusBar,
+    openOverlay,
+    closeOverlay: () => closeOverlay(),
+    setSession: (s) => { activeSession = s; },
+  });
+}
+
+const RENDER = { lessons: renderLessons, quiz: renderQuiz, exam: renderFinal, games: renderGamesTab, review: renderReview, profile: renderProfile };
 
 init();
