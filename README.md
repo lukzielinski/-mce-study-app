@@ -3,7 +3,7 @@
 Apka do nauki do egzaminów Salesforce. Na starcie wybierasz egzamin:
 
 1. **MCE Admin** – Salesforce Certified Marketing Cloud Engagement Administrator
-2. **Slack Admin** – Salesforce Certified Slack Administrator (31 lekcji, 154 pytania w banku, w tym 30 z egzaminu próbnego z Lekcji 7; Final Exam z puli 139 pytań; treść z PDF-ów w `notatki/slack-admin/`)
+2. **Slack Admin** – Salesforce Certified Slack Administrator (31 lekcji, 154 pytania w banku, w tym 30 z egzaminu próbnego z Lekcji 7; Final Exam z puli 175 pytań; treść z PDF-ów w `notatki/slack-admin/`)
 
 Wybór jest zapamiętany. Zmieniasz go przyciskiem z nazwą egzaminu na górze ekranu (albo w Profilu). Każdy egzamin ma osobny postęp.
 Czysty HTML + CSS + vanilla JS (ES modules), bez frameworków i bez budowania.
@@ -83,7 +83,7 @@ data/<egzamin>/       treść jednego egzaminu (mce-admin, slack-admin):
   sections.json       działy egzaminu i wagi + ustawienia egzaminu próbnego i Final Exam
   lessons.json        podtematy i lekcje (karty + pytania sprawdzające)
   questions.json      bank pytań
-  exam.json           Final Exam (MCE: 135 pytań z PDF-ów w notatki/mce-admin/; Slack: 139 pytań z Slack-Admin-139-pytan-DRUK-A4-z-odpowiedziami.pdf)
+  exam.json           Final Exam (MCE: 135 pytań z PDF-ów w notatki/mce-admin/; Slack: 175 pytań, z czego fe-001–fe-139 z Slack-Admin-139-pytan-DRUK-A4-z-odpowiedziami.pdf, a fe-140–fe-175 z Slack-Admin-175-pytan-DRUK-A4.pdf – ten PDF nie ma klucza, odpowiedzi opracowano na podstawie notatek i dokumentacji Slacka)
 notatki/mce-admin/    źródła treści MCE Admin (.docx, .pdf, .md)
 notatki/slack-admin/  źródła treści Slack Admin
 tools/validate.py     walidator treści – uruchamiaj po każdej zmianie
@@ -260,5 +260,5 @@ Kod wyjścia 1 oznacza błędy, które trzeba poprawić.
 - **Moje błędy:** pytania z ostatnią złą odpowiedzią. Dobra odpowiedź usuwa pytanie z listy.
 - **Learn the exam (zakładka Egzamin):** pula Final Exam po kolei, narastająco po 5 pytań: poziom 1 = pytania 1–5, poziom 2 = te same plus 5 nowych (1–10), poziom 3 = 1–15 itd., aż do całej puli. Najpierw nowe pytania z zaznaczoną poprawną odpowiedzią i wyjaśnieniem (wcześniejsze do rozwinięcia), potem sprawdzian ze wszystkich pytań poziomu w losowej kolejności. Kolejny poziom odblokowuje się dopiero po wyniku 100%. Jest też podgląd wszystkich pytań z odpowiedziami. Postęp zapisuje się w `learn.cumulative`.
 - **Odpowiadaj sam (zakładka Egzamin):** te same narastające partie co w Learn the exam (1–5, 1–10, 1–15…), ale bez podglądu odpowiedzi i bez podpowiedzi w trakcie. Wynik, werdykt i omówienie błędów na końcu partii; 100% odblokowuje kolejny poziom. Osobny postęp w `learn.drill`.
-- **Final Exam (zakładka Egzamin):** format jak prawdziwy egzamin. MCE: 60 pytań losowanych z `data/mce-admin/exam.json` według wag działów, 105 min, próg 67%. Slack: 60 pytań losowanych z `data/slack-admin/exam.json` (139 pytań) według wag działów, 105 min, próg 65% (wg notatek; ustawienia w `sections.json → finalExam`). Na końcu werdykt ZALICZONY / NIEZALICZONY, wynik per dział i omówienie błędów. Jest też maraton ze wszystkimi pytaniami z puli i poprawianie błędów z egzaminu. Pytania z PDF oznaczone „not fully confirmed” mają adnotację w wyjaśnieniu.
+- **Final Exam (zakładka Egzamin):** format jak prawdziwy egzamin. MCE: 60 pytań losowanych z `data/mce-admin/exam.json` według wag działów, 105 min, próg 67%. Slack: 60 pytań losowanych z `data/slack-admin/exam.json` (175 pytań) według wag działów, 105 min, próg 65% (wg notatek; ustawienia w `sections.json → finalExam`). Na końcu werdykt ZALICZONY / NIEZALICZONY, wynik per dział i omówienie błędów. Jest też maraton ze wszystkimi pytaniami z puli i poprawianie błędów z egzaminu. Pytania z PDF oznaczone „not fully confirmed” mają adnotację w wyjaśnieniu.
 - **Próbny egzamin:** liczba pytań i czas w `sections.json → mockExam`. Pytania są losowane według wag działów, tylko z działów, które mają pytania. W trakcie nie ma podpowiedzi. Na końcu jest wynik %, rozbicie na działy i przegląd błędów.

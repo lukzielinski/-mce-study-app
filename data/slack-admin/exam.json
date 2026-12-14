@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source": "Slack-Admin-139-pytan-DRUK-A4-z-odpowiedziami.pdf",
+  "source": "Slack-Admin-139-pytan-DRUK-A4-z-odpowiedziami.pdf (fe-001–fe-139), Slack-Admin-175-pytan-DRUK-A4.pdf (fe-140–fe-175)",
   "questions": [
     {
       "id": "fe-001",
@@ -3359,7 +3359,11 @@
         },
         {
           "id": "E",
-          "text": "Automatically assigns approved apps to certain groups within your org F. Automatically assigns admin roles."
+          "text": "Automatically assigns approved apps to certain groups within your org"
+        },
+        {
+          "id": "F",
+          "text": "Automatically assigns admin roles."
         }
       ],
       "type": "multi",
@@ -4124,6 +4128,1087 @@
       "correct": "A",
       "explanation": "Nauka we własnym tempie: workflow z linkami do webinarów i artykułów z Help Center. Szkolenie na żywo czy hackathon nie są we własnym tempie.",
       "source": "Slack-Admin-139-pytan-DRUK-A4-z-odpowiedziami.pdf"
+    },
+    {
+      "id": "fe-140",
+      "n": 140,
+      "section": "governance-security-compliance",
+      "topic": "final-exam",
+      "question": "Brian, an Org Owner on Enterprise Grid, needs to ensure that all Slack data is archived and stored outside of Slack. What does Brian need to do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Turn on Corporate exports to retrieve private data and store it elsewhere."
+        },
+        {
+          "id": "B",
+          "text": "Contact Slack to set message and file retention policies at the Organization level to \"Keep all messages\"."
+        },
+        {
+          "id": "C",
+          "text": "Enable DLP and quarantine all messages and files that need to be archived."
+        },
+        {
+          "id": "D",
+          "text": "Use a third-party eDiscovery app to retrieve and store data in a data warehouse."
+        }
+      ],
+      "type": "single",
+      "correct": "D",
+      "explanation": "Archiwum poza Slackiem robi się przez zewnętrzną aplikację eDiscovery, która pobiera dane przez Discovery API do własnej hurtowni. Retencja „Keep all” trzyma dane tylko w Slacku, a DLP służy do wykrywania wycieków.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-141",
+      "n": 141,
+      "section": "governance-security-compliance",
+      "topic": "final-exam",
+      "question": "At which point in the process should you claim your relevant domains for your Enterprise Grid organization?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Any time. Workspaces created prior to domain claiming will be shut down automatically."
+        },
+        {
+          "id": "B",
+          "text": "Never. Slack will automatically claim the domains for you when you purchase Enterprise Grid."
+        },
+        {
+          "id": "C",
+          "text": "As soon as possible. This feature is not retroactive, so workspaces created prior to claiming the domain will continue to exist as standalone workspaces."
+        },
+        {
+          "id": "D",
+          "text": "Before purchasing Enterprise Grid. It is important to claim domains while still on the free plan."
+        }
+      ],
+      "type": "single",
+      "correct": "C",
+      "explanation": "Domeny zgłasza się jak najwcześniej, bo claiming nie działa wstecz: workspace'y założone wcześniej zostają osobnymi workspace'ami i trzeba je migrować ręcznie.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-142",
+      "n": 142,
+      "section": "governance-security-compliance",
+      "topic": "final-exam",
+      "question": "You've just joined the Org Admin team at your organization. You notice that the setting for \"public file sharing\" is toggled to \"enabled\" in your organization. What ability does enabling \"public file sharing\" give members?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Members can share files externally by creating public URLs."
+        },
+        {
+          "id": "B",
+          "text": "Members can share files in public channels within the Slack Enterprise Grid."
+        },
+        {
+          "id": "C",
+          "text": "Members can share files with guests in Slack."
+        },
+        {
+          "id": "D",
+          "text": "Members can share files externally via Slack Connect channels."
+        }
+      ],
+      "type": "single",
+      "correct": "A",
+      "explanation": "Public file sharing pozwala utworzyć publiczny link do pliku, który otworzy każdy, także spoza Slacka. Udostępnianie w kanałach, gościom i przez Slack Connect działa niezależnie od tego ustawienia.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-143",
+      "n": 143,
+      "section": "governance-security-compliance",
+      "topic": "final-exam",
+      "question": "You're an Org Admin at a security-conscious financial services company. You're rolling out Enterprise Mobility Management (EMM) across the organization. Leadership asks if it is possible to require guests to use the Slack for EMM app. How should you respond to this request? (Select the best answer.)",
+      "options": [
+        {
+          "id": "A",
+          "text": "It's not possible to require guests to use the Slack for EMM app."
+        },
+        {
+          "id": "B",
+          "text": "Guests are required to use the Slack for EMM app by default."
+        },
+        {
+          "id": "C",
+          "text": "Guests can be required to use the Slack for EMM app."
+        },
+        {
+          "id": "D",
+          "text": "Guests can only login through the desktop app to access your workspaces."
+        }
+      ],
+      "type": "single",
+      "correct": "C",
+      "explanation": "Przy włączaniu EMM organizacja wybiera, czy aplikacja Slack for EMM jest wymagana tylko dla członków, czy także dla gości. Można więc wymagać jej od gości, ale nie dzieje się to automatycznie.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-144",
+      "n": 144,
+      "section": "governance-security-compliance",
+      "topic": "final-exam",
+      "question": "You're a Primary Org Owner for a bank's Slack Enterprise Grid. Your compliance team is concerned that customer service employees may accidentally share sensitive information like account numbers. What recommendation should you make?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Install an eDiscovery app to log all message content in the channel, and maintain a record of all sensitive content shared."
+        },
+        {
+          "id": "B",
+          "text": "Integrate with a Data Loss Protection (DLP) provider to remove sensitive data shared in Slack."
+        },
+        {
+          "id": "C",
+          "text": "Build a bot that will message members and ask them to remove sensitive customer data in the event that it is shared."
+        },
+        {
+          "id": "D",
+          "text": "Designate one admin per channel to monitor and report sensitive data to the compliance team."
+        }
+      ],
+      "type": "single",
+      "correct": "B",
+      "explanation": "Wykrywanie i usuwanie wrażliwych danych, np. numerów kont, to zadanie DLP. eDiscovery tylko archiwizuje, a ręczne pilnowanie kanałów się nie skaluje.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-145",
+      "n": 145,
+      "section": "app-ai-automations",
+      "topic": "final-exam",
+      "question": "The security team at your organization wants to monitor different public channels that are created in your Slack Enterprise Grid instance. The team requested access to the conversations.list and conversations.info API methods to get the required data about the channels. As a Slack admin, you need to assign the required scopes to their Slack app for the security team to be able to invoke the APIs. Which scope should you assign to allow the security team to retrieve a list of all public channels only and retrieve information about a public channel? (Select the best answer.)",
+      "options": [
+        {
+          "id": "A",
+          "text": "files.read"
+        },
+        {
+          "id": "B",
+          "text": "admin.conversations.read"
+        },
+        {
+          "id": "C",
+          "text": "conversations.connect:read"
+        },
+        {
+          "id": "D",
+          "text": "channels:read"
+        }
+      ],
+      "type": "single",
+      "correct": "D",
+      "explanation": "Scope channels:read daje listę kanałów publicznych i informacje o nich (conversations.list, conversations.info). files.read dotyczy plików, a scope'y admin i connect dają inny lub szerszy dostęp.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-146",
+      "n": 146,
+      "section": "app-ai-automations",
+      "topic": "final-exam",
+      "question": "What are two triggers that can be used to launch a workflow using Workflow Builder? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "A keyword is used in a message."
+        },
+        {
+          "id": "B",
+          "text": "A new channel is created"
+        },
+        {
+          "id": "C",
+          "text": "A new member joins a channel"
+        },
+        {
+          "id": "D",
+          "text": "A new member joins the workspace."
+        },
+        {
+          "id": "E",
+          "text": "A specific date and time"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "C",
+        "E"
+      ],
+      "explanation": "Klasyczne wyzwalacze Workflow Buildera to m.in. dołączenie osoby do kanału i zaplanowana data z godziną. Dołączenie do workspace'u i utworzenie kanału nie są wyzwalaczami. Uwaga: nowsze wersje mają więcej wyzwalaczy, ale te dwa są pewne.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-147",
+      "n": 147,
+      "section": "app-ai-automations",
+      "topic": "final-exam",
+      "question": "Large Inc has a number of apps pre-approved in the App Directory for their teams to use, but their admins want to nominate a group of \"App Approval Ambassadors\" in addition to their Workspace Owners. These \"Ambassadors\" will be responsible for reviewing and approving or denying apps in a #plz-app-request channel. How can the Org Admin ensure that these \"Ambassadors\" are able to most efficiently approve or deny apps?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Have the \"Ambassadors\" conduct app review in the channel, using emoji to alert the Admins to whitelist the app."
+        },
+        {
+          "id": "B",
+          "text": "Promote the \"Ambassadors\" to Workspace Owners in Slack."
+        },
+        {
+          "id": "C",
+          "text": "Promote the \"Ambassadors\" to Workspace Admins in Slack."
+        },
+        {
+          "id": "D",
+          "text": "Add the \"Ambassadors\" as \"selected members or groups\" to manage Approved Apps."
+        }
+      ],
+      "type": "single",
+      "correct": "D",
+      "explanation": "Prawo do zarządzania aplikacjami można dać wybranym osobom lub grupom. Nie trzeba robić z nich adminów ani ownerów (zasada najmniejszych uprawnień).",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-148",
+      "n": 148,
+      "section": "app-ai-automations",
+      "topic": "final-exam",
+      "question": "You're an Org Admin for an airline's Slack Enterprise Grid. The airline's customer support team uses a ticketing tool to monitor customer support tickets for booking inquiries and issues. The team also uses Slack to discuss these support tickets. The customer support team wants to create a custom workflow that will post new and urgent tickets in the support team's channel. Which TWO steps should you take to allow the customer support team to create the workflow? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Add members of the customer support team as App Managers under workspace App Management settings."
+        },
+        {
+          "id": "B",
+          "text": "Enable a policy that allows any user role to utilize steps from installed apps when using Workflow Builder."
+        },
+        {
+          "id": "C",
+          "text": "Enable channel email addresses to forward support emails to their dedicated channel."
+        },
+        {
+          "id": "D",
+          "text": "Enable Workflow Builder and webhooks in Workflow Builder."
+        },
+        {
+          "id": "E",
+          "text": "Add a Workflow creation policy to allow \"Everyone, except Guests\" to create workflows in your Enterprise Grid."
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "D",
+        "E"
+      ],
+      "explanation": "Zespół musi móc tworzyć workflow (polityka Workflow creation), a narzędzie do ticketów uruchamia go przez webhook, więc trzeba włączyć Workflow Builder i webhooki. Uwaga: alternatywą jest polityka kroków z aplikacji, ale pytanie mówi o zgłoszeniach przychodzących z zewnętrznego narzędzia.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf",
+      "uncertain": true
+    },
+    {
+      "id": "fe-149",
+      "n": 149,
+      "section": "app-ai-automations",
+      "topic": "final-exam",
+      "question": "You're a Workspace Owner and App Manager for your company's Slack Enterprise Grid instance. The Human Resources (HR) team wants to pilot a Wellness app for employees. As an App Manager, what are the two key considerations you should understand before installing the app in Slack? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Is this app available in the Slack App Directory?"
+        },
+        {
+          "id": "B",
+          "text": "Does the app meet data security policies for your organization?"
+        },
+        {
+          "id": "C",
+          "text": "What are the external services or APIs the app is connecting to?"
+        },
+        {
+          "id": "D",
+          "text": "Does the app connect with your HR system?"
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "B",
+        "C"
+      ],
+      "explanation": "Przed instalacją App Manager sprawdza bezpieczeństwo: czy aplikacja spełnia zasady ochrony danych i z jakimi usługami lub API się łączy. Obecność w App Directory ani integracja z systemem HR o tym nie przesądzają.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-150",
+      "n": 150,
+      "section": "fundamentals",
+      "topic": "final-exam",
+      "question": "You will be managing a new product launch and have just been assigned a new team of 12 members. You need to introduce yourself and the project scope. What should you do? (Select the best answer.)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Create a new private channel for the project, invite the team members, and introduce yourself and the project scope."
+        },
+        {
+          "id": "B",
+          "text": "Start a group direct message (group DM) with the members on the team introducing yourself and the project scope."
+        },
+        {
+          "id": "C",
+          "text": "Start a direct message (DM) with each member individually, introducing yourself and the project scope."
+        },
+        {
+          "id": "D",
+          "text": "Create a new public channel for the project, invite the team members, and introduce yourself and the project scope."
+        }
+      ],
+      "type": "single",
+      "correct": "D",
+      "explanation": "Praca projektowa domyślnie idzie w kanale publicznym: zakres i historia są dostępne dla wszystkich, także dla osób, które dołączą później. Grupowy DM mieści za mało osób, a osobne DM-y rozpraszają informacje. Uwaga: kanał prywatny byłby lepszy, gdyby projekt był poufny, ale pytanie o tym nie mówi.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf",
+      "uncertain": true
+    },
+    {
+      "id": "fe-151",
+      "n": 151,
+      "section": "fundamentals",
+      "topic": "final-exam",
+      "question": "Andrew is the Primary Org Owner for his company's Enterprise Grid org, which consists of three workspaces. Frank, a new member of the IT department, will be responsible for inviting guests and managing one of the three workspaces' settings. Which role should Andrew give Frank in Slack?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Member"
+        },
+        {
+          "id": "B",
+          "text": "Workspace Admin"
+        },
+        {
+          "id": "C",
+          "text": "Multi-channel Guest"
+        },
+        {
+          "id": "D",
+          "text": "Primary Org Owner"
+        }
+      ],
+      "type": "single",
+      "correct": "B",
+      "explanation": "Workspace Admin zaprasza gości i zarządza ustawieniami jednego workspace'u. Member i gość nie mają takich uprawnień, a Primary Org Owner to za dużo.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-152",
+      "n": 152,
+      "section": "fundamentals",
+      "topic": "final-exam",
+      "question": "You're the Primary Org Owner of your org's Slack Enterprise Grid instance. Your Slack instance is comprised of a Global workspace and six additional workspaces aligned to each business unit. Your organization's Chief Product Officer (CPO) is looking for an asynchronous way to share and demo a major product release to the entire company. What is the most efficient way for the CPO to accomplish this? (Select the best answer.)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Record a Slack Clip in an org-wide announcements channel to screen-share, and present the new product release."
+        },
+        {
+          "id": "B",
+          "text": "Record a demo outside of Slack and import the file into a multi-workspace channel."
+        },
+        {
+          "id": "C",
+          "text": "Start a Huddle in an org-wide announcements channel to screen-share, and present the new product release."
+        },
+        {
+          "id": "D",
+          "text": "Create a public channel in the Product & Engineering workspace for everyone to join and share the new product release announcement in channel."
+        }
+      ],
+      "type": "single",
+      "correct": "A",
+      "explanation": "Asynchronicznie i dla całej firmy: Clip z nagraniem ekranu w kanale ogłoszeń org-wide. Huddle odbywa się na żywo, a kanał w jednym workspace nie dociera do wszystkich.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-153",
+      "n": 153,
+      "section": "fundamentals",
+      "topic": "final-exam",
+      "question": "Paul leads an accounting team and is implementing a new expense reporting system. He wants to update employees on the status of the system's rollout to different offices. He also wants to post links to help articles and online trainings that the team can use as resources. However, he wants to maintain control over the flow of information for these updates and would like to minimize off-topic discussion. Which of the following would help him achieve his goal?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Create a new public workspace called \"Expenses\" with access granted to all employees."
+        },
+        {
+          "id": "B",
+          "text": "Create a private channel called #expense-system-updates with all employees added."
+        },
+        {
+          "id": "C",
+          "text": "Create a new invite-only workspace called \"Expenses.\""
+        },
+        {
+          "id": "D",
+          "text": "Create a public announce-only channel for the expense system."
+        }
+      ],
+      "type": "single",
+      "correct": "D",
+      "explanation": "Publiczny kanał announce-only: wszyscy czytają, pisać mogą tylko wybrane osoby, więc nie ma rozmów nie na temat. Osobny workspace to przesada, a zwykły kanał prywatny nie ogranicza pisania.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-154",
+      "n": 154,
+      "section": "fundamentals",
+      "topic": "final-exam",
+      "question": "Your organization is on the Slack Enterprise Grid plan. Which action can be performed by an Org Owner but not a Workspace Owner? (Select the best answer.)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Set message retention policies"
+        },
+        {
+          "id": "B",
+          "text": "Reset all members' passwords."
+        },
+        {
+          "id": "C",
+          "text": "Manage single sign-on (SSO) settings"
+        },
+        {
+          "id": "D",
+          "text": "Turn on approved apps"
+        }
+      ],
+      "type": "single",
+      "correct": "C",
+      "explanation": "W Enterprise Grid SSO konfiguruje się na poziomie organizacji, więc robi to Org Owner. Pozostałymi ustawieniami może zarządzać Workspace Owner, o ile nie blokuje ich polityka organizacji.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-155",
+      "n": 155,
+      "section": "fundamentals",
+      "topic": "final-exam",
+      "question": "When advising team members on the best practices of threading, what should you tell them is an effective way of using threads?",
+      "options": [
+        {
+          "id": "A",
+          "text": "To use slash commands without disturbing the rest of the channel members"
+        },
+        {
+          "id": "B",
+          "text": "To add responses such as \"thank you\" or \"I'm looking into it\" without cluttering the channel needlessly"
+        },
+        {
+          "id": "C",
+          "text": "To make multiple discussions in the same channel easier to follow"
+        },
+        {
+          "id": "D",
+          "text": "To ensure that others in a channel will be notified of new messages"
+        }
+      ],
+      "type": "single",
+      "correct": "C",
+      "explanation": "Wątki oddzielają od siebie kilka rozmów w jednym kanale, więc łatwiej je śledzić. Uwaga: odpowiedź o „thank you” też brzmi sensownie, ale do krótkich potwierdzeń lepiej użyć reakcji emoji.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf",
+      "uncertain": true
+    },
+    {
+      "id": "fe-156",
+      "n": 156,
+      "section": "fundamentals",
+      "topic": "final-exam",
+      "question": "You're a Workspace Admin for your organization's Slack instance. A new member in your workspace posts a question about a specific project in a #general channel and tags all project members. What should you ask the member to do? (Select the best answer.)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Start a group direct message (DM) with project team members who may know the answer to the member's question."
+        },
+        {
+          "id": "B",
+          "text": "Start a direct message (DM) to the project team members individually to see if they know the answer."
+        },
+        {
+          "id": "C",
+          "text": "Delete the message, and direct the member to the help channel."
+        },
+        {
+          "id": "D",
+          "text": "Post the question in a channel related to the project."
+        }
+      ],
+      "type": "single",
+      "correct": "D",
+      "explanation": "Pytanie o projekt powinno trafić do kanału projektu: zobaczą je właściwe osoby, a odpowiedź zostanie dla innych. #general nie służy do oznaczania ludzi z jednego projektu, a DM-y ukrywają wiedzę.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-157",
+      "n": 157,
+      "section": "workspace-org-management",
+      "topic": "final-exam",
+      "question": "Takeshi is an Org Admin on Enterprise Grid. A business leader asks him to create an org-wide channel for a cross-functional company project, but he replies that he needs to create a cross-workspace channel instead. Which of the following best describes why a multi-workspace channel is more appropriate than an org-wide channel in this scenario?",
+      "options": [
+        {
+          "id": "A",
+          "text": "There is a limit of ten org-wide channels, and this project would not necessitate creating one."
+        },
+        {
+          "id": "B",
+          "text": "Org-wide channels are created by default when Slack is first implemented and cannot be reconfigured afterwards."
+        },
+        {
+          "id": "C",
+          "text": "Org-wide channels are discoverable by all workspaces in the same Grid org and should only be used for information that applies to all employees."
+        },
+        {
+          "id": "D",
+          "text": "Multi-workspace channels can be archived at the end of the project, but org-wide channels cannot."
+        }
+      ],
+      "type": "single",
+      "correct": "C",
+      "explanation": "Kanał org-wide widzi cała organizacja, więc służy do informacji dla wszystkich pracowników. Projekt międzydziałowy dotyczy tylko części firmy, więc wystarczy kanał multi-workspace.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-158",
+      "n": 158,
+      "section": "workspace-org-management",
+      "topic": "final-exam",
+      "question": "You're an Org Admin who recently joined an organization with multiple workspaces, many of which were redundant. You now need to create a process that will efficiently allow for new workspace requests and approvals. What should you do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Enable workspace creation requests via Org Settings."
+        },
+        {
+          "id": "B",
+          "text": "Post the requirements in the #general channel so that your members can see them."
+        },
+        {
+          "id": "C",
+          "text": "Inform users that if they want a new workspace they should reach out to you via direct message (DM)."
+        },
+        {
+          "id": "D",
+          "text": "Create a workflow in the #help-admins channel that requires users to provide justification for their request."
+        }
+      ],
+      "type": "single",
+      "correct": "A",
+      "explanation": "W Org Settings można włączyć prośby o nowy workspace: użytkownik wysyła prośbę, a admin ją zatwierdza lub odrzuca. Dzięki temu nie powstają zbędne workspace'y.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-159",
+      "n": 159,
+      "section": "workspace-org-management",
+      "topic": "final-exam",
+      "question": "You're a Workspace Admin for an organization on Slack's Enterprise Grid plan. You've been asked to move a public channel from one workspace to another within your organization. Which two steps should you take before moving the channel? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Remove all members from the channel. They will need to be added again after the channel has moved."
+        },
+        {
+          "id": "B",
+          "text": "Confirm that you are an admin in both the origin and destination workspaces."
+        },
+        {
+          "id": "C",
+          "text": "Confirm that the channel history has been exported."
+        },
+        {
+          "id": "D",
+          "text": "Confirm that the Org Owner is prepared to review and approve the channel move request."
+        },
+        {
+          "id": "E",
+          "text": "Confirm that all channel members are members of the destination workspace."
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "B",
+        "E"
+      ],
+      "explanation": "Workspace Admin musi być adminem w obu workspace'ach, a członkowie kanału muszą już być w docelowym workspace, bo inaczej stracą dostęp. Eksport historii i usuwanie ludzi nie są potrzebne.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-160",
+      "n": 160,
+      "section": "workspace-org-management",
+      "topic": "final-exam",
+      "question": "What actions can Channel Managers take on channels they are assigned?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Convert channels from public to private; Rename or archive channels; Add and manage other Channel Managers"
+        },
+        {
+          "id": "B",
+          "text": "Convert channels from public to private; Restore a deleted channel; Access audit logs in Slack"
+        },
+        {
+          "id": "C",
+          "text": "Add, remove, and edit user roles; Rename or archive channels; Add and manage other Channel Managers"
+        },
+        {
+          "id": "D",
+          "text": "Convert channels from public to private; Restore a deleted channel; Add and manage other Channel Managers"
+        }
+      ],
+      "type": "single",
+      "correct": "A",
+      "explanation": "Channel Manager zarządza swoimi kanałami: zmienia publiczny na prywatny, zmienia nazwę, archiwizuje i dodaje innych Channel Managerów. Nie zmienia ról użytkowników, nie ma audit logs i nie przywraca usuniętych kanałów.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-161",
+      "n": 161,
+      "section": "workspace-org-management",
+      "topic": "final-exam",
+      "question": "You're an admin in your organization's external workspace primarily used for Slack Connect conversations. You received several complaints about inappropriate messages from an external user. Which step should you take to eliminate inappropriate messages from this user moving forward?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Disconnect all shared connection points with the offensive user's organization using the Connections menu."
+        },
+        {
+          "id": "B",
+          "text": "Remove the user from all of their channels in bulk using the External People menu."
+        },
+        {
+          "id": "C",
+          "text": "Mute the offensive user in each of the channels where they have membership using the channel Settings menu."
+        },
+        {
+          "id": "D",
+          "text": "Encourage users who reported the messages to use the /leave slash command in each conversation with the offensive user."
+        }
+      ],
+      "type": "single",
+      "correct": "B",
+      "explanation": "Panel External People pozwala usunąć jedną osobę z zewnątrz ze wszystkich kanałów naraz. Odłączenie całej firmy karze wszystkich jej pracowników, a wyciszenie nie zatrzymuje wiadomości.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-162",
+      "n": 162,
+      "section": "workspace-org-management",
+      "topic": "final-exam",
+      "question": "You're a Workspace Admin, and you want all new users to be added to several important channels when they first log in. What should you do to ensure new users automatically join these channels? (Select the best answer.)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Create a workflow that sends a welcome message promoting the most important channels within your company to new users."
+        },
+        {
+          "id": "B",
+          "text": "Post and pin all of the important channels in your #general channel for new users to see when they first log into Slack."
+        },
+        {
+          "id": "C",
+          "text": "Train managers to add their new hires to the important channels as part of the new employee onboarding process."
+        },
+        {
+          "id": "D",
+          "text": "Add important channels to your workspace's default channels."
+        }
+      ],
+      "type": "single",
+      "correct": "D",
+      "explanation": "Default channels: każda nowa osoba dołącza do nich automatycznie. Wiadomości powitalne, przypięte posty i menedżerowie wymagają ręcznych kroków.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-163",
+      "n": 163,
+      "section": "workspace-org-management",
+      "topic": "final-exam",
+      "question": "Pawnee Technologies is a global cloud software company that uses Slack Enterprise Grid to communicate and collaborate. You're a Slack Workspace Admin for your company's External workspace where your team collaborates with external partners. Today you're onboarding a new team member who will need to log in and join your workspace. You receive a direct message (DM) from them reporting a problem. While they had no issues joining the Global and Social workspaces, they report that Slack isn't giving them an option to join the External workspace, even though it shows up when they search for it. Why is the new hire unable to join your workspace? (Select the best answer.)",
+      "options": [
+        {
+          "id": "A",
+          "text": "The Workspace Admin must add the new hire as a Single Channel Guest to the workspace."
+        },
+        {
+          "id": "B",
+          "text": "The workspace requires approval from the external partner for new members to join."
+        },
+        {
+          "id": "C",
+          "text": "The workspace requires the new member to request to join."
+        },
+        {
+          "id": "D",
+          "text": "The workspace requires an invitation from the Workspace Admin to join."
+        }
+      ],
+      "type": "single",
+      "correct": "D",
+      "explanation": "Workspace z dostępem Invite Only widać w wyszukiwarce, ale dołączyć można tylko z zaproszenia. Przy By Request byłby przycisk prośby o dołączenie, a przy Hidden workspace'u nie byłoby widać.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-164",
+      "n": 164,
+      "section": "workspace-org-management",
+      "topic": "final-exam",
+      "question": "You're the Primary Org Owner of a large Slack Enterprise Grid org composed of 10 workspaces for individual business units. How should you delegate responsibilities appropriately?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Delegate a Workspace Admin from each business unit to handle everyday tasks, such as member requests."
+        },
+        {
+          "id": "B",
+          "text": "Delegate an Org Admin from each business unit to handle everyday tasks, such as member requests."
+        },
+        {
+          "id": "C",
+          "text": "Create a multi-workspace channel for selected members to manage all admin requests for the organization."
+        },
+        {
+          "id": "D",
+          "text": "Delegate an Org Owner from each business to handle everyday tasks, such as member requests."
+        }
+      ],
+      "type": "single",
+      "correct": "A",
+      "explanation": "Codzienne sprawy workspace'u, np. prośby członków, deleguje się Workspace Adminowi z danego działu. Org Admin i Org Owner mieliby władzę nad wszystkimi workspace'ami.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-165",
+      "n": 165,
+      "section": "workspace-org-management",
+      "topic": "final-exam",
+      "question": "You're a Slack admin for SealBox, a company specializing in waterproof laptop cases. In preparation for a new product launch, SealBox partners with an advertising agency, Ad Heroes Inc. You create a Slack Connect channel and share it with Ad Heroes' Slack workspace. The members of the Ad Heroes team are concerned about losing access to messages and files shared in the channel once the project ends and the channel is disconnected. What will happen once the channel is disconnected? (Select the best answer.)",
+      "options": [
+        {
+          "id": "A",
+          "text": "All organizations will retain full access to the channel's history and can continue to use it as normal."
+        },
+        {
+          "id": "B",
+          "text": "Ad Heroes will retain full control over the channel's history and can continue to post messages and files in it as normal."
+        },
+        {
+          "id": "C",
+          "text": "Ad Heroes will keep an archived version of the channel, but only files posted by Ad Heroes' workspace members will be visible in the channel."
+        },
+        {
+          "id": "D",
+          "text": "The channel will be archived on Ad Heroes' workspace, but all messages and files shared by both organizations will remain accessible."
+        }
+      ],
+      "type": "single",
+      "correct": "C",
+      "explanation": "Po rozłączeniu partnerowi zostaje zarchiwizowana kopia kanału tylko do odczytu, ale pliki dodane przez drugą firmę przestają być dostępne. Uwaga: dokumentacja Slacka zastrzega, że kopii nie zachowuje firma, która miała tylko prawo do pisania.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf",
+      "uncertain": true
+    },
+    {
+      "id": "fe-166",
+      "n": 166,
+      "section": "workspace-org-management",
+      "topic": "final-exam",
+      "question": "Your company just moved to Slack Enterprise Grid after using Slack inconsistently across departments. Current situation: Marketing team: one workspace with hundreds of channels and customizations. Sales team: two separate workspaces (\"The Greatest Sales Team\" and \"More Deals More Money\") with a few dozen channels each. What is the best approach for streamlining your Enterprise Grid design while still meeting organizational needs? (Select the best answer.)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Move all the data out of the two sales workspaces and into the marketing workspace. Rename the marketing workspace to \"Marketing and Sales.\" Archive the two sales workspaces."
+        },
+        {
+          "id": "B",
+          "text": "Delete the two sales workspaces and create a new workspace called \"Sales\" since you can't change core workspace details such as the URL. Leave the marketing workspace as-is."
+        },
+        {
+          "id": "C",
+          "text": "Consolidate \"More Deals More Money\" and \"The Greatest Sales Team,\" then rename the workspace as \"Sales.\" Then, update the URL to align with your organization's branding. Leave the marketing workspace as-is."
+        },
+        {
+          "id": "D",
+          "text": "Export all the existing workspace data from all workspaces and then import it into your new Enterprise Grid Org as a single consolidated workspace."
+        }
+      ],
+      "type": "single",
+      "correct": "C",
+      "explanation": "Dwa małe workspace'y sprzedaży łączy się w jeden „Sales” z nową nazwą i URL-em, a rozbudowany workspace marketingu zostaje bez zmian. Usuwanie danych albo wrzucenie wszystkiego do jednego workspace'u to zbędne ryzyko.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-167",
+      "n": 167,
+      "section": "workspace-org-management",
+      "topic": "final-exam",
+      "question": "You're an admin for your company's Slack Enterprise Grid org. There are now too many social channels in a single workspace, and employees report difficulty finding relevant customer information. What do you recommend as a next step? (Select the best answer.)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Create a new Social workspace, and make all the channels multi-workspace."
+        },
+        {
+          "id": "B",
+          "text": "Delete or consolidate some of the social channels since there are too many."
+        },
+        {
+          "id": "C",
+          "text": "Create a new Social workspace, and move the relevant channels to that workspace."
+        },
+        {
+          "id": "D",
+          "text": "Delete social channels that have been inactive for more than 90 days."
+        }
+      ],
+      "type": "single",
+      "correct": "C",
+      "explanation": "Kanały społecznościowe przenosi się do osobnego workspace'u Social: porządek w głównym, a rozmowy zostają. Usuwanie kanałów niszczy historię, a multi-workspace nie zmniejsza bałaganu.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-168",
+      "n": 168,
+      "section": "workspace-org-management",
+      "topic": "final-exam",
+      "question": "You're a member of a public Slack Connect channel that is being used to collaborate with members of a partner organization. You can see that one of your primary contacts at the partner organization is already a member of the channel, but they're having trouble locating the channel in their Slack instance. You send them the channel name in a direct message (DM) so that they can search it in Slack, but they still cannot locate the channel. What is the reason for this? (Select the best answer.)",
+      "options": [
+        {
+          "id": "A",
+          "text": "The employee of the partner organization is not a member of the Slack Connect channel."
+        },
+        {
+          "id": "B",
+          "text": "The Slack Connect channel is private in the partner organization's workspace, so the employee cannot search for it."
+        },
+        {
+          "id": "C",
+          "text": "The employee of the partner organization does not have posting permissions in the channel."
+        },
+        {
+          "id": "D",
+          "text": "The Slack Connect channel may have a different name in the partner organization's workspace."
+        }
+      ],
+      "type": "single",
+      "correct": "D",
+      "explanation": "W Slack Connect każda organizacja może mieć własną nazwę tego samego kanału, więc wyszukiwanie po twojej nazwie może nic nie dać. Osoba jest już członkiem, więc prywatność kanału nie przeszkadza.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-169",
+      "n": 169,
+      "section": "workspace-org-management",
+      "topic": "final-exam",
+      "question": "Medium Inc's #hr-benefits channel is a default channel designed to educate employees on benefit information and updates. However, it is now filled with requests for benefits help. Sometimes people even post sensitive personal information when asking questions. Which TWO options, combined, present the best solution to reduce noise in this channel? (Choose 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Limit the posting permissions to Org Admins, plus specific people."
+        },
+        {
+          "id": "B",
+          "text": "Create a private channel and implement a personal benefits workflow, which doesn't broadcast the sensitive information in channel."
+        },
+        {
+          "id": "C",
+          "text": "Encourage employees to direct message the HR team with questions and confidential information."
+        },
+        {
+          "id": "D",
+          "text": "Archive the channel and create a new channel to eliminate the noise."
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "A",
+        "B"
+      ],
+      "explanation": "Ograniczenie pisania zostawia w kanale tylko ogłoszenia, a pytania z danymi osobowymi idą przez workflow do prywatnego kanału HR. DM-y do HR się nie skalują, a nowy kanał miałby ten sam problem.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-170",
+      "n": 170,
+      "section": "workspace-org-management",
+      "topic": "final-exam",
+      "question": "Britt is a Workspace Admin who created a public channel called #bread-buds for co-workers who enjoy bread-making. The company has had new team members join, and the conversation has become more general about all types of carbohydrates. Britt decides it's time to expand the channel. Rather than rename it, Britt creates a new channel #carbohydrate-chats to be inclusive and start fresh with activity. At the same time, Britt wants to keep #bread-buds so the team can reference baking instructions that have been gathered over the past few years, but she doesn't want anyone posting in it. What should Britt do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Convert #bread-buds to private, archive it, and direct everyone to #carbohydrate-chats."
+        },
+        {
+          "id": "B",
+          "text": "Delete #bread-buds, reference its messages as needed, and direct everyone to #carbohydrate-chats."
+        },
+        {
+          "id": "C",
+          "text": "Remove all members from #bread-buds, and invite them to #carbohydrate-chats."
+        },
+        {
+          "id": "D",
+          "text": "Post a message in #bread-buds redirecting everyone to #carbohydrate-chats, and archive #bread-buds."
+        }
+      ],
+      "type": "single",
+      "correct": "D",
+      "explanation": "Archiwizacja blokuje pisanie, a historię nadal można przeszukiwać. Wcześniej warto wrzucić wiadomość z przekierowaniem. Usunięcie kanału skasowałoby przepisy.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-171",
+      "n": 171,
+      "section": "workspace-org-management",
+      "topic": "final-exam",
+      "question": "What is a way to determine if an external person outside of your organization also uses Slack?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Ask your workspace Primary Owner if they can confirm if the person uses Slack."
+        },
+        {
+          "id": "B",
+          "text": "Invite them to a Slack Connect channel first to verify whether or not they use Slack."
+        },
+        {
+          "id": "C",
+          "text": "Search for the person's email in the \"Slack Connect\" section of your sidebar."
+        },
+        {
+          "id": "D",
+          "text": "Search for the person's email in the \"People\" section of your sidebar."
+        }
+      ],
+      "type": "single",
+      "correct": "C",
+      "explanation": "W sekcji Slack Connect (External connections) w pasku bocznym wpisujesz e-mail i widzisz, czy ta osoba używa Slacka. Sekcja People pokazuje ludzi, z którymi już pracujesz. Wynik zależy od ustawienia widoczności tej osoby.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-172",
+      "n": 172,
+      "section": "user-lifecycle-management",
+      "topic": "final-exam",
+      "question": "What would be the expected behavior if a team member in Enterprise Grid is added to an IdP (Identity Provider) group with auto-provisioning enabled to a workspace?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The member would be automatically added to the new workspace and would be unable to leave."
+        },
+        {
+          "id": "B",
+          "text": "The member would be notified that they have a new workspace that they can join and would be unable to dismiss it until they have joined the workspace."
+        },
+        {
+          "id": "C",
+          "text": "There will be no changes to the member's workspace list."
+        },
+        {
+          "id": "D",
+          "text": "The member would be automatically added to the new workspace unless it is a hidden workspace."
+        }
+      ],
+      "type": "single",
+      "correct": "A",
+      "explanation": "Osoba z grupy IdP trafia do połączonego workspace'u automatycznie, a przy członkostwie wymaganym (required) nie może go opuścić. Uwaga: pytanie nie mówi wprost, że workspace jest wymagany; ukryty workspace nie blokuje dodania przez IdP.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf",
+      "uncertain": true
+    },
+    {
+      "id": "fe-173",
+      "n": 173,
+      "section": "user-lifecycle-management",
+      "topic": "final-exam",
+      "question": "You're the Primary Org Owner for your university's Slack Enterprise Grid. You're responsible for launching Slack to first-year students and faculty members. What is the most efficient way to set up students as full members and faculty members as Workspace Admins? (Select the best answer.)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use SCIM provisioning to create accounts for students and faculty members. Then, update their profile fields to reflect their title by syncing with the SCIM API."
+        },
+        {
+          "id": "B",
+          "text": "Use SCIM provisioning to create accounts for students and faculty members, and create an identity provider (IdP) group for all faculty members. Then, promote the members of the IdP group in bulk to Workspace Admins."
+        },
+        {
+          "id": "C",
+          "text": "Use \"Just-in-time\" provisioning to allow students and faculty members to create an account upon first login, eliminating the time and effort with onboarding new accounts. Then, promote each faculty member to Workspace Admin."
+        },
+        {
+          "id": "D",
+          "text": "Use either \"Just-in-time\" or SCIM provisioning to invite students and faculty members to Slack. Then, create a user group of faculty members and promote that user group in bulk to Workspace Admins."
+        }
+      ],
+      "type": "single",
+      "correct": "B",
+      "explanation": "SCIM zakłada konta wszystkim naraz, a osobna grupa IdP dla wykładowców pozwala hurtowo nadać im rolę Workspace Admin. JIT wymaga logowania każdej osoby, a pola profilu nie nadają uprawnień. Uwaga: wariant z user group jest podobny, ale to grupa IdP jest źródłem członkostwa przy SCIM.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf",
+      "uncertain": true
+    },
+    {
+      "id": "fe-174",
+      "n": 174,
+      "section": "user-lifecycle-management",
+      "topic": "final-exam",
+      "question": "You're the Org Admin for a company's Slack Enterprise Grid organization. Currently, Workspace Admins can decide how guest invitations are managed within their workspace. You want to lock this policy so that guest invitations can only be approved by Org Owners and Admins. What action should you take to make this change? (Select the best answer.)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Lock guest invitations from each workspace's setting page."
+        },
+        {
+          "id": "B",
+          "text": "Ask the Org Owner to make this change because only Org Owners can change org-level policies and settings."
+        },
+        {
+          "id": "C",
+          "text": "Notify users that guest invitations must be submitted at the org level in the announcements channel."
+        },
+        {
+          "id": "D",
+          "text": "Lock guest invitations from the org admin dashboard."
+        }
+      ],
+      "type": "single",
+      "correct": "D",
+      "explanation": "Politykę dla całej organizacji ustawia się i blokuje w org admin dashboard, wtedy Workspace Admini nie mogą jej zmienić. Org Admin ma do tego uprawnienia, nie trzeba prosić Org Ownera.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
+    },
+    {
+      "id": "fe-175",
+      "n": 175,
+      "section": "enabling-slack-success",
+      "topic": "final-exam",
+      "question": "Andrew is a Workspace Owner and head of HR for a government agency in Munich, Germany. As the head of HR, he manages all aspects of human resources in order to create an engaged workforce and resilient organization. The HR teams use a variety of technologies, and leadership is implementing a new integrated tool to improve collaboration and productivity. While the tool has many benefits, the adoption rate has been slow due to a lack of internal awareness. Andrew wants to convince leadership that he needs internal Slack advocates who can lead and support co-workers through the transition. He has a few people in mind who he would nominate as champions. Which options appropriately describe champions? (Choose 3)",
+      "options": [
+        {
+          "id": "A",
+          "text": "They are Slack Administrators, so they have the correct permissions to help the company manage change."
+        },
+        {
+          "id": "B",
+          "text": "They actively communicate and promote transparency to reinforce the purpose and value of the tool."
+        },
+        {
+          "id": "C",
+          "text": "They model best practices, and they can rally the team toward common goals."
+        },
+        {
+          "id": "D",
+          "text": "They identify and implement key use cases for the tool and modify them over time to improve the team's workflows."
+        }
+      ],
+      "type": "multi",
+      "correct": [
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "Champion promuje narzędzie, daje dobry przykład i znajduje oraz ulepsza zastosowania w zespole. Nie musi być adminem: championi nie dostają uprawnień administracyjnych.",
+      "source": "Slack-Admin-175-pytan-DRUK-A4.pdf"
     }
   ]
 }
