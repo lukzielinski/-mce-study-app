@@ -656,6 +656,7 @@ function renderFinal() {
     </section>`;
 
   html += learnCard();
+  html += practiceCard();
   html += drillCard();
 
   html += `<section class="mode-card">
@@ -693,6 +694,7 @@ function renderFinal() {
     if (v === 'all') openLearnList(null);
     else openLearnList(learnLevels()[Number(v)]);
   }));
+  view.querySelectorAll('[data-practice]').forEach((b) => b.addEventListener('click', () => openLearnList(learnLevels('practice')[Number(b.dataset.practice)])));
   view.querySelectorAll('[data-drill]').forEach((b) => b.addEventListener('click', () => startDrill(learnLevels()[Number(b.dataset.drill)])));
 }
 
@@ -703,17 +705,24 @@ function renderFinal() {
 
 const LEARN_STEP = 5;
 
-function learnLevels() {
+// kind 'practice' (Practice questions): moduł ma tylko swoje nowe pytania (1–5, 6–10…), bez powtarzania wcześniejszych.
+function learnLevels(kind = 'cumulative') {
+  const solo = kind === 'practice';
   const qs = D.exam.slice().sort((a, b) => (a.n || 0) - (b.n || 0));
   const levels = [];
   for (let from = 0; from < qs.length; from += LEARN_STEP) {
     const to = Math.min(from + LEARN_STEP, qs.length);
-    levels.push({ idx: levels.length, no: levels.length + 1, qs: qs.slice(0, to), fresh: qs.slice(from, to), old: qs.slice(0, from), from: from + 1, to });
+    levels.push({
+      kind, idx: levels.length, no: levels.length + 1, from: from + 1, to,
+      name: solo ? 'Moduł' : 'Poziom',
+      first: solo ? from + 1 : 1, // pierwsze pytanie w sprawdzianie
+      qs: qs.slice(solo ? from : 0, to), fresh: qs.slice(from, to), old: solo ? [] : qs.slice(0, from),
+    });
   }
   return levels;
 }
 
-// kind: 'cumulative' (Learn the exam) albo 'drill' (Odpowiadaj sam) – osobny postęp
+// kind: 'cumulative' (Learn the exam), 'practice' (Practice questions) albo 'drill' (Odpowiadaj sam) – osobny postęp
 function learnPassed(kind = 'cumulative') {
   const s = store.get();
   if (!s.learn || typeof s.learn !== 'object') s.learn = {};
@@ -722,26 +731,26 @@ function learnPassed(kind = 'cumulative') {
 }
 
 function learnUnlocked(lv, kind = 'cumulative') {
-  return kind === 'cumulative' || lv.idx === 0 || !!learnPassed(kind)[lv.idx];
+  return kind !== 'drill' || lv.idx === 0 || !!learnPassed(kind)[lv.idx];
 }
 
 function levelsBlock(kind, attr, emptyLabel) {
-  const levels = learnLevels();
+  const levels = learnLevels(kind);
   const passed = learnPassed(kind);
   const done = levels.filter((lv) => passed[lv.no]).length;
-  const known = levels.filter((lv) => passed[lv.no]).reduce((a, lv) => Math.max(a, lv.to), 0);
+  const known = levels.filter((lv) => passed[lv.no]).reduce((a, lv) => (kind === 'practice' ? a + lv.qs.length : Math.max(a, lv.to)), 0);
   const cur = levels.find((lv) => !passed[lv.no]);
   const pct = levels.length ? Math.round((done / levels.length) * 100) : 0;
   return `<div class="learn-progress"><div class="learn-progress-bar" style="width:${pct}%"></div></div>
-      <p class="muted-text">Zaliczone poziomy: <strong>${done} z ${levels.length}</strong> · opanowane pytania: <strong>${known} z ${D.exam.length}</strong></p>
+      <p class="muted-text">Zaliczone ${kind === 'practice' ? 'moduły' : 'poziomy'}: <strong>${done} z ${levels.length}</strong> · opanowane pytania: <strong>${known} z ${D.exam.length}</strong></p>
       ${cur
-        ? `<button class="btn btn-primary btn-block" ${attr}="${cur.idx}">${done ? 'Kontynuuj' : 'Zacznij'}: poziom ${cur.no} (pytania 1–${cur.to})</button>`
+        ? `<button class="btn btn-primary btn-block" ${attr}="${cur.idx}">${done ? 'Kontynuuj' : 'Zacznij'}: ${cur.name.toLowerCase()} ${cur.no} (pytania ${cur.first}–${cur.to})</button>`
         : `<div class="verdict pass">🏆 ${emptyLabel}</div>`}
       <div class="learn-levels">${levels.map((lv) => {
         const ok = passed[lv.no];
         const open = learnUnlocked(lv, kind);
-        return `<button class="learn-level ${ok ? 'done' : open ? 'open' : 'locked'}" ${attr}="${lv.idx}" ${open ? '' : 'disabled'} title="Poziom ${lv.no}: pytania 1–${lv.to}">
-          <b>${ok ? '✓' : open ? lv.no : '🔒'}</b><small>1–${lv.to}</small></button>`;
+        return `<button class="learn-level ${ok ? 'done' : open ? 'open' : 'locked'}" ${attr}="${lv.idx}" ${open ? '' : 'disabled'} title="${lv.name} ${lv.no}: pytania ${lv.first}–${lv.to}">
+          <b>${ok ? '✓' : open ? lv.no : '🔒'}</b><small>${lv.first}–${lv.to}</small></button>`;
       }).join('')}</div>`;
 }
 
@@ -751,6 +760,14 @@ function learnCard() {
       <p>Egzamin z odpowiedziami. Najpierw czytasz nowe pytania z poprawnymi odpowiedziami i wyjaśnieniami, potem sprawdzian. Poziom 1 to pytania 1–${LEARN_STEP}, a każdy kolejny to te same pytania plus ${LEARN_STEP} nowych (1–10, 1–15…). Wszystkie poziomy są otwarte, a ✓ dostaje poziom zaliczony na 100%.</p></div></div>
       ${levelsBlock('cumulative', 'data-learn', 'Cała pula opanowana na 100%')}
       <button class="btn btn-ghost btn-block" data-learn="all">Wszystkie pytania z odpowiedziami (${D.exam.length})</button>
+    </section>`;
+}
+
+function practiceCard() {
+  return `<section class="mode-card practice-card">
+      <div class="mode-head"><span class="mode-emoji">📝</span><div><h2>Practice questions</h2>
+      <p>Każdy moduł to ${LEARN_STEP} nowych pytań (1–${LEARN_STEP}, ${LEARN_STEP + 1}–${LEARN_STEP * 2}…), bez powtarzania wcześniejszych. Najpierw czytasz pytania z odpowiedziami, potem sprawdzian tylko z tego modułu. Wszystkie moduły są otwarte, a ✓ dostaje moduł zaliczony na 100%.</p></div></div>
+      ${levelsBlock('practice', 'data-practice', 'Wszystkie moduły zaliczone na 100%')}
     </section>`;
 }
 
@@ -821,9 +838,9 @@ function openLearnList(lv) {
     <div class="study">
       <header class="session-top">
         <button class="icon-btn" data-act="close" aria-label="Zamknij">✕</button>
-        <div class="study-title">${lv ? `📖 Poziom ${lv.no} · pytania 1–${lv.to}` : `📖 Wszystkie pytania z odpowiedziami (${qs.length})`}</div>
+        <div class="study-title">${lv ? `${lv.kind === 'practice' ? '📝' : '📖'} ${lv.name} ${lv.no} · pytania ${lv.first}–${lv.to}` : `📖 Wszystkie pytania z odpowiedziami (${qs.length})`}</div>
       </header>
-      ${lv ? `<p class="muted-text study-intro">${lv.old.length ? `Nowe pytania ${lv.from}–${lv.to}` : `Pytania 1–${lv.to}`}: przeczytaj je i zapamiętaj poprawne odpowiedzi (zaznaczone na zielono). Potem sprawdzian ze wszystkich pytań 1–${lv.to} (${lv.qs.length}) w losowej kolejności: wynik 100% zalicza poziom (✓).</p>` : ''}
+      ${lv ? `<p class="muted-text study-intro">${lv.old.length ? `Nowe pytania ${lv.from}–${lv.to}` : `Pytania ${lv.first}–${lv.to}`}: przeczytaj je i zapamiętaj poprawne odpowiedzi (zaznaczone na zielono). Potem sprawdzian z pytań ${lv.first}–${lv.to} (${lv.qs.length}) w losowej kolejności: wynik 100% zalicza ${lv.name.toLowerCase()} (✓).</p>` : ''}
       ${qs.map(studyItem).join('')}
       ${lv && lv.old.length ? `<details class="review study-old"><summary>Powtórka: pytania 1–${lv.old.length} z odpowiedziami</summary>${lv.old.map(studyItem).join('')}</details>` : ''}
       ${lv ? `<div class="study-foot"><button class="btn btn-primary btn-block" data-act="test">Sprawdź się (${lv.qs.length} pytań)</button></div>` : ''}
@@ -835,29 +852,29 @@ function openLearnList(lv) {
 function startLearnTest(lv) {
   const root = overlay;
   session({
-    mode: 'learn',
+    mode: lv.kind === 'practice' ? 'practice' : 'learn',
     questions: shuffle(lv.qs),
     onExit: () => closeOverlay(),
     onFinish: (r) => {
       const pass = r.total === r.planned && r.correct === r.total;
-      const passed = learnPassed();
+      const passed = learnPassed(lv.kind);
       const first = pass && !passed[lv.no];
       if (pass) passed[lv.no] = true;
       store.save();
       const { xpTotal, streakUp } = finishCommon(r, first ? XP_LESSON_PASS : 0);
       r.xpTotal = xpTotal;
-      const next = learnLevels()[lv.idx + 1];
+      const next = learnLevels(lv.kind)[lv.idx + 1];
       const actions = [];
-      if (pass && next) actions.push({ label: `Poziom ${next.no}: +${next.fresh.length} nowe (pytania 1–${next.to})`, onClick: () => openLearnList(next) });
+      if (pass && next) actions.push({ label: `${next.name} ${next.no}: ${next.old.length ? '+' : ''}${next.fresh.length} nowe (pytania ${next.first}–${next.to})`, onClick: () => openLearnList(next) });
       if (!pass) actions.push({ label: 'Spróbuj ponownie', onClick: () => startLearnTest(lv) });
       if (!pass) actions.push({ label: 'Przeczytaj odpowiedzi jeszcze raz', onClick: () => openLearnList(lv) });
       actions.push({ label: 'Gotowe', onClick: () => closeOverlay() });
       renderSummary(root, r, {
         emoji: pass ? (next ? '🎉' : '🏆') : '📚',
-        title: pass ? `Poziom ${lv.no} zaliczony!` : 'Jeszcze nie 100%',
+        title: pass ? `${lv.name} ${lv.no} zaliczony!` : 'Jeszcze nie 100%',
         subtitle: pass
-          ? (next ? `Następny: poziom ${next.no}, pytania 1–${next.to} (${next.fresh.length} nowe).` : 'To był ostatni poziom.')
-          : `${r.correct} z ${r.total}. Do zaliczenia poziomu (✓) potrzebujesz kompletu.`,
+          ? (next ? `Następny: ${next.name.toLowerCase()} ${next.no}, pytania ${next.first}–${next.to} (${next.fresh.length} nowe).` : `To był ostatni ${lv.name.toLowerCase()}.`)
+          : `${r.correct} z ${r.total}. Do zaliczenia (✓) potrzebujesz kompletu.`,
         extraHTML: streakNote(streakUp),
         actions,
       });

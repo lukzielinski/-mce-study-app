@@ -11,6 +11,7 @@ export const MODES = {
   exam:     { hearts: false, feedback: false, label: 'Próbny egzamin' },
   final:    { hearts: false, feedback: false, label: 'Final Exam' },
   learn:    { hearts: false, feedback: true,  label: 'Learn the exam' },
+  practice: { hearts: false, feedback: true,  label: 'Practice questions' },
   drill:    { hearts: false, feedback: false, label: 'Odpowiadaj sam' },
 };
 

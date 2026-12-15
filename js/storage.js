@@ -43,7 +43,7 @@ function defaults() {
     srs: {},         // questionId -> { box, due, seen, correct, wrong, last }
     mistakes: {},    // questionId -> timestamp ostatniego błędu
     history: [],     // ostatnie sesje
-    learn: {},       // Learn the exam / Odpowiadaj sam: { cumulative: {poziom: true}, drill: {poziom: true} }
+    learn: {},       // Learn the exam / Practice questions / Odpowiadaj sam: { cumulative: {poziom: true}, practice: {moduł: true}, drill: {poziom: true} }
     days: {},        // 'YYYY-MM-DD' -> xp danego dnia
     games: {},       // Gry: { best: {gra[:dział]: wynik}, plays: {gra: n} }
   };
