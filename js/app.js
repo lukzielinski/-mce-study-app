@@ -704,6 +704,7 @@ function renderFinal() {
 // Wszystkie poziomy są otwarte; wynik 100% oznacza poziom jako zaliczony (✓). Blokada działa tylko w Odpowiadaj sam.
 
 const LEARN_STEP = 5;
+const DRILL_PASS = 60; // próg zaliczenia (%) w Odpowiadaj sam
 
 // kind 'practice' (Practice questions): moduł ma tylko swoje nowe pytania (1–5, 6–10…), bez powtarzania wcześniejszych.
 function learnLevels(kind = 'cumulative') {
@@ -774,8 +775,8 @@ function practiceCard() {
 function drillCard() {
   return `<section class="mode-card drill-card">
       <div class="mode-head"><span class="mode-emoji">✍️</span><div><h2>Odpowiadaj sam</h2>
-      <p>Te same partie (1–${LEARN_STEP}, 1–10, 1–15…), ale bez podglądu odpowiedzi i bez podpowiedzi w trakcie, jak na egzaminie. Wynik i omówienie błędów dopiero na końcu partii. Następny poziom odblokowuje wynik 100%.</p></div></div>
-      ${levelsBlock('drill', 'data-drill', 'Cała pula zaliczona samodzielnie na 100%')}
+      <p>Te same partie (1–${LEARN_STEP}, 1–10, 1–15…), ale bez podglądu odpowiedzi i bez podpowiedzi w trakcie, jak na egzaminie. Wynik i omówienie błędów dopiero na końcu partii. Następny poziom odblokowuje wynik od ${DRILL_PASS}%.</p></div></div>
+      ${levelsBlock('drill', 'data-drill', 'Wszystkie poziomy zaliczone samodzielnie')}
     </section>`;
 }
 
@@ -786,7 +787,7 @@ function startDrill(lv) {
     questions: shuffle(lv.qs),
     onExit: () => closeOverlay(),
     onFinish: (r) => {
-      const pass = r.total > 0 && r.correct === r.total;
+      const pass = r.total > 0 && (r.correct / r.total) * 100 >= DRILL_PASS;
       const passed = learnPassed('drill');
       const first = pass && !passed[lv.no];
       if (pass) passed[lv.no] = true;
@@ -801,12 +802,12 @@ function startDrill(lv) {
       if (!pass) actions.push({ label: 'Zobacz pytania z odpowiedziami', onClick: () => openLearnList(lv) });
       actions.push({ label: 'Gotowe', onClick: () => closeOverlay() });
       renderSummary(root, r, {
-        emoji: pass ? (next ? '🎉' : '🏆') : r.percent >= 80 ? '💪' : '📚',
+        emoji: pass ? (next ? '🎉' : '🏆') : '📚',
         title: pass ? (next ? `Poziom ${lv.no} zaliczony!` : 'Cała pula zaliczona!') : `Wynik: ${r.percent}%`,
         subtitle: pass
           ? (next ? `Odblokowano poziom ${next.no}: pytania 1–${next.to} (${next.fresh.length} nowe).` : 'Zaliczyłeś wszystkie poziomy samodzielnie.')
-          : `${r.correct} z ${r.total}${unanswered ? ` · bez odpowiedzi: ${unanswered}` : ''}. Żeby przejść dalej, potrzebujesz 100%.`,
-        extraHTML: `<div class="verdict ${pass ? 'pass' : 'fail'}">${pass ? '✅ 100% – ODBLOKOWANE' : '❌ JESZCZE NIE 100%'}<small>Poziom ${lv.no} · pytania 1–${lv.to}</small></div>` + streakNote(streakUp),
+          : `${r.correct} z ${r.total}${unanswered ? ` · bez odpowiedzi: ${unanswered}` : ''}. Żeby przejść dalej, potrzebujesz co najmniej ${DRILL_PASS}%.`,
+        extraHTML: `<div class="verdict ${pass ? 'pass' : 'fail'}">${pass ? `✅ ${r.percent}% – ZALICZONE` : `❌ PONIŻEJ ${DRILL_PASS}%`}<small>Poziom ${lv.no} · pytania 1–${lv.to}</small></div>` + streakNote(streakUp),
         actions,
       });
     },
