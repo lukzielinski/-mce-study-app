@@ -12,6 +12,7 @@ export const MODES = {
   final:    { hearts: false, feedback: false, label: 'Final Exam' },
   learn:    { hearts: false, feedback: true,  label: 'Learn the exam' },
   practice: { hearts: false, feedback: true,  label: 'Practice questions' },
+  focus:    { hearts: false, feedback: true,  label: 'Sprint do egzaminu' },
   drill:    { hearts: false, feedback: false, label: 'Odpowiadaj sam' },
 };
 
@@ -78,6 +79,11 @@ export function answerText(q, given) {
 }
 
 // ---------- sesja ----------
+// Opcje dla Sprintu: onAnswer(q, ok), repeatWrong (błąd wraca po kilku pytaniach),
+// onGuess(q) („to był strzał”), canSkip(q) + onSkip(q) → pytanie w zamian albo null.
+
+const REPEAT_GAP = 3; // po ilu innych pytaniach wraca błędne
+const REPEAT_MAX = 3; // ile razy najwyżej to samo pytanie w sesji
 
 export function runSession(root, cfg) {
   const mode = MODES[cfg.mode];
@@ -101,6 +107,7 @@ export function runSession(root, cfg) {
       </header>
       <main class="session-body"></main>
       <footer class="session-foot">
+        ${cfg.onSkip ? '<button class="btn btn-ghost btn-block foot-skip" data-act="skip" hidden>Umiem to, pomiń</button>' : ''}
         <button class="btn btn-primary btn-block" data-act="check" disabled>${mode.feedback ? 'Sprawdź' : 'Zatwierdź'}</button>
       </footer>
       <div class="feedback" aria-live="polite"></div>
@@ -119,6 +126,19 @@ export function runSession(root, cfg) {
     }
   });
   checkBtn.addEventListener('click', onCheck);
+  const skipBtn = $('[data-act="skip"]');
+  skipBtn?.addEventListener('click', () => {
+    if (finished || checked) return;
+    const extra = cfg.onSkip(qs[idx]);
+    qs.splice(idx, 1, ...(extra ? [prepare(extra)] : []));
+    if (idx >= qs.length) return finish({});
+    renderQuestion();
+  });
+
+  function repeatLater(q) {
+    if (qs.filter((x) => x.id === q.id).length >= REPEAT_MAX) return;
+    qs.splice(Math.min(idx + 1 + REPEAT_GAP, qs.length), 0, prepare(cfg.questions.find((x) => x.id === q.id) || q));
+  }
 
   function stop() {
     finished = true;
@@ -155,6 +175,7 @@ export function runSession(root, cfg) {
     checkBtn.textContent = mode.feedback ? 'Sprawdź' : (idx === qs.length - 1 ? 'Zakończ egzamin' : 'Zatwierdź');
     sheet.className = 'feedback';
     $('.session').dataset.state = '';
+    if (skipBtn) skipBtn.hidden = !cfg.canSkip(q);
     updateTop();
 
     const badge = q.type === 'multi' ? `Choose ${needed(q)}` : TYPE_BADGE[q.type];
@@ -299,6 +320,9 @@ export function runSession(root, cfg) {
     }
 
     checked = true;
+    if (skipBtn) skipBtn.hidden = true;
+    cfg.onAnswer?.(q, ok); // przed record(), które zmienia listę błędów
+    if (!ok && cfg.repeatWrong) repeatLater(q);
     record(q.id, ok);
     let heartsLeft = null;
     if (!ok && mode.hearts) heartsLeft = loseHeart();
@@ -314,8 +338,14 @@ export function runSession(root, cfg) {
         ${ok ? '' : `<div class="fb-correct"><span>Poprawna odpowiedź:</span> ${inline(answerText(q, q.correct)).replace(/\n/g, '<br>')}</div>`}
         <div class="fb-expl">${inline(q.explanation)}</div>
         <div class="fb-source">📄 ${esc(q.source)}</div>
+        ${ok && cfg.onGuess ? '<button class="btn btn-ghost btn-block fb-guess" data-act="guess">🎲 To był strzał, powtórz</button>' : ''}
         ${outOfHearts ? '<div class="fb-hearts">💔 Skończyły się serduszka (odnawiają się 1 na 30 min). Możesz grać dalej bez ograniczeń.</div>' : ''}
       </div>`;
+    sheet.querySelector('[data-act="guess"]')?.addEventListener('click', () => {
+      cfg.onGuess(q);
+      repeatLater(q);
+      next();
+    });
     sheet.className = `feedback show ${ok ? 'ok' : 'bad'}`;
     $('.session').dataset.state = ok ? 'ok' : 'bad';
     checkBtn.disabled = false;

@@ -44,6 +44,7 @@ function defaults() {
     mistakes: {},    // questionId -> timestamp ostatniego błędu
     history: [],     // ostatnie sesje
     learn: {},       // Learn the exam / Practice questions / Odpowiadaj sam: { cumulative: {poziom: true}, practice: {moduł: true}, drill: {poziom: true} }
+    focus: {},       // Sprint do egzaminu: questionId -> { known, streak, wrong, last }
     days: {},        // 'YYYY-MM-DD' -> xp danego dnia
     games: {},       // Gry: { best: {gra[:dział]: wynik}, plays: {gra: n} }
   };

@@ -74,6 +74,7 @@ manifest.json         PWA (ikona, nazwa, tryb standalone)
 css/style.css         ciemny motyw, mobile-first
 js/app.js             router, ekrany: Lekcje | Quiz | Egzamin | Powtórki | Profil
 js/quiz.js            silnik pytań (5 typów), feedback, podsumowanie
+js/focus.js           Sprint do egzaminu: co umiesz, co trudne, dobór serii
 js/srs.js             Leitner – 5 pudełek (0 / 1 / 3 / 7 / 14 dni)
 js/game.js            XP, serduszka (5, +1 co 30 min), streak
 js/storage.js         localStorage (try/catch), eksport/import/reset
@@ -258,6 +259,7 @@ Kod wyjścia 1 oznacza błędy, które trzeba poprawić.
 - **Streak:** liczba kolejnych dni z co najmniej jedną ukończoną sesją.
 - **Leitner:** dobra odpowiedź przesuwa pytanie o pudełko w górę (wraca po 1 → 3 → 7 → 14 dniach), błąd cofa je do pudełka 1 (wraca od razu).
 - **Moje błędy:** pytania z ostatnią złą odpowiedzią. Dobra odpowiedź usuwa pytanie z listy.
+- **Sprint do egzaminu (zakładka Egzamin):** serie po 10 pytań z puli Final Exam, tylko z tego, czego jeszcze nie umiesz. Nowe pytanie można pominąć („Umiem to, pomiń”), a dobra odpowiedź za pierwszym razem od razu je zalicza. Błąd albo „To był strzał” oznacza pytanie jako trudne: wraca po 3 innych w tej samej serii i w kolejnych, aż do 2 dobrych odpowiedzi z rzędu. Nowe pytania idą od działów z największą wagą na pytanie. Na starcie za umiane uznawane są pytania od 3. pudełka Leitnera; błąd w dowolnym trybie cofa pytanie do trudnych. Postęp w `focus`.
 - **Learn the exam (zakładka Egzamin):** pula Final Exam po kolei, narastająco po 5 pytań: poziom 1 = pytania 1–5, poziom 2 = te same plus 5 nowych (1–10), poziom 3 = 1–15 itd., aż do całej puli. Najpierw nowe pytania z zaznaczoną poprawną odpowiedzią i wyjaśnieniem (wcześniejsze do rozwinięcia), potem sprawdzian ze wszystkich pytań poziomu w losowej kolejności. Wszystkie poziomy są od razu otwarte; wynik 100% oznacza poziom jako zaliczony (✓). Jest też podgląd wszystkich pytań z odpowiedziami. Postęp zapisuje się w `learn.cumulative`.
 - **Practice questions (zakładka Egzamin):** ta sama pula Final Exam, ale każdy moduł ma tylko 5 nowych pytań (1–5, 6–10, 11–15…), bez powtarzania wcześniejszych. Najpierw pytania z odpowiedziami, potem sprawdzian tylko z tego modułu; 100% zalicza moduł (✓). Wszystkie moduły są otwarte. Osobny postęp w `learn.practice`.
 - **Odpowiadaj sam (zakładka Egzamin):** te same narastające partie co w Learn the exam (1–5, 1–10, 1–15…), ale bez podglądu odpowiedzi i bez podpowiedzi w trakcie. Wynik, werdykt i omówienie błędów na końcu partii; wynik od 60% zalicza poziom (✓) i odblokowuje kolejny. Osobny postęp w `learn.drill`.

@@ -5,6 +5,7 @@ import { hearts, addXP, touchStreak, currentStreak, addHistory, dayKey, XP_LESSO
 import { runSession, renderSummary, answerText } from './quiz.js';
 import { esc, inline, md, shuffle, toast, formatMinutes } from './ui.js';
 import { renderGames } from './games.js';
+import * as focus from './focus.js';
 
 const D = {}; // dane z JSON + indeksy (aktywnego egzaminu)
 let EXAMS = []; // data/exams.json
@@ -642,6 +643,7 @@ function renderFinal() {
   const errs = examMistakeIds();
   const allMin = Math.round((D.exam.length * cfg.minutes) / cfg.questions);
 
+  html += focusCard();
   html += `<section class="final-hero">
       <div class="summary-emoji">🎓</div>
       <h2>Egzamin jak prawdziwy</h2>
@@ -689,6 +691,9 @@ function renderFinal() {
   view.querySelector('[data-start="final-mistakes"]').addEventListener('click', () => {
     startSimple('mistakes', shuffle(examMistakeIds().slice(0, MISTAKES_SESSION_MAX)));
   });
+  view.querySelector('[data-focus="start"]')?.addEventListener('click', startFocus);
+  view.querySelector('[data-focus="check"]')?.addEventListener('click', startFocusCheck);
+  view.querySelector('[data-focus="hard"]')?.addEventListener('click', openHardList);
   view.querySelectorAll('[data-learn]').forEach((b) => b.addEventListener('click', () => {
     const v = b.dataset.learn;
     if (v === 'all') openLearnList(null);
@@ -696,6 +701,100 @@ function renderFinal() {
   }));
   view.querySelectorAll('[data-practice]').forEach((b) => b.addEventListener('click', () => openLearnList(learnLevels('practice')[Number(b.dataset.practice)])));
   view.querySelectorAll('[data-drill]').forEach((b) => b.addEventListener('click', () => startDrill(learnLevels()[Number(b.dataset.drill)])));
+}
+
+// ---------- SPRINT DO EGZAMINU ----------
+// Pomija to, co umiesz, powtarza to, co trudne, a nowe pytania bierze od najcenniejszych działów.
+
+function focusCard() {
+  const { known, hard, new: fresh } = focus.split(D.exam);
+  const left = hard.length + fresh.length;
+  const pct = Math.round((known.length / D.exam.length) * 100);
+  const knownIds = new Set(known.map((q) => q.id));
+  const rows = D.sections.filter((s) => D.examBySection[s.id]?.length).sort((a, b) => b.weight - a.weight);
+  return `<section class="mode-card focus-card">
+      <div class="mode-head"><span class="mode-emoji">🔥</span><div><h2>Sprint do egzaminu</h2>
+      <p>Tylko to, czego jeszcze nie umiesz. Umiane pomijasz, a pytanie z błędem wraca po chwili i w kolejnych seriach, aż odpowiesz dobrze ${focus.HARD_STREAK} razy z rzędu.</p></div></div>
+      <div class="learn-progress"><div class="learn-progress-bar" style="width:${pct}%"></div></div>
+      <div class="focus-stats">
+        <div class="known"><b>${known.length}</b><span>umiem</span></div>
+        <div class="hard"><b>${hard.length}</b><span>trudne</span></div>
+        <div class="new"><b>${fresh.length}</b><span>niesprawdzone</span></div>
+      </div>
+      ${left
+        ? `<button class="btn btn-primary btn-block" data-focus="start">Start: seria ${Math.min(left, focus.FOCUS_SIZE)} pytań</button>`
+        : '<div class="verdict pass">🏆 Umiesz całą pulę<small>Sprawdź się teraz w Final Exam</small></div>'}
+      ${hard.length ? `<button class="btn btn-ghost btn-block" data-focus="hard">Przeczytaj trudne z odpowiedziami (${hard.length})</button>` : ''}
+      ${known.length ? `<button class="btn btn-ghost btn-block" data-focus="check">Sprawdź, czy dalej umiesz (${Math.min(known.length, focus.FOCUS_SIZE)} losowych)</button>` : ''}
+      <details class="focus-sections"><summary>Postęp w działach</summary>
+        <ul class="plan">${rows.map((s) => `<li><span>${esc(s.name)}</span><span>${D.examBySection[s.id].filter((q) => knownIds.has(q.id)).length} z ${D.examBySection[s.id].length} · waga ${s.weight}%</span></li>`).join('')}</ul>
+      </details>
+    </section>`;
+}
+
+function startFocus() {
+  const value = Object.fromEntries(D.sections.map((s) => [s.id, s.weight / (D.examBySection[s.id]?.length || 1)]));
+  const { session: qs, reserve } = focus.pick(D.exam, value);
+  if (!qs.length) return closeOverlay();
+  runFocus(shuffle(qs), reserve);
+}
+
+function startFocusCheck() {
+  runFocus(shuffle(focus.split(D.exam).known).slice(0, focus.FOCUS_SIZE), []);
+}
+
+function runFocus(questions, reserve) {
+  const before = focus.split(D.exam).known.length;
+  const root = overlay;
+  session({
+    mode: 'focus',
+    questions,
+    repeatWrong: true,
+    onAnswer: (q, ok) => focus.answer(q.id, ok),
+    onGuess: (q) => focus.markGuess(q.id),
+    canSkip: (q) => focus.status(q.id) === 'new', // trudne trzeba udowodnić odpowiedzią
+    onSkip: (q) => { focus.markKnown(q.id); return reserve.shift() || null; },
+    onExit: () => closeOverlay(),
+    onFinish: (r) => {
+      const { known, hard, new: fresh } = focus.split(D.exam);
+      const left = hard.length + fresh.length;
+      let streakUp = false;
+      if (r.total) {
+        const res = finishCommon(r);
+        r.xpTotal = res.xpTotal;
+        streakUp = res.streakUp;
+      }
+      const diff = known.length - before;
+      const actions = [];
+      if (left) actions.push({ label: `Następna seria (zostało ${left})`, onClick: startFocus });
+      if (hard.length) actions.push({ label: `Przeczytaj trudne (${hard.length})`, onClick: openHardList });
+      actions.push({ label: 'Gotowe', onClick: () => closeOverlay() });
+      renderSummary(root, r, {
+        emoji: left ? '🔥' : '🏆',
+        title: left ? 'Seria zrobiona!' : 'Umiesz całą pulę!',
+        subtitle: `Umiesz ${known.length} z ${D.exam.length}${diff ? ` (${diff > 0 ? '+' : '−'}${Math.abs(diff)} w tej serii)` : ''} · trudne: ${hard.length} · niesprawdzone: ${fresh.length}`,
+        extraHTML: streakNote(streakUp),
+        actions,
+      });
+    },
+  });
+}
+
+function openHardList() {
+  const { hard } = focus.split(D.exam);
+  const root = openOverlay();
+  root.innerHTML = `
+    <div class="study">
+      <header class="session-top">
+        <button class="icon-btn" data-act="close" aria-label="Zamknij">✕</button>
+        <div class="study-title">🔥 Trudne pytania (${hard.length})</div>
+      </header>
+      <p class="muted-text study-intro">Najczęściej mylone na początku. Przy każdym powiedz na głos: „to jest to, bo…”.</p>
+      ${hard.map(studyItem).join('')}
+      <div class="study-foot"><button class="btn btn-primary btn-block" data-act="go">Start serii</button></div>
+    </div>`;
+  root.querySelector('[data-act="close"]').addEventListener('click', () => closeOverlay());
+  root.querySelector('[data-act="go"]').addEventListener('click', startFocus);
 }
 
 // ---------- LEARN THE EXAM ----------
