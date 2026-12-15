@@ -699,7 +699,7 @@ function renderFinal() {
 // ---------- LEARN THE EXAM ----------
 // Pula Final Exam po kolei, narastająco: poziom 1 = pytania 1–5, poziom 2 = te same 5 + 5 nowych (1–10), itd.
 // Najpierw nowe pytania z odpowiedziami i wyjaśnieniami, potem sprawdzian ze wszystkich pytań poziomu.
-// Kolejny poziom odblokowuje się dopiero po wyniku 100%.
+// Wszystkie poziomy są otwarte; wynik 100% oznacza poziom jako zaliczony (✓). Blokada działa tylko w Odpowiadaj sam.
 
 const LEARN_STEP = 5;
 
@@ -722,7 +722,7 @@ function learnPassed(kind = 'cumulative') {
 }
 
 function learnUnlocked(lv, kind = 'cumulative') {
-  return lv.idx === 0 || !!learnPassed(kind)[lv.idx];
+  return kind === 'cumulative' || lv.idx === 0 || !!learnPassed(kind)[lv.idx];
 }
 
 function levelsBlock(kind, attr, emptyLabel) {
@@ -748,7 +748,7 @@ function levelsBlock(kind, attr, emptyLabel) {
 function learnCard() {
   return `<section class="mode-card learn-card">
       <div class="mode-head"><span class="mode-emoji">📖</span><div><h2>Learn the exam</h2>
-      <p>Egzamin z odpowiedziami. Najpierw czytasz nowe pytania z poprawnymi odpowiedziami i wyjaśnieniami, potem sprawdzian. Poziom 1 to pytania 1–${LEARN_STEP}, a każdy kolejny to te same pytania plus ${LEARN_STEP} nowych (1–10, 1–15…). Następny poziom odblokowuje dopiero wynik 100%.</p></div></div>
+      <p>Egzamin z odpowiedziami. Najpierw czytasz nowe pytania z poprawnymi odpowiedziami i wyjaśnieniami, potem sprawdzian. Poziom 1 to pytania 1–${LEARN_STEP}, a każdy kolejny to te same pytania plus ${LEARN_STEP} nowych (1–10, 1–15…). Wszystkie poziomy są otwarte, a ✓ dostaje poziom zaliczony na 100%.</p></div></div>
       ${levelsBlock('cumulative', 'data-learn', 'Cała pula opanowana na 100%')}
       <button class="btn btn-ghost btn-block" data-learn="all">Wszystkie pytania z odpowiedziami (${D.exam.length})</button>
     </section>`;
@@ -823,7 +823,7 @@ function openLearnList(lv) {
         <button class="icon-btn" data-act="close" aria-label="Zamknij">✕</button>
         <div class="study-title">${lv ? `📖 Poziom ${lv.no} · pytania 1–${lv.to}` : `📖 Wszystkie pytania z odpowiedziami (${qs.length})`}</div>
       </header>
-      ${lv ? `<p class="muted-text study-intro">${lv.old.length ? `Nowe pytania ${lv.from}–${lv.to}` : `Pytania 1–${lv.to}`}: przeczytaj je i zapamiętaj poprawne odpowiedzi (zaznaczone na zielono). Potem sprawdzian ze wszystkich pytań 1–${lv.to} (${lv.qs.length}) w losowej kolejności: musisz mieć 100%, żeby odblokować kolejny poziom.</p>` : ''}
+      ${lv ? `<p class="muted-text study-intro">${lv.old.length ? `Nowe pytania ${lv.from}–${lv.to}` : `Pytania 1–${lv.to}`}: przeczytaj je i zapamiętaj poprawne odpowiedzi (zaznaczone na zielono). Potem sprawdzian ze wszystkich pytań 1–${lv.to} (${lv.qs.length}) w losowej kolejności: wynik 100% zalicza poziom (✓).</p>` : ''}
       ${qs.map(studyItem).join('')}
       ${lv && lv.old.length ? `<details class="review study-old"><summary>Powtórka: pytania 1–${lv.old.length} z odpowiedziami</summary>${lv.old.map(studyItem).join('')}</details>` : ''}
       ${lv ? `<div class="study-foot"><button class="btn btn-primary btn-block" data-act="test">Sprawdź się (${lv.qs.length} pytań)</button></div>` : ''}
@@ -854,10 +854,10 @@ function startLearnTest(lv) {
       actions.push({ label: 'Gotowe', onClick: () => closeOverlay() });
       renderSummary(root, r, {
         emoji: pass ? (next ? '🎉' : '🏆') : '📚',
-        title: pass ? (next ? `Poziom ${lv.no} zaliczony!` : 'Cała pula opanowana!') : 'Jeszcze nie 100%',
+        title: pass ? `Poziom ${lv.no} zaliczony!` : 'Jeszcze nie 100%',
         subtitle: pass
-          ? (next ? `Odblokowano poziom ${next.no}: pytania 1–${next.to} (${next.fresh.length} nowe).` : 'Zaliczyłeś wszystkie poziomy.')
-          : `${r.correct} z ${r.total}. Żeby przejść dalej, potrzebujesz kompletu.`,
+          ? (next ? `Następny: poziom ${next.no}, pytania 1–${next.to} (${next.fresh.length} nowe).` : 'To był ostatni poziom.')
+          : `${r.correct} z ${r.total}. Do zaliczenia poziomu (✓) potrzebujesz kompletu.`,
         extraHTML: streakNote(streakUp),
         actions,
       });
