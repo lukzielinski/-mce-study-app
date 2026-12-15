@@ -256,7 +256,7 @@ tbody th { color: #fff; font-weight: 700; }
 }
 .session[data-state="ok"] .session-foot { background: var(--green-bg); border-color: transparent; }
 .session[data-state="bad"] .session-foot { background: var(--red-bg); border-color: transparent; }
-.q-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.q-meta { display: flex; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
 .q-count { color: var(--muted); font-weight: 700; font-size: 14px; }
 .badge { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--blue); }
 .badge-scenario { color: var(--green); }
@@ -508,6 +508,16 @@ body.picker-open .view { padding-bottom: calc(24px + var(--safe-b)); }
 .foot-skip { margin-bottom: 10px; }
 .foot-skip[hidden] { display: none; }
 .fb-guess { margin-top: 12px; }
+
+/* ---------- Mój test ---------- */
+.mytest-card .btn + .btn, .study-foot .btn + .btn { margin-top: 10px; }
+.test-btn {
+  margin-left: auto; padding: 8px 12px; border: 1px solid var(--border); border-radius: 99px; background: transparent;
+  color: var(--blue); font: inherit; font-size: 13px; font-weight: 800; text-transform: none; white-space: nowrap; cursor: pointer;
+}
+.test-btn.on { color: var(--green); border-color: var(--green); }
+.study-n { display: flex; align-items: center; gap: 6px; }
+.review-item .test-btn { margin: 10px 0 0; }
 
 /* ---------- gry ---------- */
 .game-chips { max-height: none; }

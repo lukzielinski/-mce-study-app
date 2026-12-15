@@ -1,4 +1,5 @@
 // Silnik sesji pytań: lekcja, szybki quiz, moje błędy, powtórki, próbny egzamin.
+import { testButton } from './mytest.js';
 import { esc, inline, shuffle, formatDuration, vibrate } from './ui.js';
 import { record } from './srs.js';
 import { hearts, loseHeart, XP_CORRECT, XP_EXAM_CORRECT } from './game.js';
@@ -13,6 +14,7 @@ export const MODES = {
   learn:    { hearts: false, feedback: true,  label: 'Learn the exam' },
   practice: { hearts: false, feedback: true,  label: 'Practice questions' },
   focus:    { hearts: false, feedback: true,  label: 'Sprint do egzaminu' },
+  mytest:   { hearts: false, feedback: true,  label: 'Mój test' },
   drill:    { hearts: false, feedback: false, label: 'Odpowiadaj sam' },
 };
 
@@ -181,7 +183,7 @@ export function runSession(root, cfg) {
     const badge = q.type === 'multi' ? `Choose ${needed(q)}` : TYPE_BADGE[q.type];
     let html = `<div class="q-card slide-in">
       <div class="q-meta"><span class="badge badge-${q.type}">${esc(badge)}</span>
-        ${examLike ? `<span class="q-count">${idx + 1} / ${qs.length}</span>` : ''}</div>
+        ${examLike ? `<span class="q-count">${idx + 1} / ${qs.length}</span>` : ''}${testButton(q.id)}</div>
       <h2 class="q-text">${inline(q.question)}</h2>`;
 
     if (q.type === 'match') {
@@ -419,6 +421,7 @@ export function renderSummary(root, r, opts) {
               <div class="review-row ok"><span>Poprawna:</span> ${inline(answerText(a.q, a.q.correct)).replace(/\n/g, '<br>')}</div>
               <div class="review-expl">${inline(a.q.explanation)}</div>
               <div class="fb-source">📄 ${esc(a.q.source)}</div>
+              ${testButton(a.q.id)}
             </div>`).join('')}
         </details>` : ''}
       <div class="summary-actions">

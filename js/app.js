@@ -6,6 +6,7 @@ import { runSession, renderSummary, answerText } from './quiz.js';
 import { esc, inline, md, shuffle, toast, formatMinutes } from './ui.js';
 import { renderGames } from './games.js';
 import * as focus from './focus.js';
+import * as myTest from './mytest.js';
 
 const D = {}; // dane z JSON + indeksy (aktywnego egzaminu)
 let EXAMS = []; // data/exams.json
@@ -52,6 +53,7 @@ async function init() {
   view.addEventListener('click', (e) => {
     if (e.target.closest('[data-switch]')) location.hash = '#/start';
   });
+  myTest.bindTestButtons();
   window.addEventListener('hashchange', route);
   window.addEventListener('popstate', () => { if (!overlay.hidden && !history.state?.overlay) closeOverlay(true); });
   setInterval(() => { if (overlay.hidden && activeExam) refreshStatus(); }, 30000);
@@ -644,6 +646,7 @@ function renderFinal() {
   const allMin = Math.round((D.exam.length * cfg.minutes) / cfg.questions);
 
   html += focusCard();
+  html += myTestCard();
   html += `<section class="final-hero">
       <div class="summary-emoji">🎓</div>
       <h2>Egzamin jak prawdziwy</h2>
@@ -691,6 +694,8 @@ function renderFinal() {
   view.querySelector('[data-start="final-mistakes"]').addEventListener('click', () => {
     startSimple('mistakes', shuffle(examMistakeIds().slice(0, MISTAKES_SESSION_MAX)));
   });
+  view.querySelector('[data-my="start"]')?.addEventListener('click', () => startMyTest());
+  view.querySelector('[data-my="list"]')?.addEventListener('click', openMyTestList);
   view.querySelector('[data-focus="start"]')?.addEventListener('click', startFocus);
   view.querySelector('[data-focus="check"]')?.addEventListener('click', startFocusCheck);
   view.querySelector('[data-focus="hard"]')?.addEventListener('click', openHardList);
@@ -795,6 +800,69 @@ function openHardList() {
     </div>`;
   root.querySelector('[data-act="close"]').addEventListener('click', () => closeOverlay());
   root.querySelector('[data-act="go"]').addEventListener('click', startFocus);
+}
+
+// ---------- MÓJ TEST ----------
+
+function myTestCard() {
+  const n = myTest.ids(D.allIds).length;
+  return `<section class="mode-card mytest-card">
+      <div class="mode-head"><span class="mode-emoji">📌</span><div><h2>Mój test</h2>
+      <p>${n ? `Dodane pytania: <strong>${n}</strong>. Quiz w losowej kolejności, z wyjaśnieniem po każdej odpowiedzi.` : 'Przy każdym pytaniu jest przycisk „＋ Do testu”. Dodaj nim pytania, a tutaj zrobisz z nich quiz.'}</p></div></div>
+      <button class="btn btn-primary btn-block" data-my="start" ${n ? '' : 'disabled'}>Zacznij mój test${n ? ` (${n})` : ''}</button>
+      ${n ? '<button class="btn btn-ghost btn-block" data-my="list">Zobacz i edytuj listę</button>' : ''}
+    </section>`;
+}
+
+function startMyTest(only) {
+  const ids = only || myTest.ids(D.allIds);
+  if (!ids.length) return closeOverlay();
+  const root = overlay;
+  session({
+    mode: 'mytest',
+    questions: shuffle(questionsFor(ids)),
+    onExit: () => closeOverlay(),
+    onFinish: (r) => {
+      const { xpTotal, streakUp } = finishCommon(r);
+      r.xpTotal = xpTotal;
+      const wrong = r.answers.filter((a) => !a.ok).map((a) => a.q.id);
+      const all = myTest.ids(D.allIds).length;
+      const actions = [];
+      if (wrong.length) actions.push({ label: `Powtórz błędne (${wrong.length})`, onClick: () => startMyTest(wrong) });
+      if (all) actions.push({ label: `Cały test jeszcze raz (${all})`, onClick: () => startMyTest() });
+      actions.push({ label: 'Gotowe', onClick: () => closeOverlay() });
+      renderSummary(root, r, {
+        emoji: r.percent >= 80 ? '🎉' : r.percent >= 50 ? '💪' : '📚',
+        title: `Mój test: ${r.percent}%`,
+        subtitle: `${r.correct} z ${r.total} poprawnych`,
+        extraHTML: streakNote(streakUp),
+        actions,
+      });
+    },
+  });
+}
+
+function openMyTestList() {
+  const qs = questionsFor(myTest.ids(D.allIds));
+  const root = openOverlay();
+  root.innerHTML = `
+    <div class="study">
+      <header class="session-top">
+        <button class="icon-btn" data-act="close" aria-label="Zamknij">✕</button>
+        <div class="study-title">📌 Mój test (${qs.length})</div>
+      </header>
+      <p class="muted-text study-intro">Kliknij „✓ W teście”, żeby usunąć pytanie z listy.</p>
+      ${qs.map(studyItem).join('')}
+      <div class="study-foot"><button class="btn btn-primary btn-block" data-act="go">Zacznij test</button>
+        <button class="btn btn-ghost btn-block" data-act="clear">Wyczyść całą listę</button></div>
+    </div>`;
+  root.querySelector('[data-act="close"]').addEventListener('click', () => closeOverlay());
+  root.querySelector('[data-act="go"]').addEventListener('click', () => startMyTest());
+  root.querySelector('[data-act="clear"]').addEventListener('click', () => {
+    if (!confirm('Usunąć wszystkie pytania z Mojego testu?')) return;
+    myTest.clear();
+    closeOverlay();
+  });
 }
 
 // ---------- LEARN THE EXAM ----------
@@ -923,7 +991,7 @@ function studyItem(q, i) {
         <span class="opt-key">${corr.includes(o.id) ? '✓' : ''}</span><span>${inline(o.text)}</span></div>`).join('')}</div>`;
   }
   return `<article class="study-item">
-      <div class="study-n">Pytanie ${q.n ?? i + 1}${q.uncertain ? ' · <span class="tag-fail">niepewne</span>' : ''}</div>
+      <div class="study-n">Pytanie ${q.n ?? i + 1}${q.uncertain ? ' · <span class="tag-fail">niepewne</span>' : ''}${myTest.testButton(q.id)}</div>
       <div class="review-q">${inline(q.question)}</div>
       ${body}
       <div class="review-expl">${inline(q.explanation)}</div>
