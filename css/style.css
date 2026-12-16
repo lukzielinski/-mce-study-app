@@ -509,6 +509,8 @@ body.picker-open .view { padding-bottom: calc(24px + var(--safe-b)); }
 .foot-skip[hidden] { display: none; }
 .fb-guess { margin-top: 12px; }
 
+.sectest-card .chips { max-height: none; }
+
 /* ---------- Mój test ---------- */
 .mytest-card .btn + .btn, .study-foot .btn + .btn { margin-top: 10px; }
 .test-btn {

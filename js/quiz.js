@@ -15,6 +15,7 @@ export const MODES = {
   practice: { hearts: false, feedback: true,  label: 'Practice questions' },
   focus:    { hearts: false, feedback: true,  label: 'Sprint do egzaminu' },
   mytest:   { hearts: false, feedback: true,  label: 'Mój test' },
+  sections: { hearts: false, feedback: true,  label: 'Test z działów' },
   drill:    { hearts: false, feedback: false, label: 'Odpowiadaj sam' },
 };
 

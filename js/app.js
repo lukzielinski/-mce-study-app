@@ -16,6 +16,7 @@ const overlay = document.getElementById('overlay');
 const nav = document.getElementById('tabbar');
 let currentTab = 'lessons';
 let quickScope = null;
+let secTest = null; // Test z działów: { ids: Set działów, size: liczba pytań, 0 = wszystkie }
 let activeSession = null;
 
 const REVIEW_SESSION_MAX = 20;
@@ -86,6 +87,7 @@ async function loadExam(exam) {
   store.useKey(exam.storageKey);
   store.setExamChoice(exam.id);
   quickScope = null;
+  secTest = null;
   document.title = `${exam.name} – nauka`;
   return true;
 }
@@ -647,6 +649,7 @@ function renderFinal() {
 
   html += focusCard();
   html += myTestCard();
+  html += sectionTestCard();
   html += `<section class="final-hero">
       <div class="summary-emoji">🎓</div>
       <h2>Egzamin jak prawdziwy</h2>
@@ -694,6 +697,7 @@ function renderFinal() {
   view.querySelector('[data-start="final-mistakes"]').addEventListener('click', () => {
     startSimple('mistakes', shuffle(examMistakeIds().slice(0, MISTAKES_SESSION_MAX)));
   });
+  bindSectionTest();
   view.querySelector('[data-my="start"]')?.addEventListener('click', () => startMyTest());
   view.querySelector('[data-my="list"]')?.addEventListener('click', openMyTestList);
   view.querySelector('[data-focus="start"]')?.addEventListener('click', startFocus);
@@ -800,6 +804,82 @@ function openHardList() {
     </div>`;
   root.querySelector('[data-act="close"]').addEventListener('click', () => closeOverlay());
   root.querySelector('[data-act="go"]').addEventListener('click', startFocus);
+}
+
+// ---------- TEST Z DZIAŁÓW ----------
+// Pytania z puli Final Exam tylko z wybranych działów. Startowy wybór: sections.json → sectionTest.
+
+const SECTION_TEST_SIZES = [20, 40, 0];
+
+function sectionTestPool() {
+  return D.exam.filter((q) => secTest.ids.has(q.section));
+}
+
+function sectionTestCard() {
+  const secs = D.sections.filter((s) => D.examBySection[s.id]?.length);
+  secTest ||= { ids: new Set(D.config.sectionTest || [secs[0]?.id]), size: 20 };
+  return `<section class="mode-card sectest-card">
+      <div class="mode-head"><span class="mode-emoji">🎯</span><div><h2>Test z działów</h2>
+      <p>Zaznacz działy i liczbę pytań. Wyjaśnienie widzisz po każdej odpowiedzi, a krótsze testy biorą najpierw pytania, których dawno nie było.</p></div></div>
+      <div class="chips">${secs.map((s) => `<button class="chip ${secTest.ids.has(s.id) ? 'on' : ''}" aria-pressed="${secTest.ids.has(s.id)}" data-sec="${esc(s.id)}">${esc(s.name)} <small>${D.examBySection[s.id].length}</small></button>`).join('')}</div>
+      <div class="chips">${SECTION_TEST_SIZES.map((n) => `<button class="chip ${secTest.size === n ? 'on' : ''}" aria-pressed="${secTest.size === n}" data-size="${n}">${n ? `${n} pytań` : 'Wszystkie'}</button>`).join('')}</div>
+      <button class="btn btn-primary btn-block" data-sectest="start"></button>
+    </section>`;
+}
+
+function bindSectionTest() {
+  const card = view.querySelector('.sectest-card');
+  const start = card.querySelector('[data-sectest="start"]');
+  const paint = () => {
+    const pool = sectionTestPool().length;
+    const n = secTest.size ? Math.min(secTest.size, pool) : pool;
+    start.disabled = !pool;
+    start.textContent = pool ? `Start (${n} z ${pool})` : 'Wybierz dział';
+    card.querySelectorAll('.chip').forEach((c) => {
+      const on = c.dataset.sec ? secTest.ids.has(c.dataset.sec) : secTest.size === Number(c.dataset.size);
+      c.classList.toggle('on', on);
+      c.setAttribute('aria-pressed', String(on));
+    });
+  };
+  card.querySelectorAll('.chip').forEach((c) => c.addEventListener('click', () => {
+    const id = c.dataset.sec;
+    if (!id) secTest.size = Number(c.dataset.size);
+    else if (!secTest.ids.delete(id)) secTest.ids.add(id);
+    paint();
+  }));
+  start.addEventListener('click', () => startSectionTest());
+  paint();
+}
+
+function startSectionTest(only) {
+  const { srs } = store.get();
+  // tasowanie przed sortowaniem: przy remisie (np. same nowe pytania) kolejność jest losowa
+  const pool = shuffle(sectionTestPool()).sort((a, b) => (srs[a.id]?.last || 0) - (srs[b.id]?.last || 0));
+  const questions = only || (secTest.size ? pool.slice(0, secTest.size) : pool);
+  if (!questions.length) return closeOverlay();
+  const root = overlay;
+  session({
+    mode: 'sections',
+    questions: shuffle(questions),
+    onExit: () => closeOverlay(),
+    onFinish: (r) => {
+      const { xpTotal, streakUp } = finishCommon(r);
+      r.xpTotal = xpTotal;
+      const pass = finalCfg().passPercent;
+      const wrong = r.answers.filter((a) => !a.ok).map((a) => D.qById[a.q.id]);
+      const actions = [];
+      if (wrong.length) actions.push({ label: `Powtórz błędne (${wrong.length})`, onClick: () => startSectionTest(wrong) });
+      actions.push({ label: 'Nowy test z tych działów', onClick: () => startSectionTest() });
+      actions.push({ label: 'Gotowe', onClick: () => closeOverlay() });
+      renderSummary(root, r, {
+        emoji: r.percent >= 80 ? '🎉' : r.percent >= pass ? '👍' : '📚',
+        title: `Wynik: ${r.percent}%`,
+        subtitle: `${r.correct} z ${r.total} poprawnych · próg na egzaminie: ${pass}%`,
+        extraHTML: sectionBreakdown(r.answers, pass).html + streakNote(streakUp),
+        actions,
+      });
+    },
+  });
 }
 
 // ---------- MÓJ TEST ----------

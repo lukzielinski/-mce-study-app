@@ -45,6 +45,7 @@
     "secondsPerQuestion": 90,
     "_comment": "Ustawienia próbnego egzaminu w apce (nie oficjalny format egzaminu). Liczba pytań = min(questions, dostępne pytania)."
   },
+  "sectionTest": ["user-lifecycle-management", "workspace-org-management"],
   "finalExam": {
     "questions": 60,
     "minutes": 105,
